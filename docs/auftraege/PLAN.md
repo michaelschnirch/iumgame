@@ -1,0 +1,15 @@
+# Bauplan (Aufträge)
+
+Jeder Auftrag = ein Branch + ein PR.
+
+| Nr. | Auftrag | Ergebnis |
+|---|---|---|
+| 01 | Grundlage | Repo-Struktur, Konzept, Entscheidungen, Architektur, Material (dieser PR) |
+| 02 | Spiel-Prototyp ohne Server | `game/`: Inselkarte, Quest-Engine, Ort E7 Roboterwerkstatt (3 Quests), Spielstand im Browser |
+| 03 | Ort E6 Codes | Lichtsignale (Morse), Tasträtsel (Braille), Lager-Scanner (Code 39) |
+| 04 | Spielserver + OIDC | `server/`: Symfony-Grundgerüst wie Klassenfahrten-App, Mock-OIDC, Profile `iserv` und `generic`, Spielstand-API |
+| 05 | Lehrkräfte-Ansicht | Klasse wählen, Orte freischalten, Fortschritt, Stolpersteine, Echte-Welt-Aufträge |
+| 06 | Pilot Klasse 6 vorbereiten | IServ-SSO-Client, Deployment, Elterninfo, Löschkonzept |
+| 07 | Orte E8–E10 | |
+| 08 | Westinsel E1–E5 | vorhandene Mini-Apps (Quellen-Detektiv, Mach's nach!, Feed-Check, Chat-Simulator) einbauen |
+| 09 | Klassencode-Login | Rückfall ohne SSO, Login-Karten drucken |

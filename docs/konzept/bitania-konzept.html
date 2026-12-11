@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitania Lernadventure Konzept</title>
+<meta name="claude:search" content="Konzept für ein browserbasiertes Lern-Adventure für Informatik und Medienbildung in Klasse 5 und 6. Eine klickbare Inselkarte mit zehn Orten zeigt, welche Unterrichtseinheit zu welcher Quest wird, dazu Story, Login über den Schulserver, Datenschutz, Technik, Lehrkräfte-Ansicht und Fahrplan. Kindgerechte Gestaltung in Dunkelblau mit einer Maskottchen-Figur, ähnlich einer Spielwelt-Übersicht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#1F4E79;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#14202b,#e9f0f7);--soft:light-dark(#5a6b7b,#a9b9c8);
+--card:light-dark(#f3f7fb,#16283a);--line:light-dark(#d9e3ec,#2a425a);--yel:#F5B921;--org:#F28C28;
+--sea1:light-dark(#2f7fb5,#123a5c);--sea2:light-dark(#1F4E79,#0a2238);--sand:light-dark(#f4dfae,#b99a62);--land:light-dark(#8fca6b,#3f7a4a);--land2:light-dark(#6db352,#2f6439);--land3:light-dark(#a3d17f,#4a8456)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:light-dark(var(--blue),#cfe3f5)}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:#fff}
+.hero h1{color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.top img{height:clamp(120px,16vw,190px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#dbe9f6}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 6px}
+.facts b{display:block;font:800 30px/1 "Baloo 2",sans-serif;color:var(--yel)}
+.facts span{font-size:15px;color:#cfe0f0}
+.rec{background:#fff;color:#14202b;border-radius:14px;padding:14px 18px;margin-top:16px;display:flex;gap:12px;align-items:flex-start}
+.rec strong{color:var(--blue)}
+.map{margin-top:22px;border-radius:18px;overflow:hidden;background:var(--sea2)}
+.map{overflow-x:auto}.map svg{display:block;width:100%;min-width:720px;height:auto}
+.pin{cursor:pointer}
+.pin:focus{outline:none}
+.pin:focus circle.r,.pin:hover circle.r{stroke:var(--yel);stroke-width:6}
+.pin text{font-family:"Baloo 2",sans-serif;font-weight:800}
+.hint{font-size:14px;color:#cfe0f0;margin-top:8px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--soft)}
+nav.scroll a:hover{background:var(--card);color:var(--ink)}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{background:var(--card);border-radius:12px;padding:12px 16px}
+.steps b{color:light-dark(var(--blue),#9cc9ef)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.place{background:var(--card);border-radius:16px;padding:18px;border:3px solid transparent;transition:border-color .3s}
+.place.on{border-color:var(--yel)}
+.place header{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;color:#fff;background:var(--blue)}
+.k6 .num{background:#2f8a7d}
+.place h3{margin:0}
+.place small{display:block;color:var(--soft);font-size:14px}
+.prob{font-style:italic;color:var(--soft);font-size:15px;margin-bottom:10px}
+.place ul{margin:0;padding-left:20px}
+.place li{margin-bottom:6px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin:8px 6px 0 0;background:light-dark(#fff,#0e1a26);border:1px solid var(--line)}
+.tag.have{background:var(--yel);border-color:var(--yel);color:#14202b}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.rules div{border-top:4px solid var(--blue);padding-top:10px}
+.lesson{display:flex;flex-wrap:wrap;margin:18px 0 8px;border-radius:12px;overflow:hidden;font-size:15px;font-weight:700}
+.lesson div{padding:12px;color:#fff;min-width:120px}
+.cmp{display:grid;gap:12px}
+.cmp div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmp b{font-family:"Baloo 2",sans-serif;font-size:19px}
+.cmp span{font-size:16px}
+.cmp .h{font-weight:800;color:var(--soft);font-size:14px;border-bottom:2px solid var(--line)}
+@media(max-width:700px){.cmp div{grid-template-columns:minmax(0,1fr)}.cmp .h{display:none}.story{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.opt{border-radius:16px;padding:18px;background:var(--card)}
+.opt.best{background:var(--blue);color:#fff}
+.opt.best h3{color:#fff}
+.opt .lbl{font-size:13px;font-weight:800;color:var(--org)}
+.opt.best .lbl{color:var(--yel)}
+.opt ul{padding-left:20px;margin:6px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:22px}
+.ok,.no{border-radius:14px;padding:16px 18px}
+.ok{background:light-dark(#e7f4e2,#17331f)}
+.no{background:light-dark(#fde9dc,#3a2416)}
+.ok ul,.no ul{margin:0;padding-left:20px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr) 60px minmax(0,1fr);align-items:center;gap:0;margin:20px 0}
+.box{border:2px solid var(--blue);border-radius:14px;padding:14px;background:var(--bg)}
+:root[data-theme=dark] .box{border-color:#5d8fbd}
+.box h3{font-size:19px;margin-bottom:4px}
+.box p{font-size:15px;margin:0}
+.arrow{text-align:center;font-weight:800;color:var(--soft);font-size:13px}
+.arrow:before{content:"";display:block;height:3px;background:var(--soft);margin:0 6px 4px}
+@media(max-width:800px){.arch{grid-template-columns:minmax(0,1fr)}.arrow{padding:6px 0}.arrow:before{width:3px;height:18px;margin:0 auto 4px}}
+.teacher{background:light-dark(#fff,#0e1a26);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.tbar{background:var(--blue);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:700}
+.tbar .sw{display:flex;gap:6px;flex-wrap:wrap}
+.tbar button{font:700 14px Nunito,sans-serif;border:0;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;background:#ffffff26;color:#fff}
+.tbar button[aria-pressed=true]{background:var(--yel);color:#14202b}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;color:var(--soft)}
+td.st{color:var(--org);letter-spacing:1px}
+.miss{padding:12px 16px;font-size:15px;background:light-dark(#fff7e0,#2c2612)}
+.note{font-size:14px;color:var(--soft)}
+.plan{display:grid;gap:10px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center}
+.track{position:relative;height:38px;background:var(--card);border-radius:10px}
+.bar{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.bar.y{background:var(--yel);color:#14202b}
+.bar.g{background:#2f8a7d}
+.months{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;font-size:13px;color:var(--soft)}
+.months div:last-child{display:flex;justify-content:space-between}
+@media(max-width:700px){.row,.months{grid-template-columns:minmax(0,1fr)}.months div:first-child{display:none}}
+.effort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:22px}
+.effort div{background:var(--card);border-radius:14px;padding:14px 16px}
+.effort b{display:block;font:800 28px/1.1 "Baloo 2",sans-serif;color:light-dark(var(--blue),#9cc9ef)}
+.dec{background:var(--blue);color:#fff}
+.dec h2{color:#fff}
+.dec ol{padding-left:22px;max-width:80ch}
+.dec li{margin-bottom:10px}
+.dec .src{font-size:14px;color:#cfe0f0}
+.dec .src a{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.boat{animation:bob 3s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>Bitania – Lenas Inselabenteuer</h1>
+    <p class="lead">Konzept (Arbeitstitel) für ein Lern-Adventure im Browser: Alle zehn IuM-Einheiten aus Klasse 5 und 6 werden zu Orten auf einer Insel. Wer Lena hilft, lernt genau das, was im Bildungsplan steht.</p>
+    <div class="facts">
+     <div><b>10</b><span>Orte = Einheiten E1–E10</span></div>
+     <div><b>29</b><span>Quests, je 10–20 Minuten</span></div>
+     <div><b>4</b><span>vorhandene Mini-Apps werden Quests</span></div>
+     <div><b>0</b><span>Daten außerhalb der Schule</span></div>
+    </div>
+   </div>
+   <img src="img/lena_winkt.webp" alt="Lena winkt">
+  </div>
+  <div class="rec"><div><strong>Empfehlung:</strong> Im Januar einen klickbaren Prototyp mit Inselkarte, Ort E1 und E2 und einfachem Klassencode-Login bauen und in einer Klasse testen. Wenn er trägt, die Klasse-5-Insel bis zum Sommer fertigstellen und den Login auf IServ umstellen, sobald der Netzwerkberater den Single-Sign-On eingerichtet hat.</div></div>
+
+  <div class="map" id="karte">
+   <svg viewBox="0 0 1000 600" role="img" aria-label="Inselkarte mit zehn Orten: Westinsel für Klasse 5, Ostinsel für Klasse 6, verbunden durch eine Brücke">
+    <defs>
+     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#sea)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round">
+     <path d="M40 80 q15 -10 30 0 t30 0"/><path d="M880 560 q15 -10 30 0 t30 0"/><path d="M520 60 q15 -10 30 0 t30 0"/><path d="M500 560 q15 -10 30 0 t30 0"/><path d="M930 60 q15 -10 30 0"/>
+    </g>
+    <!-- shadows -->
+    <path d="M90 330 C70 200 170 110 300 110 C420 105 530 170 535 300 C540 430 460 560 300 565 C170 570 105 460 90 330Z" fill="#000" opacity=".18" transform="translate(10,14)"/>
+    <path d="M585 260 C585 150 680 85 790 95 C900 105 965 190 955 300 C945 420 870 535 760 535 C650 535 585 380 585 260Z" fill="#000" opacity=".18" transform="translate(10,14)"/>
+    <!-- west island -->
+    <path d="M90 330 C70 200 170 110 300 110 C420 105 530 170 535 300 C540 430 460 560 300 565 C170 570 105 460 90 330Z" fill="var(--sand)"/>
+    <path d="M115 330 C100 215 185 135 300 135 C405 132 505 190 508 300 C512 420 440 535 300 538 C185 540 128 445 115 330Z" fill="var(--land)"/>
+    <path d="M300 538 C440 535 512 420 508 300 C506 380 450 500 300 512 C200 515 140 450 120 380 C140 470 200 540 300 538Z" fill="var(--land2)"/>
+    <!-- east island -->
+    <path d="M585 260 C585 150 680 85 790 95 C900 105 965 190 955 300 C945 420 870 535 760 535 C650 535 585 380 585 260Z" fill="var(--sand)"/>
+    <path d="M610 262 C612 170 690 118 790 122 C885 128 935 200 928 298 C920 405 855 508 760 508 C670 508 610 370 610 262Z" fill="var(--land3)"/>
+    <path d="M760 508 C855 508 920 405 928 298 C920 380 860 480 762 484 C690 486 640 420 622 360 C640 440 690 508 760 508Z" fill="var(--land2)"/>
+    <!-- bridge -->
+    <g><rect x="525" y="278" width="72" height="22" rx="4" fill="#9a6a3c"/><g stroke="#6b4423" stroke-width="3"><line x1="537" y1="278" x2="537" y2="300"/><line x1="551" y1="278" x2="551" y2="300"/><line x1="565" y1="278" x2="565" y2="300"/><line x1="579" y1="278" x2="579" y2="300"/></g><rect x="525" y="274" width="72" height="5" rx="2" fill="#c48a52"/></g>
+    <!-- trees -->
+    <g fill="var(--land2)" stroke="#000" stroke-opacity=".12" stroke-width="2">
+     <circle cx="180" cy="200" r="16"/><circle cx="200" cy="215" r="12"/><circle cx="460" cy="250" r="15"/><circle cx="470" cy="450" r="14"/><circle cx="200" cy="350" r="13"/><circle cx="415" cy="480" r="12"/>
+     <circle cx="860" cy="170" r="15"/><circle cx="880" cy="190" r="11"/><circle cx="700" cy="330" r="14"/><circle cx="890" cy="400" r="13"/><circle cx="660" cy="200" r="12"/>
+    </g>
+    <!-- path -->
+    <path d="M160 440 L235 245 L385 190 L430 370 L300 470 M300 470 Q420 330 560 289 L650 160 L790 210 L885 300 L820 435 L670 440" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <!-- landmarks -->
+    <g transform="translate(250,150)"><rect x="-12" y="0" width="24" height="70" fill="#e9eef3"/><rect x="-12" y="0" width="24" height="70" fill="#000" opacity=".12" transform="translate(12,0) scale(.5,1)"/><path d="M-18 0 L0 -26 L18 0Z" fill="#1F4E79"/><rect x="-5" y="18" width="10" height="12" fill="#F5B921"/></g>
+    <g transform="translate(640,70)"><path d="M-14 90 L-9 0 L9 0 L14 90Z" fill="#fff"/><path d="M-12 30 L12 30 L13 45 L-13 45Z" fill="#d8402b"/><path d="M-13 65 L13 65 L14 80 L-14 80Z" fill="#d8402b"/><rect x="-11" y="-14" width="22" height="14" fill="#F5B921"/><path d="M-14 -14 L0 -28 L14 -14Z" fill="#1F4E79"/><path d="M11 -8 L70 -30 L70 14Z" fill="#F5B921" opacity=".35"/></g>
+    <g transform="translate(50,565)"><g class="boat"><path d="M0 0 L50 0 L42 14 L8 14Z" fill="#8b5a2b"/><line x1="25" y1="0" x2="25" y2="-38" stroke="#5a3a1a" stroke-width="3"/><path d="M27 -36 L27 -4 L48 -4Z" fill="#fff"/></g></g>
+    <text x="300" y="98" text-anchor="middle" fill="#fff" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="24">Westinsel · Klasse 5</text>
+    <text x="820" y="62" text-anchor="middle" fill="#fff" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="24">Ostinsel · Klasse 6</text>
+    <text x="548" y="330" text-anchor="start" fill="#fff" font-family="Nunito,sans-serif" font-weight="700" font-size="15">Brücke öffnet in Kl. 6</text>
+    <g id="pins"></g>
+   </svg>
+  </div>
+  <p class="hint">Mock der Startkarte. Tippe auf einen Ort, um seine Quests unten hervorzuheben. Auf dem Handy lässt sich die Karte seitlich schieben.</p>
+ </div>
+</section>
+
+<nav class="scroll" aria-label="Abschnitte">
+ <a href="#geschichte">Geschichte</a><a href="#orte">Orte und Quests</a><a href="#spiel">Spielprinzip</a><a href="#vorbilder">Vorbilder</a><a href="#login">Login und Datenschutz</a><a href="#technik">Technik</a><a href="#lehrkraft">Lehrkräfte-Ansicht</a><a href="#fahrplan">Fahrplan</a><a href="#offen">Offene Fragen</a>
+</nav>
+
+<section class="band" id="geschichte">
+ <div class="in story">
+  <div>
+   <h2>Glitchi hat die Insel durcheinandergebracht, und Lena braucht Hilfe</h2>
+   <p>Lena zieht nach Bitania, einer Insel, auf der alles digital funktioniert. Am ersten Tag geht nichts mehr: Ein kleiner Kobold namens Glitchi hat überall Chaos angerichtet. Passwörter sind vertauscht, der Suchturm zeigt Unsinn, auf dem Markt blinkt nur noch Werbung.</p>
+   <p>Jeder Ort beginnt mit dem passenden Teaser „Lena hat ein Problem“ (die Videos E1–E10 gibt es schon). Die Kinder sind Lenas Helferteam. Wer alle Quests eines Ortes löst, repariert ihn, und der Ort wird auf der Karte wieder bunt. Am Ende stellt sich heraus, dass Glitchi nur dazugehören wollte. Beim Inselfest (E10) bekommt er eine Aufgabe statt einer Strafe. Das passt zu den Themen Klassenchat und Cybermobbing.</p>
+  </div>
+  <div class="steps">
+   <div><b>Ankommen:</b> Teaser-Video, Lena erklärt ihr Problem</div>
+   <div><b>Helfen:</b> 2–3 Quests mit Tipps von Lena, ohne Strafen bei Fehlern</div>
+   <div><b>Merken:</b> Am Schluss steht der Merksatz, derselbe wie im Arbeitsblatt</div>
+   <div><b>Reparieren:</b> Der Ort wird bunt, ein Stempel kommt in den Medienpass</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="orte" style="padding-top:0">
+ <div class="in">
+  <h2>Jede Einheit wird ein Ort mit zwei bis drei Quests</h2>
+  <p>Die Quests üben die Teilkompetenzen der Einheitenplanung. Gelb markiert, was schon als Mini-App oder Material vorliegt und nur eingebaut werden muss. Inhalte richten sich nach dem Bildungsplan, also in E7 nur Anweisung und Schleife mit fester Anzahl.</p>
+  <div class="grid" id="list"></div>
+ </div>
+</section>
+
+<section class="band" id="spiel" style="background:var(--card)">
+ <div class="in">
+  <h2>Das Spiel ersetzt keinen Unterricht, es rahmt ihn</h2>
+  <p>Ein Ort passt zu einer Einheit. Die Lehrkraft schaltet ihn frei, wenn die Einheit beginnt. So sieht eine typische Doppelstunde aus:</p>
+  <div class="lesson" aria-label="Ablauf einer Doppelstunde">
+   <div style="background:#1F4E79;flex:1">Teaser im Spiel · 5 Min.</div>
+   <div style="background:#3a6e9c;flex:5">Unterricht mit AB, Erarbeitung · 50 Min.</div>
+   <div style="background:#F5B921;color:#14202b;flex:3">Quest im Spiel · 20 Min.</div>
+   <div style="background:#2f8a7d;flex:1">Merksatz · 5 Min.</div>
+  </div>
+  <p class="note">Weitere Quests laufen als Hausaufgabe oder im Wochenplan, wie in der Einheitenplanung vorgesehen.</p>
+  <div class="rules" style="margin-top:22px">
+   <div><h3>Keine Rangliste</h3><p>Sterne gibt es für sich selbst. Statt Wettbewerb gibt es ein Klassenziel: Wenn alle zusammen genug Orte repariert haben, beginnt das Inselfest.</p></div>
+   <div><h3>Fehler kosten nichts</h3><p>Lena gibt nach einem Fehlversuch einen Tipp, beim zweiten zeigt sie den Lösungsweg. Jede Quest lässt sich wiederholen.</p></div>
+   <div><h3>Echte-Welt-Aufträge</h3><p>Was im echten Werkzeug passieren muss (Steckbrief in IServ Office, Chat-Vertrag, Präsentation), erscheint als Auftrag. Die Lehrkraft hakt ihn ab, dann gibt es den Stempel.</p></div>
+   <div><h3>Kein freies Schreiben</h3><p>Die Kinder wählen, ordnen und bauen, sie tippen keine eigenen Texte ins Spiel. So landen keine persönlichen Inhalte auf dem Server, und es gibt keinen Chat zwischen Kindern.</p></div>
+   <div><h3>Für alle bedienbar</h3><p>Große Knöpfe, Vorlesen jedes Textes per Knopf (Ava-Stimme wie in den Videos), Tastaturbedienung, läuft auf Schul-PCs und Tablets.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="vorbilder">
+ <div class="in">
+  <h2>Gelernt von bewährten Lernspielen, aber passend zum neuen Bildungsplan</h2>
+  <p>Kein Spiel deckt den Bildungsplan 5/6 ab. Die Vorbilder liefern Ideen für einzelne Teile.</p>
+  <div class="cmp">
+   <div class="h"><span>Vorbild</span><span>Was wir übernehmen</span><span>Was Bitania anders macht</span></div>
+   <div><b>Interland (Google)</b><span>Themeninseln als Weltkarte, kurze Runden zu Sicherheit im Netz</span><span>Arcade-Runden ohne Unterrichtsbezug, englische Herkunft; Bitania folgt den Einheiten und dem Merksatz</span></div>
+   <div><b>Internet-ABC Lernmodule</b><span>Kindgerechte Sprache, Surfschein als Abschluss</span><span>Für Grundschule gedacht; unser Abschluss ist der Medienpass mit Stempeln je Einheit</span></div>
+   <div><b>Programmieren mit der Maus, Lightbot, Blockly Games</b><span>Rasterwelt, Befehle als Blöcke, Sterne für kurze Programme</span><span>Befehle gleich wie in der Klassenarbeit (schritt, links, rechts, wiederhole), keine Verzweigungen</span></div>
+   <div><b>NEPO Missions, Soekia</b><span>Mission mit Geschichte; Suchmaschine von innen zeigen</span><span>Als eingebettete Quest statt als eigenes Programm</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="login" style="background:var(--card)">
+ <div class="in">
+  <h2>Anmeldung mit IServ, Spielstände bleiben auf Servern der Schule</h2>
+  <p>„iSurf“ meint vermutlich IServ. IServ kann externe Anwendungen per Single-Sign-On (OAuth 2 / OpenID Connect) anbinden. Die Kinder melden sich mit ihrem normalen IServ-Konto an, das Spiel bekommt nur eine Kennung, den Anzeigenamen und die Klassengruppe. Nebenbei üben sie so den Login aus E1.</p>
+  <div class="opts">
+   <div class="opt best"><span class="lbl">Ziel</span><h3>IServ Single-Sign-On</h3><ul><li>In IServ unter Verwaltung › System › Single-Sign-On einen Eintrag anlegen (Netzwerkberater, Admin-Rechte)</li><li>Scopes: openid, profile, groups bzw. roles</li><li>Klasse aus der IServ-Gruppe, Lehrkraft an der Rolle erkennbar</li><li>Keine neuen Passwörter</li></ul></div>
+   <div class="opt"><span class="lbl">Start und Rückfall</span><h3>Klassencode und Bildpasswort</h3><ul><li>Lehrkraft legt eine Klasse an und druckt Login-Karten mit Tiernamen (z. B. Fuchs-17)</li><li>Keine echten Namen im System, die Zuordnung liegt nur auf Papier bei der Lehrkraft</li><li>Sofort nutzbar, ohne Admin</li></ul></div>
+   <div class="opt"><span class="lbl">Notlösung</span><h3>Ohne Server</h3><ul><li>Spielstand nur im Browser, Fortschritt als Stempel-Code zum Abschreiben</li><li>Keine Datenverarbeitung durch die Schule</li><li>Auf geteilten Schul-PCs geht der Stand verloren, keine Lehrkräfte-Ansicht</li></ul></div>
+  </div>
+  <div class="two">
+   <div class="ok"><h3>Was gespeichert wird</h3><ul><li>Pseudonyme Kennung (IServ-ID oder Tiername)</li><li>Klasse</li><li>Je Quest: gelöst ja/nein, Sterne, Datum</li><li>Je Aufgabe anonym gezählt, welche Antwort gewählt wurde (für die Lehrkraft)</li></ul></div>
+   <div class="no"><h3>Was nie gespeichert wird</h3><ul><li>Freitexte, Fotos, Chatnachrichten</li><li>E-Mail, Geburtsdatum, Passwort</li><li>Tracking, Werbung, Analyse-Dienste</li><li>Schriften und Skripte von fremden Servern (alles selbst gehostet)</li></ul></div>
+  </div>
+  <p style="margin-top:18px"><b>Datenschutz-Fahrplan:</b> Schulleitung und Datenschutzbeauftragte früh einbinden, Eintrag ins Verzeichnis der Verarbeitungstätigkeiten, Auftragsverarbeitungsvertrag mit dem Hoster, Löschung aller Spielstände nach Ende von Klasse 6, kurze Elterninfo. Die genaue Rechtsgrundlage klärt die oder der Datenschutzbeauftragte; mit reinem Pseudonym und ohne Freitexte ist das Risiko gering.</p>
+ </div>
+</section>
+
+<section class="band" id="technik">
+ <div class="in">
+  <h2>Eine schlanke Web-App, deren Inhalte Lehrkräfte selbst ändern können</h2>
+  <div class="arch">
+   <div class="box"><h3>Browser der Kinder</h3><p>Web-App (TypeScript, SVG-Karte, Blockly für E7), offline-fähig, läuft auf PC und Tablet</p></div>
+   <div class="arrow">Spielstand</div>
+   <div class="box"><h3>Spielserver der Schule</h3><p>Kleiner Server mit SQLite-Datenbank, z. B. beim Schulträger oder einem deutschen Hoster mit AV-Vertrag</p></div>
+   <div class="arrow">Anmeldung</div>
+   <div class="box"><h3>IServ (grimmels-og.de)</h3><p>Single-Sign-On per OpenID Connect, liefert Kennung, Name und Gruppe</p></div>
+  </div>
+  <div class="rules">
+   <div><h3>Inhalte als Dateien</h3><p>Jede Quest ist eine Textdatei (Fragen, Antworten, Tipps, Merksatz). Texte ändern geht ohne Programmieren, ein neues Schuljahr braucht keinen Umbau.</p></div>
+   <div><h3>Wenige Quest-Typen</h3><p>Rund acht Bausteine tragen alle 29 Quests: Sortieren, Zuordnen, Detektiv-Fall, Chat-Simulation, Rasterwelt, Code-Knacker, Formatier-Trainer, Routen-Puzzle.</p></div>
+   <div><h3>Grafik im Lena-Stil</h3><p>Lena in ihren acht Posen ist da. Karte, Orte und Glitchi entstehen im selben Zeichenstil mit dem Bildgenerator, mit dem auch Lena gemacht wurde.</p></div>
+   <div><h3>Teilen im Kollegium</h3><p>Der Quellcode kann unter CC BY-NC-SA bzw. einer freien Software-Lizenz anderen Schulen angeboten werden, jede Schule hostet selbst.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lehrkraft" style="background:var(--card)">
+ <div class="in">
+  <h2>Die Lehrkraft sieht auf einen Blick, wo die Klasse hängt</h2>
+  <p>Die Ansicht ist für Übung und Rückmeldung gedacht, nicht für Noten. Orte werden passend zur Unterrichtsplanung freigeschaltet.</p>
+  <div class="teacher">
+   <div class="tbar"><span>Klasse 5b · Westinsel</span><span class="sw" id="sw"></span></div>
+   <div class="scroll"><table id="tt"></table></div>
+   <div class="miss" id="miss"></div>
+  </div>
+  <p class="note" style="margin-top:8px">Beispieldaten. Weitere Funktionen: Echte-Welt-Aufträge abhaken, Login-Karten drucken, Medienpass als PDF für die Klasse.</p>
+ </div>
+</section>
+
+<section class="band" id="fahrplan">
+ <div class="in">
+  <h2>In drei Schritten zur ganzen Insel, bevor die nächsten Fünfer kommen</h2>
+  <div class="months"><div></div><div><span>Jan 27</span><span>Mär</span><span>Mai</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Jan 28</span></div></div>
+  <div class="plan" id="plan"></div>
+  <p class="note" style="margin-top:10px">Schätzung. Der Takt hängt vor allem davon ab, wann Testklassen verfügbar sind und wann IServ-SSO eingerichtet wird.</p>
+  <div class="effort">
+   <div><b>≈ 6–8</b>Arbeitssitzungen mit Claude für Grundgerüst, Karte, Login und Lehrkräfte-Ansicht</div>
+   <div><b>≈ 1–2</b>Sitzungen je Ort; E2–E5 schneller, weil die Mini-Apps schon da sind</div>
+   <div><b>≈ 1–2 Std.</b>deiner Zeit je Ort: Texte prüfen, mit Kindern testen</div>
+   <div><b>1 Termin</b>mit Netzwerkberater und Datenschutz für SSO und Hosting</div>
+  </div>
+ </div>
+</section>
+
+<section class="band dec" id="offen">
+ <div class="in">
+  <h2>Was du entscheiden solltest, bevor gebaut wird</h2>
+  <ol>
+   <li><b>Name und Geschichte:</b> Passt „Bitania“ mit Glitchi, oder lieber eine Schule, eine Stadt oder ein Raumschiff als Welt?</li>
+   <li><b>Hosting:</b> Gibt es beim Schulträger oder Kreismedienzentrum einen Server, auf dem eine kleine Web-App laufen darf? Sonst ein deutscher Hoster mit AV-Vertrag.</li>
+   <li><b>IServ-SSO:</b> Ist der Netzwerkberater bereit, einen Single-Sign-On-Eintrag anzulegen? Bis dahin starten wir mit Klassencodes.</li>
+   <li><b>Pilotklasse:</b> Welche Klasse testet den Prototyp im Frühjahr?</li>
+  </ol>
+  <p class="src">Quellen: IServ-OAuth-Endpunkte und Einrichtung laut <a href="https://dokuwiki.org/plugin:oauthgeneric:iserv">DokuWiki-Anleitung zu IServ</a>; Einheiten aus der IuM-Einheitenplanung 5/6 und der Planung Klasse 6.</p>
+ </div>
+</section>
+
+<script>
+{
+const P=[
+{n:1,k:5,x:160,y:440,ort:"Hafen und Inseltor",e:"Mein digitaler Arbeitsplatz",ds:"4 DS",img:"winkt",prob:"Lenas Passwort klappt nicht, und ihr Referat ist verschwunden.",q:["Torwächter: aus Wortkarten ein starkes Passwort bauen, die Stärkeanzeige wächst mit (nie das echte Passwort eingeben)","Maschinenraum: Geräte nach Eingabe, Verarbeitung, Ausgabe sortieren und den Turm Hardware, Betriebssystem, Programme stapeln","Das verlorene Referat: das Archiv in Ordner aufräumen und Lenas Datei über ihren Pfad finden"],tk:"3.1.5.1 (1)–(4) · 3.1.1.1 (1) · 3.1.4.1 (1), (6), (7)",have:["Teaser E1"]},
+{n:2,k:5,x:235,y:245,ort:"Suchturm",e:"Suchen, finden, prüfen",ds:"2 DS",img:"lupe",prob:"Zwei Millionen Treffer zum Faultier, und die Seiten widersprechen sich.",q:["Index-Maschine: Seiten in eine Mini-Suchmaschine füttern und sehen, wie der Index Wörter findet","Suchwort-Angeln: die besten Suchbegriffe für eine Frage auswählen","Quellen-Detektiv: Faultier-Fall mit WER, WANN, WARUM, WAS lösen"],tk:"3.1.2.1 (1)–(4) · 3.1.2.2 (6), (7)",have:["App Quellen-Detektiv","Teaser E2"]},
+{n:3,k:5,x:385,y:190,ort:"Druckerei Buchstabensalat",e:"Texte verarbeiten und gestalten",ds:"5 DS",img:"laptop",prob:"Lenas Steckbrief ist eine Textwüste und verrutscht bei jedem Wort.",q:["Zeichen oder Absatz? Formatier-Befehle in die richtige Kiste sortieren","Mach's nach! Einen Steckbrief im nachgebauten Writer genau nachformatieren","Tabellen-Puzzle: einen Stundenplan in eine Tabelle bringen; danach Echte-Welt-Auftrag Steckbrief in IServ Office"],tk:"3.1.5.1 (5)–(9)",have:["App Mach's nach!","Teaser E3"]},
+{n:4,k:5,x:430,y:370,ort:"Markt der tausend Angebote",e:"Meine Medienwelt",ds:"3 DS",img:"denkt",prob:"Überall Turnschuh-Werbung, und die Gratis-App will Kontakte und Standort.",q:["Feed-Check: Posts als Werbung, Schleichwerbung, keine Werbung oder Falle einordnen","App-Stand: entscheiden, welche Berechtigungen eine App wirklich braucht","Datenspuren-Detektiv: Mias Tag verfolgen, Spuren sammeln, wer verdient daran?"],tk:"3.1.1.1 (2)–(6) · 3.1.1.2 (1)–(3)",have:["App Feed-Check","AB E4-2","Teaser E4"]},
+{n:5,k:5,x:300,y:470,ort:"Plauderplatz",e:"Der Klassenchat",ds:"2 DS",img:"tipp",prob:"87 Nachrichten und ein peinliches Foto von Tim. Was soll Lena tun?",q:["Wie kommt das an? Chat-Simulator mit fünf Situationen","Regel-Werkstatt: aus Bausteinen Chat-Regeln bauen; danach Echte-Welt-Auftrag Chat-Vertrag der Klasse"],tk:"3.1.4.1 (2)–(5)",have:["App Wie kommt das an?","AB E5-1","Teaser E5"]},
+{n:6,k:6,x:650,y:160,ort:"Leuchtturm und Hafenlager",e:"Codes überall",ds:"2 DS",img:"lupe",prob:"Lenas Akku ist leer, nur die Taschenlampe geht. Wie erreicht sie Mia?",q:["Lichtsignale: Lenas Morse-Nachricht vom Leuchtturm entschlüsseln und antworten","Tasträtsel: das Türschild in Braille lesen","Lager-Scanner: Code-39-Etiketten zusammensetzen und entscheiden, welcher Code wofür passt"],tk:"3.1.2.2 (9)–(11)",have:["ZSL-Material","Teaser E6"]},
+{n:7,k:6,x:790,y:210,ort:"Roboterwerkstatt",e:"Erste Schritte in der Programmierung",ds:"5–6 DS",img:"laptop",prob:"Lenas Roboter macht, was sie sagt, nicht was sie meint.",q:["Präzise Befehle: Robo mit schritt, links, rechts durchs Raster steuern","Der lange Gang: aus 20 Befehlen eine Schleife mit fester Anzahl machen, Sterne für kurze Programme","Was macht dieses Programm? Den Weg vorhersagen, bevor er läuft; Flussdiagramm lesen"],tk:"3.1.3.1 (1)–(6)",have:["KA-Notation","Teaser E7"]},
+{n:8,k:6,x:885,y:300,ort:"Gerüchteküche",e:"Wer steckt dahinter? und KI",ds:"2 DS",img:"denkt",prob:"Wundergetränke, Schulausfall-Gerüchte und ein Chatbot, der alles weiß.",q:["Wer steckt dahinter? Sieben Posts Akteuren und Motiven zuordnen","Mensch oder Maschine? Inhalte einordnen","Frag-Bot prüfen: zwei Fehler in einer KI-Antwort mit dem Lexikon finden"],tk:"3.1.2.2 (1)–(5), (8)",have:["AB E8-1 Feed","AB E8-2","Teaser E8"]},
+{n:9,k:6,x:820,y:435,ort:"Datenpost",e:"Internet und soziale Medien",ds:"3–4 DS",img:"tipp",prob:"Ein Foto reist zu Oma, ein anderes wird ohne Frage gepostet.",q:["Paket-Reise: Pakete über Router schicken, bei Störung umleiten; Client und Server erkennen","Wohin damit? USB, IServ oder Cloud für Situationen wählen","Foto ohne Frage: Recht am eigenen Bild an Fällen prüfen und bei Cybermobbing die hilfreichen Schritte wählen"],tk:"3.1.4.2 (1)–(8)",have:["AB E9-1 bis 3","KV Paketspiel","Teaser E9"]},
+{n:10,k:6,x:670,y:440,ort:"Festbühne",e:"Medienprojekt und Urheberrecht",ds:"2–3 DS",img:"daumen",prob:"Das perfekte Foto gehört jemand anderem, und die Folien langweilen alle.",q:["Bilderjagd mit Lizenz: Bilder für das Festplakat nach CC-Regeln wählen und die Quellenangabe richtig zusammensetzen","Wirkung testen: zwei Plakatentwürfe vergleichen und den passenden zur Absicht wählen","Finale Inselfest: Glitchi bekommt seine Aufgabe; Echte-Welt-Auftrag ist die praktische Prüfung"],tk:"3.1.5.2 (1)–(6)",have:["PP E10","BB E10","Teaser E10"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pins=document.getElementById('pins');
+pins.innerHTML=P.map(p=>`<g class="pin" tabindex="0" role="button" data-n="${p.n}" aria-label="E${p.n} ${esc(p.ort)}" transform="translate(${p.x},${p.y})">
+<ellipse cx="3" cy="24" rx="24" ry="7" fill="#000" opacity=".22"/>
+<circle class="r" r="24" fill="#fff" stroke="${p.k==5?'#1F4E79':'#2f8a7d'}" stroke-width="5"/>
+<text y="8" text-anchor="middle" font-size="22" fill="${p.k==5?'#1F4E79':'#2f8a7d'}">E${p.n}</text>
+<rect x="${-(p.ort.length*4.6+10)}" y="30" width="${p.ort.length*9.2+20}" height="24" rx="12" fill="#14202b" opacity=".78"/>
+<text y="47" text-anchor="middle" font-size="15" fill="#fff" style="font-family:Nunito,sans-serif;font-weight:700">${esc(p.ort)}</text></g>`).join('');
+document.getElementById('list').innerHTML=P.map(p=>`<article class="place k${p.k}" id="e${p.n}">
+<header><span class="num">E${p.n}</span><div><h3>${esc(p.ort)}</h3><small>${esc(p.e)} · Klasse ${p.k} · ${p.ds}</small></div></header>
+<div class="prob">„${esc(p.prob)}“</div>
+<ul>${p.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<span class="tag">TK ${esc(p.tk)}</span>${p.have.map(h=>`<span class="tag have">${esc(h)}</span>`).join('')}</article>`).join('');
+const go=n=>{document.querySelectorAll('.place').forEach(e=>e.classList.toggle('on',e.id=='e'+n));document.getElementById('e'+n).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)go(g.dataset.n)});
+pins.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const g=e.target.closest('.pin');if(g){e.preventDefault();go(g.dataset.n)}}});
+
+const kids=[["Fuchs-17",[3,3,2,1,0]],["Eule-04",[3,2,3,0,0]],["Otter-22",[2,1,0,0,0]],["Luchs-09",[3,3,3,2,0]],["Igel-13",[3,1,1,0,0]],["Dachs-30",[1,0,0,0,0]]];
+const unlocked=[true,true,true,false,false];
+const star=s=>s?'★'.repeat(s)+'☆'.repeat(3-s):'–';
+const draw=()=>{
+ document.getElementById('sw').innerHTML=unlocked.map((u,i)=>`<button type="button" id="u${i+1}" aria-pressed="${u}">E${i+1} ${u?'frei':'gesperrt'}</button>`).join('');
+ document.getElementById('tt').innerHTML='<tr><th>Kind</th>'+unlocked.map((u,i)=>`<th>E${i+1}</th>`).join('')+'</tr>'+kids.map(k=>`<tr><td>${k[0]}</td>${k[1].map((s,i)=>`<td class="st">${unlocked[i]?star(s):'<span class="note">gesperrt</span>'}</td>`).join('')}</tr>`).join('');
+ document.getElementById('miss').innerHTML='<b>Häufigster Stolperstein:</b> E2, Quellen-Detektiv: 61 % halten die Seite mit den meisten Likes für die verlässlichste. Gut für ein Klassengespräch.';
+};
+draw();
+document.getElementById('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1)-1;unlocked[i]=!unlocked[i];draw()});
+
+const plan=[["Prototyp: Karte, E1, E2, Klassencode",0,2,""],["Test in einer Pilotklasse",2,1.2,"y"],["Westinsel E3–E5 und Lehrkräfte-Ansicht",3,3,""],["IServ-SSO und Hosting klären",1,5,"g"],["Einsatz Klasse 5 (1. Halbjahr)",8,4,"y"],["Ostinsel E6–E10",7,5,""]];
+document.getElementById('plan').innerHTML=plan.map(r=>`<div class="row"><span>${r[0]}</span><div class="track"><div class="bar ${r[3]}" style="left:${r[1]/12*100}%;width:${r[2]/12*100}%">${r[2]>=2?Math.round(r[2])+' Mon.':''}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
