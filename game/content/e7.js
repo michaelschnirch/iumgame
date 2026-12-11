@@ -1,0 +1,55 @@
+// Ort E7 Roboterwerkstatt – Bildungsplan 3.1.3.1 (1)–(6).
+// Nur Anweisungen (schritt, links, rechts) und Schleife mit fester Anzahl. Keine Verzweigungen.
+//
+// Kartenzeichen: "#" Kiste/Wand, "." Boden, "S" Start, "Z" Ziel, "A"/"B"/"C" Antwortfelder (Quest 3).
+// dir: Blickrichtung am Start: "N", "O", "S", "W".
+// best: kürzeste Lösung in Blöcken (ein "wiederhole"-Block zählt 1, sein Inhalt zählt mit).
+window.BITANIA = window.BITANIA || {};
+window.BITANIA.e7 = {
+  id: "e7",
+  teaser: "Lena hat einen kleinen Roboter geschenkt bekommen. Er soll durch ein Labyrinth zum Ziel fahren. Doch der Roboter macht genau das, was sie sagt, und nicht das, was sie meint. Er knallt gegen die Wand. Und für den langen Gang muss Lena zwanzigmal „schritt“ schreiben. Das muss doch einfacher gehen!",
+  merksatz: "Ein Algorithmus ist eine eindeutige Folge von Anweisungen, die Schritt für Schritt ausgeführt wird. Wiederholen sich Anweisungen, schreibt man sie mit „wiederhole n mal“ nur einmal auf.",
+  quests: [
+    {
+      id: "e7-q1", type: "robot", title: "Präzise Befehle",
+      intro: "Robo versteht nur drei Befehle: schritt, links und rechts. Bring ihn zur Flagge!",
+      palette: ["schritt", "links", "rechts"],
+      levels: [
+        { map: ["#######", "#S...Z#", "#######"], dir: "O", best: 4,
+          hint: "Zähle die Felder bis zur Flagge. Für jedes Feld braucht Robo einen „schritt“." },
+        { map: ["#######", "#S..###", "###.###", "###..Z#", "#######"], dir: "O", best: 8,
+          hint: "„rechts“ dreht Robo nur auf der Stelle. Danach muss er erst wieder einen Schritt machen." },
+        { map: ["######", "#S...#", "####.#", "#Z...#", "######"], dir: "O", best: 10,
+          hint: "Schau, wohin Robo blickt, bevor du drehst. Rechts und links sind von Robo aus gesehen!" }
+      ]
+    },
+    {
+      id: "e7-q2", type: "robot", title: "Der lange Gang",
+      intro: "Jetzt gibt es einen neuen Befehl: „wiederhole n mal“. Was darin steht, macht Robo mehrmals. Schaffst du es mit wenigen Blöcken?",
+      palette: ["schritt", "links", "rechts", "wiederhole"],
+      levels: [
+        { map: ["############", "#S........Z#", "############"], dir: "O", best: 2,
+          hint: "Neun Schritte geradeaus. Lege „wiederhole“ ein, stelle die Zahl ein und packe einen „schritt“ hinein." },
+        { map: ["#######", "#S.####", "##..###", "###..##", "####.Z#", "#######"], dir: "O", best: 6,
+          hint: "Die Treppe hat ein Muster: schritt, rechts, schritt, links. Wie oft kommt es vor?" },
+        { map: ["######", "#S...#", "#Z##.#", "#.##.#", "#....#", "######"], dir: "O", best: 7,
+          hint: "Drei Schritte, dann rechts drehen. Das wiederholt sich. Am Ende fehlt nur noch ein kurzes Stück." }
+      ]
+    },
+    {
+      id: "e7-q3", type: "predict", title: "Was macht dieses Programm?",
+      intro: "Lena hat Programme geschrieben, aber nicht ausprobiert. Wo landet Robo? Erst überlegen, dann tippen!",
+      items: [
+        { map: ["#######", "#.....#", "#C.A..#", "#..B..#", "#.....#", "#S....#", "#######"], dir: "N",
+          program: [["wiederhole", 3, [["schritt"]]], ["rechts"], ["schritt"], ["schritt"]],
+          note: "Tipp: Fahre mit dem Finger auf dem Bildschirm mit." },
+        { map: ["#######", "#S....#", "#.....#", "#..C..#", "#.....#", "#A...B#", "#######"], dir: "S", startOption: true,
+          program: [["wiederhole", 4, [["schritt"], ["links"]]]],
+          note: "Achtung, hier gibt es eine Überraschung." },
+        { map: ["#######", "#.....#", "#B...C#", "#.....#", "#.....#", "#..S.A#", "#######"], dir: "N", flow: true,
+          program: [["schritt"], ["wiederhole", 2, [["links"], ["schritt"], ["rechts"], ["schritt"]]]],
+          note: "Dieses Programm ist als Flussdiagramm gezeichnet. Folge den Pfeilen." }
+      ]
+    }
+  ]
+};
