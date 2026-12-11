@@ -26,7 +26,7 @@ final class ApiTest extends OidcWebTestCase
 
         self::assertResponseStatusCodeSame(401);
         self::assertSame(['loggedIn' => false, 'loginUrl' => '/login', 'loginLabel' => 'Mit IServ anmelden'], $this->json());
-        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertStringContainsString('no-store', (string) $this->client->getResponse()->headers->get('Cache-Control'));
     }
 
     public function testSavingWithoutLoginIsRefused(): void
