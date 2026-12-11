@@ -174,3 +174,22 @@ h2.small{font-size:18px}
 .chip:disabled{opacity:1}
 /* Server-Betrieb: Anmelde-Link und Hinweis auf nicht gespeicherten Spielstand */
 .bar .unsaved{color:#b4560b;font-weight:700}
+/* Lehrkräfte-Ansicht */
+.teacher{max-width:1100px;margin:0 auto;padding:16px max(3vw,12px);display:grid;gap:16px;justify-items:stretch}
+.teacher>.card{width:100%}
+.teacher .card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 2px 0 var(--line)}
+.teacher .pick{display:flex;gap:10px;align-items:center;font-weight:700}
+.teacher select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--blue);min-height:44px}
+.teacher .places{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px}
+.teacher .places label{display:flex;gap:8px;align-items:center;min-height:40px}
+.teacher .places input{flex:none;width:22px;height:22px;accent-color:var(--blue)}
+.teacher .places .off{color:var(--soft)}
+.teacher .tablewrap{overflow-x:auto}
+.prog-table{border-collapse:collapse;width:100%;font-size:15px}
+.prog-table th,.prog-table td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:bottom}
+.prog-table th[scope=row]{text-align:left}
+.prog-table thead th{color:var(--blue)}
+.prog-table small{color:var(--soft);font-weight:400}
+.prog-table .st{color:#b98500;white-space:nowrap}
+.prog-table .st.none{color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

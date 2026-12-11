@@ -6,7 +6,9 @@ namespace App\Controller;
 
 use App\Entity\Player;
 use App\Entity\QuestProgress;
+use App\Entity\SchoolClass;
 use App\Repository\QuestProgressRepository;
+use App\Repository\SchoolClassRepository;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
@@ -33,6 +35,7 @@ final class ApiController extends AbstractController
     public function __construct(
         private readonly string $loginLabel,
         private readonly QuestProgressRepository $progress,
+        private readonly SchoolClassRepository $classes,
         private readonly EntityManagerInterface $em,
         private readonly ClockInterface $clock,
     ) {
@@ -63,6 +66,7 @@ final class ApiController extends AbstractController
             'logoutUrl' => $this->generateUrl('app_logout'),
             'logoutToken' => $csrf->getToken('logout')->getValue(),
             'progress' => (object) $progress,
+            'unlocked' => $this->unlockedPlaces($player),
         ]));
     }
 
@@ -107,6 +111,25 @@ final class ApiController extends AbstractController
         }
 
         return $this->noStore(new JsonResponse(['questId' => $questId, 'stars' => $entry->getStars()]));
+    }
+
+    /**
+     * Places a child may play: everything its classes unlocked. Null means no limit
+     * (teachers, and children whose group is not used as a game class yet).
+     *
+     * @return list<string>|null
+     */
+    private function unlockedPlaces(Player $player): ?array
+    {
+        if ($player->isTeacher()) {
+            return null;
+        }
+        $classes = $this->classes->findByGroupKeys(array_column($player->getGroupList(), 'key'));
+        if ([] === $classes) {
+            return null;
+        }
+
+        return SchoolClass::normalizePlaces(array_merge(...array_map(static fn (SchoolClass $c): array => $c->getUnlockedPlaces(), $classes)));
     }
 
     private function error(string $message, int $status): JsonResponse

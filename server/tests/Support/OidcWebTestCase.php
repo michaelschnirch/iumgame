@@ -24,7 +24,7 @@ abstract class OidcWebTestCase extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
-        $this->entityManager()->getConnection()->executeStatement('TRUNCATE quest_progress, player RESTART IDENTITY CASCADE');
+        $this->entityManager()->getConnection()->executeStatement('TRUNCATE quest_progress, player, school_class RESTART IDENTITY CASCADE');
     }
 
     protected function entityManager(): EntityManagerInterface

@@ -35,9 +35,23 @@
         </li>
         <li>
             <form method="post">
+                <input type="hidden" name="username" value="schueler3">
+                <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000103&quot;, &quot;preferred_username&quot;: &quot;schueler3&quot;, &quot;name&quot;: &quot;Ella Exempel&quot;, &quot;given_name&quot;: &quot;Ella&quot;, &quot;family_name&quot;: &quot;Exempel&quot;, &quot;iserv:groups&quot;: {&quot;6b00000000000001&quot;: {&quot;id&quot;: &quot;grp6bTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6b&quot;, &quot;name&quot;: &quot;Klasse 6b&quot;}}, &quot;iserv:roles&quot;: []}">
+                <button type="submit"><strong>schueler3</strong><br><span>Kind aus Klasse 6b</span></button>
+            </form>
+        </li>
+        <li>
+            <form method="post">
                 <input type="hidden" name="username" value="lehrer1">
                 <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000201&quot;, &quot;preferred_username&quot;: &quot;lehrer1&quot;, &quot;name&quot;: &quot;Tom Testlehrer&quot;, &quot;given_name&quot;: &quot;Tom&quot;, &quot;family_name&quot;: &quot;Testlehrer&quot;, &quot;iserv:groups&quot;: {&quot;6a00000000000001&quot;: {&quot;id&quot;: &quot;grp6aTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6a&quot;, &quot;name&quot;: &quot;Klasse 6a&quot;}, &quot;ko00000000000001&quot;: {&quot;id&quot;: &quot;grpKollegiumTestTest01&quot;, &quot;act&quot;: &quot;kollegium&quot;, &quot;name&quot;: &quot;Kollegium&quot;}}, &quot;iserv:roles&quot;: [{&quot;uuid&quot;: &quot;3f2a9b7c-0000-4c11-8d2e-000000000101&quot;, &quot;id&quot;: &quot;ROLE_TEACHER&quot;, &quot;displayName&quot;: &quot;Lehrer&quot;}]}">
                 <button type="submit"><strong>lehrer1</strong><br><span>Lehrkraft (Rolle Lehrer, Gruppen 6a und kollegium)</span></button>
+            </form>
+        </li>
+        <li>
+            <form method="post">
+                <input type="hidden" name="username" value="lehrer2">
+                <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000202&quot;, &quot;preferred_username&quot;: &quot;lehrer2&quot;, &quot;name&quot;: &quot;Tina Testlehrerin&quot;, &quot;given_name&quot;: &quot;Tina&quot;, &quot;family_name&quot;: &quot;Testlehrerin&quot;, &quot;iserv:groups&quot;: {&quot;6b00000000000001&quot;: {&quot;id&quot;: &quot;grp6bTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6b&quot;, &quot;name&quot;: &quot;Klasse 6b&quot;}}, &quot;iserv:roles&quot;: [{&quot;uuid&quot;: &quot;3f2a9b7c-0000-4c11-8d2e-000000000101&quot;, &quot;id&quot;: &quot;ROLE_TEACHER&quot;, &quot;displayName&quot;: &quot;Lehrer&quot;}]}">
+                <button type="submit"><strong>lehrer2</strong><br><span>Lehrkraft nur in Klasse 6b (darf 6a nicht sehen)</span></button>
             </form>
         </li>
         <li>

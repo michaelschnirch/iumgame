@@ -8,7 +8,11 @@
             "given_name": "Mia",
             "family_name": "Muster",
             "iserv:groups": {
-                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"}
+                "6a00000000000001": {
+                    "id": "grp6aTestTestTest00001",
+                    "act": "klasse.6a",
+                    "name": "Klasse 6a"
+                }
             },
             "iserv:roles": []
         }
@@ -20,7 +24,29 @@
             "preferred_username": "schueler2",
             "name": "Ben Beispiel",
             "iserv:groups": {
-                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"}
+                "6a00000000000001": {
+                    "id": "grp6aTestTestTest00001",
+                    "act": "klasse.6a",
+                    "name": "Klasse 6a"
+                }
+            },
+            "iserv:roles": []
+        }
+    },
+    "schueler3": {
+        "description": "Kind aus Klasse 6b",
+        "claims": {
+            "iserv:uuid": "b1b2c3d4-0000-4000-8000-000000000103",
+            "preferred_username": "schueler3",
+            "name": "Ella Exempel",
+            "given_name": "Ella",
+            "family_name": "Exempel",
+            "iserv:groups": {
+                "6b00000000000001": {
+                    "id": "grp6bTestTestTest00001",
+                    "act": "klasse.6b",
+                    "name": "Klasse 6b"
+                }
             },
             "iserv:roles": []
         }
@@ -34,11 +60,47 @@
             "given_name": "Tom",
             "family_name": "Testlehrer",
             "iserv:groups": {
-                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"},
-                "ko00000000000001": {"id": "grpKollegiumTestTest01", "act": "kollegium", "name": "Kollegium"}
+                "6a00000000000001": {
+                    "id": "grp6aTestTestTest00001",
+                    "act": "klasse.6a",
+                    "name": "Klasse 6a"
+                },
+                "ko00000000000001": {
+                    "id": "grpKollegiumTestTest01",
+                    "act": "kollegium",
+                    "name": "Kollegium"
+                }
             },
             "iserv:roles": [
-                {"uuid": "3f2a9b7c-0000-4c11-8d2e-000000000101", "id": "ROLE_TEACHER", "displayName": "Lehrer"}
+                {
+                    "uuid": "3f2a9b7c-0000-4c11-8d2e-000000000101",
+                    "id": "ROLE_TEACHER",
+                    "displayName": "Lehrer"
+                }
+            ]
+        }
+    },
+    "lehrer2": {
+        "description": "Lehrkraft nur in Klasse 6b (darf 6a nicht sehen)",
+        "claims": {
+            "iserv:uuid": "b1b2c3d4-0000-4000-8000-000000000202",
+            "preferred_username": "lehrer2",
+            "name": "Tina Testlehrerin",
+            "given_name": "Tina",
+            "family_name": "Testlehrerin",
+            "iserv:groups": {
+                "6b00000000000001": {
+                    "id": "grp6bTestTestTest00001",
+                    "act": "klasse.6b",
+                    "name": "Klasse 6b"
+                }
+            },
+            "iserv:roles": [
+                {
+                    "uuid": "3f2a9b7c-0000-4c11-8d2e-000000000101",
+                    "id": "ROLE_TEACHER",
+                    "displayName": "Lehrer"
+                }
             ]
         }
     },
