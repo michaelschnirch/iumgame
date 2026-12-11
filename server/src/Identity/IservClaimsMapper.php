@@ -11,7 +11,7 @@ use Psr\Log\LoggerInterface;
  * (michaelschnirch/klassenfahrten-app, src/Iserv/IservClaimsMapper.php):
  * - "iserv:uuid":   user UUID ("uuid" is accepted as fallback)
  * - "iserv:groups": map with meaningless keys (or list) of {"id", "act": account name, "name": display name}
- * - "iserv:roles":  list of {"uuid", "id": technical name such as ROLE_TEACHER, "displayName"}
+ * - "iserv:roles":  list of {"uuid", "id": technical name such as ROLE_TEACHER, "displayName"}.
  *
  * Unexpected structures result in "no groups"/"no roles" and a log entry without personal data.
  */
