@@ -9,11 +9,11 @@
 | E5 | 11.12.2026 | Arbeitsort: alles in diesem Repository (Material, Konzept, Code), damit Michael von überall weiterarbeiten kann. | Michael |
 | E7 | 11.12.2026 | Repo bleibt **öffentlich**, damit andere Schulen (KMZ) es nutzen können. Deshalb nie KA, Lösungen, Zugangsdaten oder Echtdaten ins Repo. | Michael |
 | E8 | 11.12.2026 | Lizenzen: Code **AGPL-3.0-or-later**, Inhalte **CC BY-NC-SA 4.0**. | Claude (Vorschlag, Michael gefragt) |
+| E9 | 11.12.2026 | Pilot: IuM in Michaels Klasse 6 startet am **1.2.2027**. Server mit IServ-Login muss bis **Mitte Januar 2027** stehen (Test mit IServ-SSO-Client vorher). | Michael |
 | E6 | 11.12.2026 | Technikstack wie Klassenfahrten-App (Symfony 7.4 LTS, FrankenPHP, PostgreSQL, `drenso/symfony-oidc-bundle`), damit Betrieb und Login-Erfahrung übertragbar sind. Spiel-Frontend als statisches JavaScript ohne Build-Zwang. | Claude (Vorschlag) |
 
 ## Offen
 
-- Wann startet IuM in Michaels Klasse 6? Daraus ergibt sich, bis wann der Server stehen muss (etwa zwei Wochen vor dem Pilot).
 
 ## Fahrplan (Stand 11.12.2026)
 
