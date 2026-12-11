@@ -172,3 +172,5 @@ h2.small{font-size:18px}
 .mrow small{display:block;margin-top:6px;color:var(--teal);font-size:15px}
 .chip.on{border-color:var(--blue);background:var(--blue);color:#fff}
 .chip:disabled{opacity:1}
+/* Server-Betrieb: Anmelde-Link und Hinweis auf nicht gespeicherten Spielstand */
+.bar .unsaved{color:#b4560b;font-weight:700}

@@ -1,4 +1,8 @@
-// Bitania – Spielablauf: Anmeldung, Inselkarte, Ort, Quests. Spielstand im Browser (Prototyp).
+// Bitania – Spielablauf: Anmeldung, Inselkarte, Ort, Quests.
+// Zwei Betriebsarten:
+//  - Server (Seite liegt unter /spiel/): Anmeldung per IServ/SSO, Spielstand auf dem Schulserver.
+//    Im Browser wird nichts dauerhaft gespeichert (wichtig an geteilten Schul-PCs).
+//  - Ohne Server (Datei, Vorschau): Spielname wählen, Spielstand nur in diesem Browser.
 (function () {
   const B = window.BITANIA;
   const R = B.robot;
@@ -11,12 +15,67 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Spielstand ----------
-  let state = load();
+  const SERVER = /\/spiel(\/|\/index\.html)?$/.test(location.pathname);
+  const API = "../api/";
+  let me = null;        // Antwort von /api/me (nur im Server-Betrieb)
+  let unsaved = [];     // Ergebnisse, die der Server noch nicht bestätigt hat
+  let state = SERVER ? { player: null, q: {} } : load();
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || { player: null, q: {} }; }
     catch (e) { return { player: null, q: {} }; }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterspielen */ } }
+  function save() {
+    if (SERVER) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterspielen */ }
+  }
+  function questById(id) {
+    const unit = B[id.split("-")[0]];
+    return unit && unit.quests ? unit.quests.find((q) => q.id === id) : null;
+  }
+  async function boot() {
+    app.innerHTML = `<section class="login"><div class="login-card">${lena("winkt", "big")}<div><h1>Bitania</h1><p class="sub">Einen Moment …</p></div></div></section>`;
+    try {
+      const r = await fetch(API + "me", { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store" });
+      me = await r.json();
+    } catch (e) {
+      me = { offline: true };
+    }
+    state = { player: me && me.loggedIn ? me.name : null, q: {} };
+    if (me && me.loggedIn) {
+      Object.keys(me.progress || {}).forEach((id) => {
+        const q = questById(id);
+        if (!q) return;
+        const s = qs(id), n = me.progress[id].stars;
+        s.done = true; s.stars = n;
+        (q.levels || []).forEach((_, i) => { s.lv[i] = n; });
+      });
+    }
+    route();
+  }
+  async function sendProgress(id, n) {
+    try {
+      const r = await fetch(API + "progress/" + encodeURIComponent(id), {
+        method: "PUT", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "bitania" },
+        body: JSON.stringify({ stars: n })
+      });
+      if (r.status === 401) { me = { loggedIn: false, loginUrl: "../login", loginLabel: "Neu anmelden" }; return false; }
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  async function syncProgress() {
+    const todo = unsaved; unsaved = [];
+    for (const [id, n] of todo) if (!(await sendProgress(id, n))) unsaved.push([id, n]);
+    const w = $("#unsaved");
+    if (w) w.hidden = unsaved.length === 0;
+  }
+  function logout() {
+    if (!SERVER || !me || !me.loggedIn) { state.player = null; save(); go(""); route(); return; }
+    const f = document.createElement("form");
+    f.method = "post"; f.action = me.logoutUrl;
+    f.innerHTML = `<input type="hidden" name="_csrf_token" value="${esc(me.logoutToken)}">`;
+    document.body.appendChild(f); f.submit();
+  }
   const qs = (id) => (state.q[id] = state.q[id] || { lv: {}, done: false, stars: 0 });
   const placeDone = (p) => p.quests.every((q) => qs(q.id).done);
 
@@ -52,6 +111,7 @@
   // ---------- Anmeldung ----------
   const ANIMALS = ["Fuchs", "Eule", "Otter", "Luchs", "Igel", "Dachs", "Biber", "Falke", "Panda", "Koala", "Wal", "Gecko"];
   function login() {
+    if (SERVER) return serverLogin();
     app.innerHTML = `<section class="login">
       <div class="login-card">
         ${lena("winkt", "big")}
@@ -70,16 +130,34 @@
     }));
   }
 
+  function serverLogin() {
+    const offline = !me || me.offline || !me.loginUrl;
+    app.innerHTML = `<section class="login">
+      <div class="login-card">
+        ${lena(offline ? "denkt" : "winkt", "big")}
+        <div>
+          <h1>Bitania</h1>
+          <p class="sub">Lenas Inselabenteuer</p>
+          ${offline
+            ? `<p>Der Spielserver ist gerade nicht erreichbar. Versuche es gleich noch einmal.</p><button class="btn primary wide" id="retry" type="button">Noch einmal versuchen</button>`
+            : `<a class="btn primary wide" href="${esc(me.loginUrl)}">${esc(me.loginLabel || "Anmelden")}</a>
+               <p class="proto">Melde dich mit deinem Schulkonto an. Dann wird dein Spielstand gespeichert.</p>`}
+        </div>
+      </div></section>`;
+    const r = $("#retry");
+    if (r) r.addEventListener("click", boot);
+  }
+
   // ---------- Kopfzeile ----------
   function top(back) {
     const stamps = B.places.filter((p) => B[p.id] && placeDone(B[p.id])).length;
     return `<header class="bar">${back ? `<a class="btn ghost" href="#${back}">← Zurück</a>` : `<b class="logo">Bitania</b>`}
-      <span class="who">${esc(state.player)} · Stempel ${stamps}/10</span>
+      <span class="who">${esc(state.player)} · Stempel ${stamps}/10<span id="unsaved" class="unsaved" ${unsaved.length ? "" : "hidden"}> · ⚠ noch nicht gespeichert</span></span>
       <button class="btn ghost small" id="out" type="button">Abmelden</button></header>`;
   }
   function bindTop() {
     const o = $("#out");
-    if (o) o.addEventListener("click", () => { state.player = null; save(); go(""); route(); });
+    if (o) o.addEventListener("click", logout);
   }
 
   // ---------- Inselkarte ----------
@@ -161,6 +239,7 @@
   function finishQuest(P, q, starsN) {
     const s = qs(q.id);
     s.done = true; s.stars = Math.max(s.stars, starsN); save();
+    if (SERVER && me && me.loggedIn) { unsaved.push([q.id, s.stars]); syncProgress(); }
   }
 
   // Quest-Typ "robot": Programm aus Blöcken bauen und ausführen
@@ -324,5 +403,5 @@
     render();
   }
 
-  route();
+  if (SERVER) boot(); else route();
 })();
