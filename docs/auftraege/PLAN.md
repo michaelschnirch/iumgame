@@ -7,7 +7,7 @@ Jeder Auftrag = ein Branch + ein PR.
 | 01 | Grundlage | Repo-Struktur, Konzept, Entscheidungen, Architektur, Material (dieser PR) |
 | 02 | Spiel-Prototyp ohne Server | `game/`: Inselkarte, Quest-Engine, Ort E7 Roboterwerkstatt (3 Quests), Spielstand im Browser |
 | 03 | Ort E6 Codes (erledigt, PR 3) | Lichtsignale (Morse), Tasträtsel (Braille), Lager-Scanner (Code 39) |
-| 04 | Spielserver + OIDC | `server/`: Symfony-Grundgerüst wie Klassenfahrten-App, Mock-OIDC, Profile `iserv` und `generic`, Spielstand-API |
+| 04 | Spielserver + OIDC (PR 4) | `server/`: Symfony-Grundgerüst wie Klassenfahrten-App, Mock-OIDC, Profile `iserv` und `generic`, Spielstand-API |
 | 05 | Lehrkräfte-Ansicht | Klasse wählen, Orte freischalten, Fortschritt, Stolpersteine, Echte-Welt-Aufträge |
 | 06 | Pilot Klasse 6 vorbereiten | IServ-SSO-Client, Deployment, Elterninfo, Löschkonzept |
 | 07 | Orte E8–E10 | |

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Login page of the mock OIDC server (dev/test only). Synthetic users only.
+     Generated from docker/mock-oidc/users.json. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock-Anmeldung – Bitania</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 0.5rem 0; }
+        button { width: 100%; text-align: left; padding: 0.75rem 1rem; font: inherit; cursor: pointer; border: 2px solid #1F4E79; border-radius: 0.25rem; background: #fff; }
+        button:hover, button:focus-visible { background: #e8f1fb; }
+        .hint { background: #fff4ce; padding: 0.75rem 1rem; border-left: 4px solid #F28C28; }
+    </style>
+</head>
+<body>
+    <h1>Mock-Anmeldung</h1>
+    <p class="hint">Simulierter Anmeldedienst für Entwicklung und Tests. Alle Konten sind erfunden.</p>
+    <ul>
+        <li>
+            <form method="post">
+                <input type="hidden" name="username" value="schueler1">
+                <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000101&quot;, &quot;preferred_username&quot;: &quot;schueler1&quot;, &quot;name&quot;: &quot;Mia Muster&quot;, &quot;given_name&quot;: &quot;Mia&quot;, &quot;family_name&quot;: &quot;Muster&quot;, &quot;iserv:groups&quot;: {&quot;6a00000000000001&quot;: {&quot;id&quot;: &quot;grp6aTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6a&quot;, &quot;name&quot;: &quot;Klasse 6a&quot;}}, &quot;iserv:roles&quot;: []}">
+                <button type="submit"><strong>schueler1</strong><br><span>Kind aus Klasse 6a (keine Rolle)</span></button>
+            </form>
+        </li>
+        <li>
+            <form method="post">
+                <input type="hidden" name="username" value="schueler2">
+                <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000102&quot;, &quot;preferred_username&quot;: &quot;schueler2&quot;, &quot;name&quot;: &quot;Ben Beispiel&quot;, &quot;iserv:groups&quot;: {&quot;6a00000000000001&quot;: {&quot;id&quot;: &quot;grp6aTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6a&quot;, &quot;name&quot;: &quot;Klasse 6a&quot;}}, &quot;iserv:roles&quot;: []}">
+                <button type="submit"><strong>schueler2</strong><br><span>Zweites Kind aus Klasse 6a, nur Anzeigename (kein given_name)</span></button>
+            </form>
+        </li>
+        <li>
+            <form method="post">
+                <input type="hidden" name="username" value="lehrer1">
+                <input type="hidden" name="claims" value="{&quot;iserv:uuid&quot;: &quot;b1b2c3d4-0000-4000-8000-000000000201&quot;, &quot;preferred_username&quot;: &quot;lehrer1&quot;, &quot;name&quot;: &quot;Tom Testlehrer&quot;, &quot;given_name&quot;: &quot;Tom&quot;, &quot;family_name&quot;: &quot;Testlehrer&quot;, &quot;iserv:groups&quot;: {&quot;6a00000000000001&quot;: {&quot;id&quot;: &quot;grp6aTestTestTest00001&quot;, &quot;act&quot;: &quot;klasse.6a&quot;, &quot;name&quot;: &quot;Klasse 6a&quot;}, &quot;ko00000000000001&quot;: {&quot;id&quot;: &quot;grpKollegiumTestTest01&quot;, &quot;act&quot;: &quot;kollegium&quot;, &quot;name&quot;: &quot;Kollegium&quot;}}, &quot;iserv:roles&quot;: [{&quot;uuid&quot;: &quot;3f2a9b7c-0000-4c11-8d2e-000000000101&quot;, &quot;id&quot;: &quot;ROLE_TEACHER&quot;, &quot;displayName&quot;: &quot;Lehrer&quot;}]}">
+                <button type="submit"><strong>lehrer1</strong><br><span>Lehrkraft (Rolle Lehrer, Gruppen 6a und kollegium)</span></button>
+            </form>
+        </li>
+        <li>
+            <form method="post">
+                <input type="hidden" name="username" value="ohne-uuid">
+                <input type="hidden" name="claims" value="{&quot;preferred_username&quot;: &quot;ohne-uuid&quot;, &quot;name&quot;: &quot;Ohne Kennung&quot;, &quot;iserv:groups&quot;: {}, &quot;iserv:roles&quot;: []}">
+                <button type="submit"><strong>ohne-uuid</strong><br><span>Fehlerfall: Anmeldung ohne iserv:uuid (Anmeldung muss abgelehnt werden)</span></button>
+            </form>
+        </li>
+    </ul>
+</body>
+</html>
