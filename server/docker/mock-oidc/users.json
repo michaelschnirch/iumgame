@@ -1,0 +1,54 @@
+{
+    "schueler1": {
+        "description": "Kind aus Klasse 6a (keine Rolle)",
+        "claims": {
+            "iserv:uuid": "b1b2c3d4-0000-4000-8000-000000000101",
+            "preferred_username": "schueler1",
+            "name": "Mia Muster",
+            "given_name": "Mia",
+            "family_name": "Muster",
+            "iserv:groups": {
+                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"}
+            },
+            "iserv:roles": []
+        }
+    },
+    "schueler2": {
+        "description": "Zweites Kind aus Klasse 6a, nur Anzeigename (kein given_name)",
+        "claims": {
+            "iserv:uuid": "b1b2c3d4-0000-4000-8000-000000000102",
+            "preferred_username": "schueler2",
+            "name": "Ben Beispiel",
+            "iserv:groups": {
+                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"}
+            },
+            "iserv:roles": []
+        }
+    },
+    "lehrer1": {
+        "description": "Lehrkraft (Rolle Lehrer, Gruppen 6a und kollegium)",
+        "claims": {
+            "iserv:uuid": "b1b2c3d4-0000-4000-8000-000000000201",
+            "preferred_username": "lehrer1",
+            "name": "Tom Testlehrer",
+            "given_name": "Tom",
+            "family_name": "Testlehrer",
+            "iserv:groups": {
+                "6a00000000000001": {"id": "grp6aTestTestTest00001", "act": "klasse.6a", "name": "Klasse 6a"},
+                "ko00000000000001": {"id": "grpKollegiumTestTest01", "act": "kollegium", "name": "Kollegium"}
+            },
+            "iserv:roles": [
+                {"uuid": "3f2a9b7c-0000-4c11-8d2e-000000000101", "id": "ROLE_TEACHER", "displayName": "Lehrer"}
+            ]
+        }
+    },
+    "ohne-uuid": {
+        "description": "Fehlerfall: Anmeldung ohne iserv:uuid (Anmeldung muss abgelehnt werden)",
+        "claims": {
+            "preferred_username": "ohne-uuid",
+            "name": "Ohne Kennung",
+            "iserv:groups": {},
+            "iserv:roles": []
+        }
+    }
+}

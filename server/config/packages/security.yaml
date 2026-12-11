@@ -1,0 +1,24 @@
+security:
+    providers:
+        app_player_provider:
+            id: App\Security\PlayerUserProvider
+
+    firewalls:
+        main:
+            lazy: true
+            provider: app_player_provider
+            oidc:
+                client: default
+                check_path: app_login_check
+                login_path: app_home
+                user_identifier_property: sub
+                default_target_path: app_game
+                failure_path: app_login_failed
+            logout:
+                path: app_logout
+                target: app_game
+                enable_csrf: true
+
+    # Every controller action checks access itself (API answers 401 as JSON instead of redirecting).
+    access_control:
+        - { path: ^/, roles: PUBLIC_ACCESS }
