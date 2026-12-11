@@ -129,7 +129,6 @@ final class TeacherApiController extends AbstractController
                 return self::error('Unbekannter Ort.', Response::HTTP_UNPROCESSABLE_ENTITY);
             }
         }
-        /** @var list<string> $unlocked */
         $now = $this->clock->now();
         $class = $this->classes->findOneByGroupKey($groupKey);
         if (null === $class) {
