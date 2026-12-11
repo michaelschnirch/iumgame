@@ -97,9 +97,9 @@
         <text y="47" text-anchor="middle" font-size="15" fill="#fff" class="lbl">${esc(p.name)}</text></g>`;
     }).join("");
     app.innerHTML = top() + `<section class="mapwrap">
-      ${bubble("Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang in der Roboterwerkstatt an!", "winkt")}
+      ${bubble("Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang am Leuchtturm an!", "winkt")}
       <div class="map">${islandSvg(pins)}</div>
-      <p class="note">Im Prototyp ist die Roboterwerkstatt (E7) spielbar. Die Lehrkraft schaltet später Orte passend zum Unterricht frei.</p>
+      <p class="note">Im Prototyp sind der Leuchtturm (E6) und die Roboterwerkstatt (E7) spielbar. Die Lehrkraft schaltet später Orte passend zum Unterricht frei.</p>
     </section>`;
     bindTop();
     app.querySelectorAll("[data-go]").forEach((g) => {
@@ -155,6 +155,7 @@
     if (!q) return place(P);
     if (q.type === "robot") return robotQuest(P, q);
     if (q.type === "predict") return predictQuest(P, q);
+    if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
   }
 
   function finishQuest(P, q, starsN) {

@@ -4,7 +4,8 @@
 Für Tests mit lokalem Webserver: `python3 -m http.server` in diesem Ordner, dann http://localhost:8000.
 
 - `content/` – Spielinhalte als reine Datenobjekte (Orte, Levels, Texte, Hinweise). Hier Texte ändern.
-- `js/robot.js` – Robo-Engine (Karte lesen, Programm ausführen, zeichnen)
+- `js/robot.js` – Robo-Engine für E7 (Karte lesen, Programm ausführen, zeichnen)
+- `js/codes.js` – Codes für E6 (Morse, Braille, Code 39) und Quest-Typ `codes`
 - `js/app.js` – Ablauf: Anmeldung, Inselkarte, Ort, Quests, Spielstand
 - `css/bitania.css` – Gestaltung im IuM-Branding
 - `assets/lena/` – Lena-Posen (verkleinert aus `material/branding/Lena/`)
