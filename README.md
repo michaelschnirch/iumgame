@@ -30,5 +30,8 @@ Ebenso keine Zugangsdaten, keine echten Schülerdaten und keine großen Videodat
 
 ## Lizenz
 
-Material: CC BY-NC-SA 4.0 (siehe Fußzeilen der Blätter; bei Fremdmaterial „Nach: …“).
-Lizenz für den Programmcode wird noch festgelegt.
+- **Programmcode** (`game/js`, `game/css`, später `server/`): GNU Affero General Public License v3.0 oder neuer
+  (AGPL-3.0-or-later, siehe [`LICENSE`](LICENSE)). Jede Schule darf das Spiel nutzen, ändern und selbst
+  betreiben; wer eine veränderte Fassung anderen als Web-Angebot bereitstellt, legt seine Änderungen offen.
+- **Inhalte** (Quest-Texte in `game/content`, Bilder, `material/`, `docs/`): CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Bei Fremdmaterial gilt dessen Lizenz („Nach: …“).

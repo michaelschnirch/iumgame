@@ -7,13 +7,13 @@
 | E3 | 11.12.2026 | Anmeldung: wie bei der Klassenfahrten-App per **OpenID Connect gegen IServ** (dort erfolgreich mit dem Schul-IServ getestet). Weil das Spiel über das KMZ auch anderen Schulen angeboten werden soll, muss die Anmeldung **auch für andere SSO-Anbieter** einrichtbar sein. | Michael |
 | E4 | 11.12.2026 | Pilot: **Michaels Klasse 6** testet den Prototyp. Folge: Der Prototyp beginnt mit Orten der **Ostinsel** (E6/E7), nicht mit E1/E2 wie im Konzept vorgeschlagen. | Michael / Claude |
 | E5 | 11.12.2026 | Arbeitsort: alles in diesem Repository (Material, Konzept, Code), damit Michael von überall weiterarbeiten kann. | Michael |
+| E7 | 11.12.2026 | Repo bleibt **öffentlich**, damit andere Schulen (KMZ) es nutzen können. Deshalb nie KA, Lösungen, Zugangsdaten oder Echtdaten ins Repo. | Michael |
+| E8 | 11.12.2026 | Lizenzen: Code **AGPL-3.0-or-later**, Inhalte **CC BY-NC-SA 4.0**. | Claude (Vorschlag, Michael gefragt) |
 | E6 | 11.12.2026 | Technikstack wie Klassenfahrten-App (Symfony 7.4 LTS, FrankenPHP, PostgreSQL, `drenso/symfony-oidc-bundle`), damit Betrieb und Login-Erfahrung übertragbar sind. Spiel-Frontend als statisches JavaScript ohne Build-Zwang. | Claude (Vorschlag) |
 
 ## Offen
 
-- Repo öffentlich oder privat? (Öffentlich: keine KA/Lösungen ins Repo.)
 - Wann startet IuM in Michaels Klasse 6? Daraus ergibt sich, bis wann der Server stehen muss (etwa zwei Wochen vor dem Pilot).
-- Code-Lizenz (Vorschlag: AGPL-3.0 oder MIT für den Code, CC BY-NC-SA für Inhalte).
 
 ## Fahrplan (Stand 11.12.2026)
 
