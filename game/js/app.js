@@ -49,6 +49,10 @@
         s.done = true; s.stars = n;
         (q.levels || []).forEach((_, i) => { s.lv[i] = n; });
       });
+      // Die Lehrkraft schaltet Orte frei; alles andere bleibt auf der Karte gesperrt.
+      if (Array.isArray(me.unlocked)) {
+        B.places.forEach((p) => { if (p.status === "play" && !me.unlocked.includes(p.id)) p.status = "locked"; });
+      }
     }
     route();
   }
@@ -104,7 +108,8 @@
     if (!state.player) return login();
     if (!h || h === "karte") return map();
     const m = h.match(/^(e\d+)(?:-(q\d))?$/);
-    if (m && B[m[1]]) return m[2] ? quest(B[m[1]], B[m[1]].id + "-" + m[2]) : place(B[m[1]]);
+    const open = (id) => B.places.some((p) => p.id === id && p.status === "play");
+    if (m && B[m[1]] && open(m[1])) return m[2] ? quest(B[m[1]], B[m[1]].id + "-" + m[2]) : place(B[m[1]]);
     map();
   }
 
@@ -153,6 +158,7 @@
     const stamps = B.places.filter((p) => B[p.id] && placeDone(B[p.id])).length;
     return `<header class="bar">${back ? `<a class="btn ghost" href="#${back}">← Zurück</a>` : `<b class="logo">Bitania</b>`}
       <span class="who">${esc(state.player)} · Stempel ${stamps}/10<span id="unsaved" class="unsaved" ${unsaved.length ? "" : "hidden"}> · ⚠ noch nicht gespeichert</span></span>
+      ${SERVER && me && me.teacher ? `<a class="btn ghost small" href="lehrkraft.html">Lehrkräfte</a>` : ""}
       <button class="btn ghost small" id="out" type="button">Abmelden</button></header>`;
   }
   function bindTop() {
