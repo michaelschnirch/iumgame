@@ -240,6 +240,7 @@
     if (q.type === "robot") return robotQuest(P, q);
     if (q.type === "predict") return predictQuest(P, q);
     if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
+    if (q.type === "assign" || q.type === "spot") return B.feedQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
   }
 
   function finishQuest(P, q, starsN) {

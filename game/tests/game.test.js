@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -96,5 +96,28 @@ test("Karte: jeder Ort ist eindeutig und spielbare Orte haben Inhalte", () => {
 
 test("Quest-IDs passen zum Muster des Servers", () => {
   const pattern = /^e(10|[1-9])-q[1-9]$/;
-  for (const unit of [B.e6, B.e7]) for (const q of unit.quests) assert.match(q.id, pattern);
+  for (const unit of [B.e6, B.e7, B.e8]) for (const q of unit.quests) assert.match(q.id, pattern);
+});
+
+test("E8: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
+  for (const q of B.e8.quests.filter((x) => x.type === "assign")) {
+    for (const it of q.items) {
+      for (const f of q.fields) assert.ok(f.options.includes(it[f.key]), `${q.id}: "${it[f.key]}" fehlt in ${f.key}`);
+      assert.ok(it.explain && it.from && it.text);
+    }
+    for (const f of q.fields) {
+      const used = new Set(q.items.map((it) => it[f.key]));
+      assert.equal(used.size, f.options.length, `${q.id}: nicht jede Antwort in ${f.key} kommt vor`);
+    }
+  }
+});
+
+test("E8: Frag-Bot hat in jeder Antwort genau zwei falsche Sätze mit Korrektur", () => {
+  const q = B.e8.quests.find((x) => x.type === "spot");
+  for (const r of q.rounds) {
+    const wrong = r.sentences.filter((s) => s.wrong);
+    assert.equal(wrong.length, 2);
+    for (const s of wrong) assert.ok(s.fix);
+    assert.ok(r.lexicon.length >= 3);
+  }
 });

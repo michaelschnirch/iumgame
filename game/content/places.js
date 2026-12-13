@@ -9,7 +9,7 @@ window.BITANIA.places = [
   { id: "e5", n: 5, island: 5, x: 300, y: 470, name: "Plauderplatz", unit: "Der Klassenchat", status: "locked" },
   { id: "e6", n: 6, island: 6, x: 650, y: 160, name: "Leuchtturm und Hafenlager", unit: "Codes überall", status: "play" },
   { id: "e7", n: 7, island: 6, x: 790, y: 210, name: "Roboterwerkstatt", unit: "Erste Schritte in der Programmierung", status: "play" },
-  { id: "e8", n: 8, island: 6, x: 885, y: 300, name: "Gerüchteküche", unit: "Wer steckt dahinter? und KI", status: "locked" },
+  { id: "e8", n: 8, island: 6, x: 885, y: 300, name: "Gerüchteküche", unit: "Wer steckt dahinter? und KI", status: "play" },
   { id: "e9", n: 9, island: 6, x: 820, y: 435, name: "Datenpost", unit: "Internet und soziale Medien", status: "locked" },
   { id: "e10", n: 10, island: 6, x: 670, y: 440, name: "Festbühne", unit: "Medienprojekt und Urheberrecht", status: "locked" }
 ];
