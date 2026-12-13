@@ -167,33 +167,81 @@
   }
 
   // ---------- Inselkarte ----------
+  // Kleine Gebäude statt Pins. Ursprung = Fußpunkt des Gebäudes.
+  const BUILDINGS = {
+    e6: `<path d="M-13 0 L-8 -78 L8 -78 L13 0Z" fill="#fff" stroke="#14202b" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M-11 -30 L11 -30 L12 -16 L-12 -16Z" fill="#d8402b"/><path d="M-9.5 -58 L9.5 -58 L10.5 -44 L-10.5 -44Z" fill="#d8402b"/>
+      <rect x="-10" y="-92" width="20" height="14" fill="#F5B921"/><path d="M-13 -92 L0 -106 L13 -92Z" fill="#1F4E79"/>
+      <path class="beam" d="M10 -86 L46 -98 L46 -74Z" fill="#F5B921" opacity=".45"/>`,
+    e7: `<rect x="-34" y="-40" width="68" height="40" rx="3" fill="#dfe8f1" stroke="#14202b" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M-38 -40 L-22 -56 L-6 -40 L10 -56 L26 -40 L38 -40 L38 -44 L-38 -44Z" fill="#52606d"/>
+      <rect x="-12" y="-22" width="24" height="22" fill="#1F4E79"/>
+      <g transform="translate(22,-20)" fill="#F28C28"><circle r="9"/><g stroke="#F28C28" stroke-width="5"><path d="M0 -13 V13 M-13 0 H13 M-9 -9 L9 9 M9 -9 L-9 9"/></g><circle r="4" fill="#dfe8f1"/></g>`,
+    e8: `<rect x="-28" y="-30" width="56" height="30" fill="#c48a52" stroke="#14202b" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M-34 -30 h68 l-6 -14 h-56Z" fill="#d8402b"/><path d="M-22 -44 h10 l-4 14 h-10Z M-2 -44 h10 l2 14 h-10Z M18 -44 h10 l6 14 h-10Z" fill="#fff"/>
+      <rect x="-20" y="-24" width="40" height="10" fill="#8a5a2e"/>
+      <g transform="translate(-20,-62)"><rect x="-16" y="-12" width="32" height="20" rx="8" fill="#fff"/><path d="M-4 8 L-10 16 L4 8Z" fill="#fff"/><text y="3" text-anchor="middle" font-size="13" fill="#1F4E79">?!</text></g>
+      <g transform="translate(20,-70)"><rect x="-16" y="-12" width="32" height="20" rx="8" fill="#F5B921"/><path d="M4 8 L10 16 L-4 8Z" fill="#F5B921"/><text y="3" text-anchor="middle" font-size="13" fill="#14202b">…</text></g>`
+  };
+  const mobileMap = matchMedia("(max-width: 700px)");
+  let mapIsland = null;
+  mobileMap.addEventListener("change", () => { if (/^(#|#karte)?$/.test(location.hash)) route(); });
+
   function map() {
+    const playable = B.places.filter((p) => p.status === "play" && B[p.id]);
+    const next = playable.find((p) => !placeDone(B[p.id]));
+    const started = playable.some((p) => B[p.id].quests.some((q) => qs(q.id).done));
+    if (!mapIsland) mapIsland = next ? next.island : 6;
+
     const pins = B.places.map((p) => {
       const done = B[p.id] && placeDone(B[p.id]);
+      const open = p.status === "play";
       const cls = done ? "done" : p.status;
       const col = p.island === 5 ? "#1F4E79" : "#2f8a7d";
-      const w = p.name.length * 9.2 + 20;
-      return `<g class="pin ${cls}" ${p.status === "play" ? `tabindex="0" role="link" data-go="${p.id}"` : ""} aria-label="E${p.n} ${esc(p.name)}${p.status === "play" ? "" : " (noch gesperrt)"}" transform="translate(${p.x},${p.y})">
-        <ellipse cx="3" cy="24" rx="24" ry="7" fill="#000" opacity=".22"/>
-        <circle class="r" r="24" fill="${done ? "#F5B921" : "#fff"}" stroke="${col}" stroke-width="5"/>
-        ${p.status === "locked" ? `<g fill="${col}"><rect x="-9" y="-4" width="18" height="14" rx="3"/><path d="M-6 -4 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="${col}" stroke-width="3"/></g>` : `<text y="8" text-anchor="middle" font-size="21" fill="${col}">E${p.n}</text>`}
-        <rect x="${-w / 2}" y="30" width="${w}" height="24" rx="12" fill="#14202b" opacity=".78"/>
-        <text y="47" text-anchor="middle" font-size="15" fill="#fff" class="lbl">${esc(p.name)}</text></g>`;
+      const label = p.short || p.name;
+      const w = label.length * 8.6 + 20;
+      const isNext = next && next.id === p.id;
+      const state = done ? "erledigt" : open ? (isNext ? (started ? "als Nächstes dran" : "hier starten") : "spielbar") : "noch gesperrt";
+      const building = BUILDINGS[p.id];
+      // Kennzeichen: Stempel mit Häkchen (erledigt), Schloss (gesperrt), sonst die Nummer.
+      const mark = done
+        ? `<g class="stamp-mk" transform="rotate(-12)"><circle r="15" fill="#fff" stroke="#2e8b57" stroke-width="3"/><circle r="11" fill="none" stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M-6 0 L-1.5 5 L7 -5" fill="none" stroke="#2e8b57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`
+        : !open
+          ? `<circle r="15" fill="#fff" stroke="${col}" stroke-width="3"/><g fill="${col}"><rect x="-6" y="-2" width="12" height="9" rx="2"/><path d="M-4 -2 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="${col}" stroke-width="2.2"/></g>`
+          : `<circle r="15" fill="#fff" stroke="${col}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" fill="${col}">E${p.n}</text>`;
+      const body = building
+        ? `<ellipse cx="0" cy="2" rx="40" ry="8" fill="#000" opacity=".2"/><g class="bld">${building}</g><g transform="translate(${p.id === "e6" ? 24 : 40},-8)">${mark}</g>`
+        : `<ellipse cx="3" cy="2" rx="22" ry="6" fill="#000" opacity=".2"/><g transform="translate(0,-16) scale(1.45)">${mark}</g>`;
+      const flag = isNext
+        ? `<g transform="translate(0,${building ? (p.id === "e6" ? -122 : -96) : -54})"><g class="startflag"><rect x="-58" y="-26" width="116" height="28" rx="14" fill="#F5B921" stroke="#14202b" stroke-opacity=".3" stroke-width="2"/><text y="-7" text-anchor="middle" font-size="15" fill="#14202b">${started ? "Weiter hier" : "Hier starten"}</text><path d="M-7 2 L0 11 L7 2Z" fill="#F5B921"/></g></g>`
+        : "";
+      return `<g class="pin ${cls}${isNext ? " next" : ""}" ${open ? `tabindex="0" role="link" data-go="${p.id}"` : ""} aria-label="E${p.n} ${esc(p.name)}, ${state}" transform="translate(${p.x},${p.y})">
+        ${isNext ? `<ellipse class="halo" cx="0" cy="${building ? -40 : -16}" rx="${building ? 55 : 30}" ry="${building ? 55 : 30}" fill="#F5B921" opacity=".35"/>` : ""}
+        ${body}
+        <rect x="${-w / 2}" y="12" width="${w}" height="22" rx="11" fill="#14202b" opacity=".78"/>
+        <text y="28" text-anchor="middle" font-size="14" fill="#fff" class="lbl">${esc(label)}</text>
+        ${flag}</g>`;
     }).join("");
+
+    const mobile = mobileMap.matches;
     app.innerHTML = top() + `<section class="mapwrap">
-      ${bubble("Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang am Leuchtturm an!", "winkt")}
-      <div class="map">${islandSvg(pins)}</div>
-      <p class="note">Im Prototyp sind der Leuchtturm (E6) und die Roboterwerkstatt (E7) spielbar. Die Lehrkraft schaltet später Orte passend zum Unterricht frei.</p>
+      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang beim gelben Schild am ${next.name} an!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
+      ${mobile ? `<div class="isl-switch" role="group" aria-label="Insel wählen">
+        <button type="button" class="chip ${mapIsland === 6 ? "on" : ""}" data-isl="6" aria-pressed="${mapIsland === 6}">Ostinsel · Kl. 6</button>
+        <button type="button" class="chip ${mapIsland === 5 ? "on" : ""}" data-isl="5" aria-pressed="${mapIsland === 5}">Westinsel · Kl. 5</button></div>` : ""}
+      <div class="map${mobile ? " one" : ""}">${islandSvg(pins, mobile ? mapIsland : 0)}</div>
     </section>`;
     bindTop();
+    app.querySelectorAll("[data-isl]").forEach((b) => b.addEventListener("click", () => { mapIsland = +b.dataset.isl; map(); }));
     app.querySelectorAll("[data-go]").forEach((g) => {
       g.addEventListener("click", () => go(g.dataset.go));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(g.dataset.go); } });
     });
   }
 
-  function islandSvg(pins) {
-    return `<svg viewBox="0 0 1000 600" role="img" aria-label="Inselkarte: Westinsel Klasse 5, Ostinsel Klasse 6">
+  function islandSvg(pins, island) {
+    const vb = island === 6 ? "550 0 440 570" : island === 5 ? "60 40 500 560" : "0 0 1000 600";
+    return `<svg viewBox="${vb}" role="img" aria-label="Inselkarte: Westinsel Klasse 5, Ostinsel Klasse 6">
       <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fb5"/><stop offset="1" stop-color="#1F4E79"/></linearGradient></defs>
       <rect width="1000" height="600" fill="url(#sea)"/>
       <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"><path d="M40 80 q15 -10 30 0 t30 0"/><path d="M880 560 q15 -10 30 0 t30 0"/><path d="M520 60 q15 -10 30 0 t30 0"/><path d="M500 560 q15 -10 30 0 t30 0"/></g>
@@ -207,10 +255,9 @@
       <path d="M760 508 C855 508 920 405 928 298 C920 380 860 480 762 484 C690 486 640 420 622 360 C640 440 690 508 760 508Z" fill="#6db352"/>
       <g><rect x="525" y="278" width="72" height="22" rx="4" fill="#9a6a3c"/><rect x="525" y="274" width="72" height="5" rx="2" fill="#c48a52"/></g>
       <g fill="#6db352" stroke="#000" stroke-opacity=".12" stroke-width="2"><circle cx="180" cy="200" r="16"/><circle cx="460" cy="250" r="15"/><circle cx="470" cy="450" r="14"/><circle cx="200" cy="350" r="13"/><circle cx="860" cy="170" r="15"/><circle cx="700" cy="330" r="14"/><circle cx="890" cy="400" r="13"/></g>
-      <path d="M160 440 L235 245 L385 190 L430 370 L300 470 M300 470 Q420 330 560 289 L650 160 L790 210 L885 300 L820 435 L670 440" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <g transform="translate(640,70)"><path d="M-14 90 L-9 0 L9 0 L14 90Z" fill="#fff"/><path d="M-12 30 L12 30 L13 45 L-13 45Z" fill="#d8402b"/><path d="M-13 65 L13 65 L14 80 L-14 80Z" fill="#d8402b"/><rect x="-11" y="-14" width="22" height="14" fill="#F5B921"/><path d="M-14 -14 L0 -28 L14 -14Z" fill="#1F4E79"/></g>
-      <text x="300" y="98" text-anchor="middle" class="isl">Westinsel · Klasse 5</text>
-      <text x="820" y="62" text-anchor="middle" class="isl">Ostinsel · Klasse 6</text>
+      <path d="M160 440 L235 245 L385 190 L430 370 L300 470 M300 470 Q420 330 560 289 L655 180 L790 210 L885 300 L820 435 L670 440" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      ${island ? "" : `<text x="300" y="98" text-anchor="middle" class="isl">Westinsel · Klasse 5</text>
+      <text x="820" y="62" text-anchor="middle" class="isl">Ostinsel · Klasse 6</text>`}
       ${pins}</svg>`;
   }
 

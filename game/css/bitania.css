@@ -51,14 +51,21 @@ section{padding:18px max(3vw,14px) 32px;max-width:1200px;margin:0 auto}
 /* Karte */
 .map{border-radius:18px;overflow:auto;background:#1F4E79}
 .map svg{display:block;width:100%;min-width:680px;height:auto}
+.map.one svg{min-width:0}
+.isl-switch{display:flex;gap:8px;margin:0 0 10px}
 .isl{fill:#fff;font-weight:800;font-size:24px}
 .pin text{font-weight:800}
 .pin .lbl{font-weight:700}
 .pin.play{cursor:pointer}
-.pin.play .r{animation:glow 1.6s ease-in-out infinite}
 .pin.locked,.pin.soon{opacity:.75}
-.pin.play:hover .r,.pin.play:focus .r{stroke:var(--yel);stroke-width:7}
-@keyframes glow{50%{stroke-width:9}}
+.pin.play:hover .bld,.pin.play:focus .bld{filter:drop-shadow(0 0 6px #F5B921)}
+.pin.play:focus{outline:none}
+.pin.play:focus-visible .lbl{text-decoration:underline}
+.pin .halo{animation:halo 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pin .startflag{animation:bob 1.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.12;transform:scale(1.15)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.pin .halo,.pin .startflag{animation:none}}
 
 /* Ort */
 .quests{display:grid;gap:12px;margin:8px 0 20px}
