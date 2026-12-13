@@ -32,8 +32,8 @@ window.BITANIA.e8 = {
           explain: "Mia erzählt einfach, was sie erlebt hat. Sie will nichts verkaufen." },
         { from: "Stadtverwaltung · offizielles Konto", text: "Am Samstag bleibt das Hallenbad wegen einer Reparatur geschlossen.", who: "Amt", why: "Informieren",
           explain: "Ein Amt informiert über wichtige Dinge in der Stadt. Offizielle Konten erkennst du oft an einem Haken und an der Internetadresse." },
-        { from: "ProZockt · Gaming-Kanal", text: "Dieses Spiel ist das BESTE Spiel aller Zeiten! (Ich habe es vom Hersteller geschenkt bekommen.)", who: "Influencer", why: "Geld verdienen",
-          explain: "Das Geschenk vom Hersteller ist eine Bezahlung. Darum ist das Lob nicht unabhängig. Gut, dass er es dazuschreibt: So musst du Werbung kennzeichnen." }
+        { from: "ProZockt · Gaming-Kanal", text: "Werbung: Dieses Spiel ist das BESTE Spiel aller Zeiten! Der Hersteller hat es mir geschenkt. Wenn ihr das Spiel über meinen Link kauft, bekomme ich Geld.", who: "Influencer", why: "Geld verdienen",
+          explain: "ProZockt verdient an Käufen über seinen Link. Deshalb hat er einen Grund, das Spiel zu loben. Am Hinweis „Werbung“ erkennst du, dass der Beitrag nicht unabhängig ist." }
       ]
     },
     {
@@ -75,9 +75,9 @@ window.BITANIA.e8 = {
             { t: "Mit ihren großen Augen können Igel sehr gut sehen.", wrong: true, fix: "Igel sehen schlecht. Dafür riechen und hören sie sehr gut." }
           ] },
         { question: "Was ist Morsecode?",
-          lexicon: ["Der Morsecode wurde um 1838 von Samuel Morse und Alfred Vail entwickelt.", "Jeder Buchstabe besteht aus kurzen und langen Signalen.", "Morsen kann man mit Licht, Ton oder Funk.", "SOS ist · · · – – – · · ·"],
+          lexicon: ["Der Morsecode wurde um 1838 von Samuel Morse und Alfred Vail entwickelt.", "Morsezeichen bestehen aus kurzen Signalen, langen Signalen oder einer Mischung daraus. E ist ein kurzes Signal, T ein langes.", "Morsen kann man mit Licht, Ton oder Funk.", "SOS ist · · · – – – · · ·"],
           sentences: [
-            { t: "Beim Morsecode besteht jeder Buchstabe aus kurzen und langen Signalen." },
+            { t: "Morsezeichen bestehen aus kurzen Signalen, langen Signalen oder einer Mischung daraus. E ist ein kurzes Signal, T ein langes." },
             { t: "Der Morsecode wurde im Jahr 1990 erfunden.", wrong: true, fix: "Der Morsecode ist viel älter: Er entstand um 1838." },
             { t: "Der Notruf SOS lautet · · · – – – · · ·" },
             { t: "Morsen funktioniert nur mit Licht.", wrong: true, fix: "Man kann auch mit Ton oder Funk morsen." },
