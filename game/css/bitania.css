@@ -53,12 +53,15 @@ section{padding:18px max(3vw,14px) 32px;max-width:1200px;margin:0 auto}
 .map svg{display:block;width:100%;min-width:680px;height:auto}
 .map.one svg{min-width:0}
 .isl-switch{display:flex;gap:8px;margin:0 0 10px}
-.isl{fill:#fff;font-weight:800;font-size:24px}
+.isl rect{fill:#14202b;opacity:.72}
+.isl text{fill:#fff;font-weight:800;font-size:18px}
+.pin .hit{fill:transparent}
+.pin.play .hit{fill:#fff;fill-opacity:0;stroke:#F5B921;stroke-width:4;stroke-opacity:0;transition:stroke-opacity .15s,fill-opacity .15s}
 .pin text{font-weight:800}
 .pin .lbl{font-weight:700}
 .pin.play{cursor:pointer}
 .pin.locked,.pin.soon{opacity:.75}
-.pin.play:hover .bld,.pin.play:focus .bld{filter:drop-shadow(0 0 6px #F5B921)}
+.pin.play:hover .hit,.pin.play:focus-visible .hit{stroke-opacity:1;fill-opacity:.12}
 .pin.play:focus{outline:none}
 .pin.play:focus-visible .lbl{text-decoration:underline}
 .pin .halo{animation:halo 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
