@@ -52,7 +52,7 @@
             }).join("")}</div></div>`).join(""));
         if (done) return say(esc(it.explain), "daumen", ii === total - 1 ? "Fertig" : "Weiter");
         const wrongField = q.fields.find((f) => picked[f.key] && picked[f.key] !== it[f.key]);
-        if (wrongField) say("Schau noch einmal genau hin. Wer schreibt hier, und was steht dabei?", "denkt");
+        if (wrongField) say(esc(q.hint || "Schau noch einmal genau hin. Wer schreibt hier, und was steht dabei?"), "denkt");
         app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
           picked[b.dataset.f] = b.dataset.o;
           if (b.dataset.o !== it[b.dataset.f]) mistakes++;
