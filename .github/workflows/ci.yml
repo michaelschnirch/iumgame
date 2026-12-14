@@ -110,10 +110,13 @@ jobs:
             curl -sf http://localhost/spiel/ > /dev/null && break
             sleep 2
           done
-          curl -sf http://localhost/spiel/ | grep -q "Bitania"
-          curl -sf http://localhost/spiel/assets/karte.webp > /dev/null
-          curl -sf http://localhost/api/me | grep -q '"loggedIn":false'
-          docker compose exec -T php bin/console app:cleanup --dry-run
+          check() { code=$(curl -s -o /tmp/body -w '%{http_code}' "http://localhost$1"); echo "$1 -> $code"; head -c 300 /tmp/body; echo; [ "$code" = 200 ] && grep -q "$2" /tmp/body; }
+          ok=0
+          check /spiel/ "Bitania" || ok=1
+          check /spiel/assets/karte.webp "WEBP" || ok=1
+          check /api/me '"loggedIn":false' || ok=1
+          docker compose exec -T php bin/console app:cleanup --dry-run || ok=1
+          exit $ok
 
       - name: Protokoll bei Fehler
         if: failure()
