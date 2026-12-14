@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "js/net.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -96,11 +96,11 @@ test("Karte: jeder Ort ist eindeutig und spielbare Orte haben Inhalte", () => {
 
 test("Quest-IDs passen zum Muster des Servers", () => {
   const pattern = /^e(10|[1-9])-q[1-9]$/;
-  for (const unit of [B.e6, B.e7, B.e8, B.e9]) for (const q of unit.quests) assert.match(q.id, pattern);
+  for (const unit of [B.e6, B.e7, B.e8, B.e9, B.e10]) for (const q of unit.quests) assert.match(q.id, pattern);
 });
 
 test("E8/E9: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
-  for (const q of [...B.e8.quests, ...B.e9.quests].filter((x) => x.type === "assign")) {
+  for (const q of [...B.e8.quests, ...B.e9.quests, ...B.e10.quests].filter((x) => x.type === "assign")) {
     for (const it of q.items) {
       for (const f of q.fields) assert.ok(f.options.includes(it[f.key]), `${q.id}: "${it[f.key]}" fehlt in ${f.key}`);
       assert.ok(it.explain && it.from && it.text);
@@ -150,11 +150,40 @@ test("E9: Kaputte Router machen den Weg länger oder sperren ihn nicht ganz", ()
   assert.ok(!N.validPath(l3, ["handy", "b", "c", "mail", "g", "h", "oma"]), "kaputter Router darf nicht gehen");
 });
 
-test("E9: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
+test("E9/E10: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
   const fs = require("node:fs");
-  for (const q of B.e9.quests.filter((x) => x.type === "assign")) for (const it of q.items) {
+  for (const q of [...B.e9.quests, ...B.e10.quests]) for (const it of q.items || q.rounds || []) {
     if (!it.img) continue;
     assert.ok(fs.existsSync(path.join(__dirname, "..", it.img)), `${it.img} fehlt`);
     assert.ok(it.alt, `${it.img} ohne alt`);
   }
+});
+
+test("E10: Quellenangaben folgen TULLU, falsche Bausteine sind wirklich anders", () => {
+  for (const q of B.e10.quests.filter((x) => x.type === "build")) {
+    for (const r of q.rounds) {
+      assert.equal(r.pieces.length, q.parts.length);
+      assert.equal(r.info.length, q.parts.length);
+      for (const e of r.extra) assert.ok(!r.pieces.includes(e), `${e} ist doppelt`);
+      assert.equal(new Set(r.pieces.concat(r.extra)).size, r.pieces.length + r.extra.length);
+      // Jeder richtige Baustein steht so oder als Teil im Infokärtchen
+      r.pieces.forEach((p, i) => assert.ok(p.includes(r.info[i][1]), `${p} passt nicht zu ${r.info[i][1]}`));
+    }
+  }
+});
+
+test("E10: jedes Plakat-Paar hat genau ein passendes Plakat", () => {
+  for (const q of B.e10.quests.filter((x) => x.type === "pick")) {
+    for (const r of q.rounds) {
+      assert.equal(r.posters.length, 2);
+      assert.ok(r.good === 0 || r.good === 1);
+      assert.ok(r.goal && r.explain);
+    }
+  }
+});
+
+test("Mischen verliert keine Bausteine", () => {
+  const a = ["a", "b", "c", "d"];
+  let seed = 1; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  assert.deepEqual(B.shuffle(a, rnd).slice().sort(), a);
 });
