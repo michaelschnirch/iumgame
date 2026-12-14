@@ -1,0 +1,45 @@
+# Local development: game server, database and a simulated login service.
+# Start:   docker compose up -d --build
+# Game:    http://localhost:8000/spiel/
+# Never use this file on a real server: the mock login accepts everyone.
+services:
+  php:
+    build: .
+    volumes:
+      - ..:/app
+    environment:
+      SERVER_NAME: ":80"
+      DATABASE_URL: "postgresql://app:app@database:5432/bitania?serverVersion=17&charset=utf8"
+      # The mock must be reachable under the same address from the browser and from PHP
+      # (the issuer has to match), so Caddy forwards localhost:8080 to the mock container.
+      CADDY_EXTRA_CONFIG: |
+        http://:8080 {
+          reverse_proxy mock-oidc:8080
+        }
+    ports:
+      - "127.0.0.1:8000:80"
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - database
+      - mock-oidc
+
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: bitania
+    volumes:
+      - database_data:/var/lib/postgresql/data
+
+  # Simulated login service with synthetic users (dev/test only).
+  # https://github.com/navikt/mock-oauth2-server (MIT)
+  mock-oidc:
+    image: ghcr.io/navikt/mock-oauth2-server:6.0.4
+    environment:
+      JSON_CONFIG: '{"interactiveLogin": true, "loginPagePath": "/mock-oidc/login.html"}'
+    volumes:
+      - ./docker/mock-oidc/login.html:/mock-oidc/login.html:ro
+
+volumes:
+  database_data:

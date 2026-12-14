@@ -1,4 +1,8 @@
-// Bitania – Spielablauf: Anmeldung, Inselkarte, Ort, Quests. Spielstand im Browser (Prototyp).
+// Bitania – Spielablauf: Anmeldung, Inselkarte, Ort, Quests.
+// Zwei Betriebsarten:
+//  - Server (Seite liegt unter /spiel/): Anmeldung per IServ/SSO, Spielstand auf dem Schulserver.
+//    Im Browser wird nichts dauerhaft gespeichert (wichtig an geteilten Schul-PCs).
+//  - Ohne Server (Datei, Vorschau): Spielname wählen, Spielstand nur in diesem Browser.
 (function () {
   const B = window.BITANIA;
   const R = B.robot;
@@ -11,12 +15,71 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Spielstand ----------
-  let state = load();
+  const SERVER = /\/spiel(\/|\/index\.html)?$/.test(location.pathname);
+  const API = "../api/";
+  let me = null;        // Antwort von /api/me (nur im Server-Betrieb)
+  let unsaved = [];     // Ergebnisse, die der Server noch nicht bestätigt hat
+  let state = SERVER ? { player: null, q: {} } : load();
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || { player: null, q: {} }; }
     catch (e) { return { player: null, q: {} }; }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterspielen */ } }
+  function save() {
+    if (SERVER) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterspielen */ }
+  }
+  function questById(id) {
+    const unit = B[id.split("-")[0]];
+    return unit && unit.quests ? unit.quests.find((q) => q.id === id) : null;
+  }
+  async function boot() {
+    app.innerHTML = `<section class="login"><div class="login-card">${lena("winkt", "big")}<div><h1>Bitania</h1><p class="sub">Einen Moment …</p></div></div></section>`;
+    try {
+      const r = await fetch(API + "me", { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store" });
+      me = await r.json();
+    } catch (e) {
+      me = { offline: true };
+    }
+    state = { player: me && me.loggedIn ? me.name : null, q: {} };
+    if (me && me.loggedIn) {
+      Object.keys(me.progress || {}).forEach((id) => {
+        const q = questById(id);
+        if (!q) return;
+        const s = qs(id), n = me.progress[id].stars;
+        s.done = true; s.stars = n;
+        (q.levels || []).forEach((_, i) => { s.lv[i] = n; });
+      });
+      // Die Lehrkraft schaltet Orte frei; alles andere bleibt auf der Karte gesperrt.
+      if (Array.isArray(me.unlocked)) {
+        B.places.forEach((p) => { if (p.status === "play" && !me.unlocked.includes(p.id)) p.status = "locked"; });
+      }
+    }
+    route();
+  }
+  async function sendProgress(id, n) {
+    try {
+      const r = await fetch(API + "progress/" + encodeURIComponent(id), {
+        method: "PUT", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "bitania" },
+        body: JSON.stringify({ stars: n })
+      });
+      if (r.status === 401) { me = { loggedIn: false, loginUrl: "../login", loginLabel: "Neu anmelden" }; return false; }
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  async function syncProgress() {
+    const todo = unsaved; unsaved = [];
+    for (const [id, n] of todo) if (!(await sendProgress(id, n))) unsaved.push([id, n]);
+    const w = $("#unsaved");
+    if (w) w.hidden = unsaved.length === 0;
+  }
+  function logout() {
+    if (!SERVER || !me || !me.loggedIn) { state.player = null; save(); go(""); route(); return; }
+    const f = document.createElement("form");
+    f.method = "post"; f.action = me.logoutUrl;
+    f.innerHTML = `<input type="hidden" name="_csrf_token" value="${esc(me.logoutToken)}">`;
+    document.body.appendChild(f); f.submit();
+  }
   const qs = (id) => (state.q[id] = state.q[id] || { lv: {}, done: false, stars: 0 });
   const placeDone = (p) => p.quests.every((q) => qs(q.id).done);
 
@@ -45,13 +108,15 @@
     if (!state.player) return login();
     if (!h || h === "karte") return map();
     const m = h.match(/^(e\d+)(?:-(q\d))?$/);
-    if (m && B[m[1]]) return m[2] ? quest(B[m[1]], B[m[1]].id + "-" + m[2]) : place(B[m[1]]);
+    const open = (id) => B.places.some((p) => p.id === id && p.status === "play");
+    if (m && B[m[1]] && open(m[1])) return m[2] ? quest(B[m[1]], B[m[1]].id + "-" + m[2]) : place(B[m[1]]);
     map();
   }
 
   // ---------- Anmeldung ----------
   const ANIMALS = ["Fuchs", "Eule", "Otter", "Luchs", "Igel", "Dachs", "Biber", "Falke", "Panda", "Koala", "Wal", "Gecko"];
   function login() {
+    if (SERVER) return serverLogin();
     app.innerHTML = `<section class="login">
       <div class="login-card">
         ${lena("winkt", "big")}
@@ -70,63 +135,108 @@
     }));
   }
 
+  function serverLogin() {
+    const offline = !me || me.offline || !me.loginUrl;
+    app.innerHTML = `<section class="login">
+      <div class="login-card">
+        ${lena(offline ? "denkt" : "winkt", "big")}
+        <div>
+          <h1>Bitania</h1>
+          <p class="sub">Lenas Inselabenteuer</p>
+          ${offline
+            ? `<p>Der Spielserver ist gerade nicht erreichbar. Versuche es gleich noch einmal.</p><button class="btn primary wide" id="retry" type="button">Noch einmal versuchen</button>`
+            : `<a class="btn primary wide" href="${esc(me.loginUrl)}">${esc(me.loginLabel || "Anmelden")}</a>
+               <p class="proto">Melde dich mit deinem Schulkonto an. Dann wird dein Spielstand gespeichert.</p>`}
+        </div>
+      </div></section>`;
+    const r = $("#retry");
+    if (r) r.addEventListener("click", boot);
+  }
+
   // ---------- Kopfzeile ----------
   function top(back) {
     const stamps = B.places.filter((p) => B[p.id] && placeDone(B[p.id])).length;
     return `<header class="bar">${back ? `<a class="btn ghost" href="#${back}">← Zurück</a>` : `<b class="logo">Bitania</b>`}
-      <span class="who">${esc(state.player)} · Stempel ${stamps}/10</span>
+      <span class="who">${esc(state.player)} · Stempel ${stamps}/10<span id="unsaved" class="unsaved" ${unsaved.length ? "" : "hidden"}> · ⚠ noch nicht gespeichert</span></span>
+      ${SERVER && me && me.teacher ? `<a class="btn ghost small" href="lehrkraft.html">Lehrkräfte</a>` : ""}
       <button class="btn ghost small" id="out" type="button">Abmelden</button></header>`;
   }
   function bindTop() {
     const o = $("#out");
-    if (o) o.addEventListener("click", () => { state.player = null; save(); go(""); route(); });
+    if (o) o.addEventListener("click", logout);
   }
 
   // ---------- Inselkarte ----------
+  // Hintergrund ist das gemalte Kartenbild (assets/karte.webp, 1024 x 576).
+  // Darüber liegen nur klickbare Flächen, Schilder, Stempel, Schlösser und das Startschild.
+  const MAP_W = 1024, MAP_H = 576;
+
+  const mobileMap = matchMedia("(max-width: 700px)");
+  let mapIsland = null;
+  mobileMap.addEventListener("change", () => { if (/^(#|#karte)?$/.test(location.hash)) route(); });
+
   function map() {
+    const playable = B.places.filter((p) => p.status === "play" && B[p.id]);
+    const next = playable.find((p) => !placeDone(B[p.id]));
+    const started = playable.some((p) => B[p.id].quests.some((q) => qs(q.id).done));
+    if (!mapIsland) mapIsland = next ? next.island : 6;
+
     const pins = B.places.map((p) => {
       const done = B[p.id] && placeDone(B[p.id]);
+      const open = p.status === "play";
       const cls = done ? "done" : p.status;
       const col = p.island === 5 ? "#1F4E79" : "#2f8a7d";
-      const w = p.name.length * 9.2 + 20;
-      return `<g class="pin ${cls}" ${p.status === "play" ? `tabindex="0" role="link" data-go="${p.id}"` : ""} aria-label="E${p.n} ${esc(p.name)}${p.status === "play" ? "" : " (noch gesperrt)"}" transform="translate(${p.x},${p.y})">
-        <ellipse cx="3" cy="24" rx="24" ry="7" fill="#000" opacity=".22"/>
-        <circle class="r" r="24" fill="${done ? "#F5B921" : "#fff"}" stroke="${col}" stroke-width="5"/>
-        ${p.status === "locked" ? `<g fill="${col}"><rect x="-9" y="-4" width="18" height="14" rx="3"/><path d="M-6 -4 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="${col}" stroke-width="3"/></g>` : `<text y="8" text-anchor="middle" font-size="21" fill="${col}">E${p.n}</text>`}
-        <rect x="${-w / 2}" y="30" width="${w}" height="24" rx="12" fill="#14202b" opacity=".78"/>
-        <text y="47" text-anchor="middle" font-size="15" fill="#fff" class="lbl">${esc(p.name)}</text></g>`;
+      const label = p.short || p.name;
+      const w = label.length * 8.6 + 20;
+      const r = p.r || 45;
+      const isNext = next && next.id === p.id;
+      const state = done ? "erledigt" : open ? (isNext ? (started ? "als Nächstes dran" : "hier starten") : "spielbar") : "noch gesperrt";
+      // Kennzeichen: Stempel mit Häkchen (erledigt), Schloss (gesperrt), sonst die Nummer.
+      const mark = done
+        ? `<g class="stamp-mk" transform="rotate(-12)"><circle r="15" fill="#fff" stroke="#2e8b57" stroke-width="3"/><circle r="11" fill="none" stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M-6 0 L-1.5 5 L7 -5" fill="none" stroke="#2e8b57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`
+        : !open
+          ? `<circle r="15" fill="#fff" stroke="${col}" stroke-width="3"/><g fill="${col}"><rect x="-6" y="-2" width="12" height="9" rx="2"/><path d="M-4 -2 v-3.5 a4 4 0 0 1 8 0 v3.5" fill="none" stroke="${col}" stroke-width="2.2"/></g>`
+          : `<circle r="15" fill="#fff" stroke="${col}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" fill="${col}">E${p.n}</text>`;
+      const k = Math.round(r * 0.72);
+      // Startschild über dem Gebäude, bei Gebäuden am oberen Bildrand rechts daneben.
+      const top = p.y - r - 34 > 0;
+      const flagText = started ? "Weiter hier" : "Hier starten";
+      const flag = !isNext ? "" : top
+        ? `<g transform="translate(0,${-r - 4})"><g class="startflag"><rect x="-58" y="-26" width="116" height="28" rx="14" fill="#F5B921" stroke="#14202b" stroke-opacity=".3" stroke-width="2"/><text y="-7" text-anchor="middle" font-size="15" fill="#14202b">${flagText}</text><path d="M-7 2 L0 11 L7 2Z" fill="#F5B921"/></g></g>`
+        : `<g transform="translate(${r + 4},0)"><g class="startflag side"><rect x="12" y="-14" width="116" height="28" rx="14" fill="#F5B921" stroke="#14202b" stroke-opacity=".3" stroke-width="2"/><text x="70" y="5" text-anchor="middle" font-size="15" fill="#14202b">${flagText}</text><path d="M13 -7 L2 0 L13 7Z" fill="#F5B921"/></g></g>`;
+      return `<g class="pin ${cls}${isNext ? " next" : ""}" ${open ? `tabindex="0" role="link" data-go="${p.id}"` : ""} aria-label="E${p.n} ${esc(p.name)}, ${state}" transform="translate(${p.x},${p.y})">
+        ${isNext ? `<circle class="halo" r="${r + 6}" fill="#F5B921" opacity=".3"/>` : ""}
+        <circle class="hit" r="${r}"/>
+        ${!open && !done ? `<circle r="${r}" fill="#14202b" opacity=".22"/>` : ""}
+        <g transform="translate(${k},${-k})">${mark}</g>
+        <rect x="${-w / 2}" y="${r - 12}" width="${w}" height="22" rx="11" fill="#14202b" opacity=".8"/>
+        <text y="${r + 4}" text-anchor="middle" font-size="14" fill="#fff" class="lbl">${esc(label)}</text>
+        ${flag}</g>`;
     }).join("");
+
+    const mobile = mobileMap.matches;
     app.innerHTML = top() + `<section class="mapwrap">
-      ${bubble("Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang am Leuchtturm an!", "winkt")}
-      <div class="map">${islandSvg(pins)}</div>
-      <p class="note">Im Prototyp sind der Leuchtturm (E6) und die Roboterwerkstatt (E7) spielbar. Die Lehrkraft schaltet später Orte passend zum Unterricht frei.</p>
+      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang beim gelben Schild am ${next.name} an!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
+      ${mobile ? `<div class="isl-switch" role="group" aria-label="Insel wählen">
+        <button type="button" class="chip ${mapIsland === 6 ? "on" : ""}" data-isl="6" aria-pressed="${mapIsland === 6}">Ostinsel · Kl. 6</button>
+        <button type="button" class="chip ${mapIsland === 5 ? "on" : ""}" data-isl="5" aria-pressed="${mapIsland === 5}">Westinsel · Kl. 5</button></div>` : ""}
+      <div class="map${mobile ? " one" : ""}">${islandSvg(pins, mobile ? mapIsland : 0)}</div>
     </section>`;
     bindTop();
+    app.querySelectorAll("[data-isl]").forEach((b) => b.addEventListener("click", () => { mapIsland = +b.dataset.isl; map(); }));
     app.querySelectorAll("[data-go]").forEach((g) => {
       g.addEventListener("click", () => go(g.dataset.go));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(g.dataset.go); } });
     });
   }
 
-  function islandSvg(pins) {
-    return `<svg viewBox="0 0 1000 600" role="img" aria-label="Inselkarte: Westinsel Klasse 5, Ostinsel Klasse 6">
-      <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fb5"/><stop offset="1" stop-color="#1F4E79"/></linearGradient></defs>
-      <rect width="1000" height="600" fill="url(#sea)"/>
-      <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"><path d="M40 80 q15 -10 30 0 t30 0"/><path d="M880 560 q15 -10 30 0 t30 0"/><path d="M520 60 q15 -10 30 0 t30 0"/><path d="M500 560 q15 -10 30 0 t30 0"/></g>
-      <path d="M90 330 C70 200 170 110 300 110 C420 105 530 170 535 300 C540 430 460 560 300 565 C170 570 105 460 90 330Z" fill="#000" opacity=".18" transform="translate(10,14)"/>
-      <path d="M585 260 C585 150 680 85 790 95 C900 105 965 190 955 300 C945 420 870 535 760 535 C650 535 585 380 585 260Z" fill="#000" opacity=".18" transform="translate(10,14)"/>
-      <g class="west"><path d="M90 330 C70 200 170 110 300 110 C420 105 530 170 535 300 C540 430 460 560 300 565 C170 570 105 460 90 330Z" fill="#f4dfae"/>
-      <path d="M115 330 C100 215 185 135 300 135 C405 132 505 190 508 300 C512 420 440 535 300 538 C185 540 128 445 115 330Z" fill="#8fca6b"/>
-      <path d="M300 538 C440 535 512 420 508 300 C506 380 450 500 300 512 C200 515 140 450 120 380 C140 470 200 540 300 538Z" fill="#6db352"/></g>
-      <path d="M585 260 C585 150 680 85 790 95 C900 105 965 190 955 300 C945 420 870 535 760 535 C650 535 585 380 585 260Z" fill="#f4dfae"/>
-      <path d="M610 262 C612 170 690 118 790 122 C885 128 935 200 928 298 C920 405 855 508 760 508 C670 508 610 370 610 262Z" fill="#a3d17f"/>
-      <path d="M760 508 C855 508 920 405 928 298 C920 380 860 480 762 484 C690 486 640 420 622 360 C640 440 690 508 760 508Z" fill="#6db352"/>
-      <g><rect x="525" y="278" width="72" height="22" rx="4" fill="#9a6a3c"/><rect x="525" y="274" width="72" height="5" rx="2" fill="#c48a52"/></g>
-      <g fill="#6db352" stroke="#000" stroke-opacity=".12" stroke-width="2"><circle cx="180" cy="200" r="16"/><circle cx="460" cy="250" r="15"/><circle cx="470" cy="450" r="14"/><circle cx="200" cy="350" r="13"/><circle cx="860" cy="170" r="15"/><circle cx="700" cy="330" r="14"/><circle cx="890" cy="400" r="13"/></g>
-      <path d="M160 440 L235 245 L385 190 L430 370 L300 470 M300 470 Q420 330 560 289 L650 160 L790 210 L885 300 L820 435 L670 440" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <g transform="translate(640,70)"><path d="M-14 90 L-9 0 L9 0 L14 90Z" fill="#fff"/><path d="M-12 30 L12 30 L13 45 L-13 45Z" fill="#d8402b"/><path d="M-13 65 L13 65 L14 80 L-14 80Z" fill="#d8402b"/><rect x="-11" y="-14" width="22" height="14" fill="#F5B921"/><path d="M-14 -14 L0 -28 L14 -14Z" fill="#1F4E79"/></g>
-      <text x="300" y="98" text-anchor="middle" class="isl">Westinsel · Klasse 5</text>
-      <text x="820" y="62" text-anchor="middle" class="isl">Ostinsel · Klasse 6</text>
+  function islandSvg(pins, island) {
+    // Handy: nur eine Insel. Ostinsel rechts der Brückenmitte, Westinsel links davon.
+    const vb = island === 6 ? `560 0 ${MAP_W - 560} ${MAP_H}` : island === 5 ? `0 0 560 ${MAP_H}` : `0 0 ${MAP_W} ${MAP_H}`;
+    return `<svg viewBox="${vb}" role="img" aria-label="Inselkarte: Westinsel Klasse 5, Ostinsel Klasse 6">
+      <image href="assets/karte.webp" width="${MAP_W}" height="${MAP_H}" preserveAspectRatio="xMidYMid slice"/>
+      ${island ? "" : `<g class="isl"><rect x="170" y="532" width="220" height="32" rx="16"/><text x="280" y="555" text-anchor="middle">Westinsel · Klasse 5</text>
+      <rect x="690" y="532" width="220" height="32" rx="16"/><text x="800" y="555" text-anchor="middle">Ostinsel · Klasse 6</text></g>`}
       ${pins}</svg>`;
   }
 
@@ -156,11 +266,13 @@
     if (q.type === "robot") return robotQuest(P, q);
     if (q.type === "predict") return predictQuest(P, q);
     if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
+    if (q.type === "assign" || q.type === "spot") return B.feedQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
   }
 
   function finishQuest(P, q, starsN) {
     const s = qs(q.id);
     s.done = true; s.stars = Math.max(s.stars, starsN); save();
+    if (SERVER && me && me.loggedIn) { unsaved.push([q.id, s.stars]); syncProgress(); }
   }
 
   // Quest-Typ "robot": Programm aus Blöcken bauen und ausführen
@@ -324,5 +436,5 @@
     render();
   }
 
-  route();
+  if (SERVER) boot(); else route();
 })();
