@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitania 3D</title>
+<meta name="claude:search" content="Entwurf einer begehbaren 3D-Ansicht der Lerninsel Bitania für Informatik in Klasse 5 und 6: Zwei Low-Poly-Inseln mit Brücke, Leuchtturm, Roboterwerkstatt und weiteren Orten. Man tippt auf die Insel, die Maskottchen-Figur Lena läuft hin, und an einem freigeschalteten Ort geht es in die Quest. Kindgerecht in Dunkelblau mit Sparmodus für schwache Schulrechner.">
+<link rel="stylesheet" href="css/welt3d.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+
+<header class="bar">
+  <b class="logo">Bitania <span>3D-Entwurf</span></b>
+  <span class="who" id="who"></span>
+  <a class="btn ghost small" href="../index.html#karte">2D-Karte</a>
+</header>
+
+<div class="talk" id="talk">
+  <img id="talkImg" src="../assets/lena/winkt.webp" alt="Lena">
+  <p id="talkText">Hallo, ich bin Lena! Tippe auf die Insel, dann laufe ich hin. Fang am Leuchtturm an!</p>
+</div>
+
+<div class="cam" role="group" aria-label="Kamera">
+  <button class="btn small" id="rotL" type="button" aria-label="Kamera nach links drehen">⟲</button>
+  <button class="btn small" id="rotR" type="button" aria-label="Kamera nach rechts drehen">⟳</button>
+  <button class="btn small" id="zoomIn" type="button" aria-label="Näher">+</button>
+  <button class="btn small" id="zoomOut" type="button" aria-label="Weiter weg">−</button>
+  <button class="btn small" id="over" type="button" aria-pressed="false">Überblick</button>
+  <button class="btn small" id="eco" type="button" aria-pressed="false">Sparmodus</button>
+</div>
+
+<nav class="places" id="places" aria-label="Orte auf Bitania"></nav>
+
+<section class="card" id="card" hidden>
+  <div>
+    <p class="unit" id="cardUnit"></p>
+    <h2 id="cardName"></h2>
+    <p id="cardInfo"></p>
+  </div>
+  <a class="btn primary" id="cardGo" href="#">Hineingehen</a>
+</section>
+
+<p class="fps" id="fps" hidden></p>
+
+<div class="fallback" id="fallback" hidden>
+  <div>
+    <img src="../assets/lena/stopp.webp" alt="Lena">
+    <h1>Die 3D-Welt läuft hier nicht</h1>
+    <p>Dieser Browser oder Rechner kann keine 3D-Grafik (WebGL) anzeigen. Kein Problem: Die Inselkarte funktioniert überall.</p>
+    <a class="btn primary" href="../index.html#karte">Zur Inselkarte</a>
+  </div>
+</div>
+
+<script src="../content/places.js"></script>
+<script src="../content/e6.js"></script>
+<script src="../content/e7.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/welt3d.js"></script>
+</body>
+</html>
