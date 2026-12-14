@@ -13,5 +13,5 @@ window.BITANIA.places = [
   { id: "e7", short: "Werkstatt", n: 7, island: 6, x: 850, y: 170, r: 48, name: "Roboterwerkstatt", unit: "Erste Schritte in der Programmierung", status: "play" },
   { id: "e8", short: "Gerüchteküche", n: 8, island: 6, x: 900, y: 282, r: 42, name: "Gerüchteküche", unit: "Wer steckt dahinter? und KI", status: "play" },
   { id: "e9", short: "Datenpost", n: 9, island: 6, x: 745, y: 320, r: 48, name: "Datenpost", unit: "Internet und soziale Medien", status: "play" },
-  { id: "e10", short: "Festbühne", n: 10, island: 6, x: 905, y: 398, r: 52, name: "Festbühne", unit: "Medienprojekt und Urheberrecht", status: "locked" }
+  { id: "e10", short: "Festbühne", n: 10, island: 6, x: 905, y: 398, r: 52, name: "Festbühne", unit: "Medienprojekt und Urheberrecht", status: "play" }
 ];
