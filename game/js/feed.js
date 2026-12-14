@@ -44,7 +44,7 @@
       const it = q.items[ii], picked = {};
       const show = () => {
         const done = q.fields.every((f) => picked[f.key] === it[f.key]);
-        frame(`<article class="post"><header><span class="avatar" aria-hidden="true">${esc(it.from.trim()[0] === "@" ? it.from.trim()[1] : it.from.trim()[0])}</span><b>${esc(it.from)}</b></header><p>${esc(it.text)}</p></article>`,
+        frame(`<article class="post"><header><span class="avatar" aria-hidden="true">${esc(it.from.trim()[0] === "@" ? it.from.trim()[1] : it.from.trim()[0])}</span><b>${esc(it.from)}</b></header>${it.img ? `<img class="snap" src="${esc(it.img)}" alt="${esc(it.alt || "")}">` : ""}<p>${esc(it.text)}</p></article>`,
           q.fields.map((f) => `<div class="field-q"><h2 class="small">${esc(f.label)}</h2>
             <div class="row">${f.options.map((o) => {
               const state = picked[f.key] === o ? (o === it[f.key] ? "ok" : "no") : "";

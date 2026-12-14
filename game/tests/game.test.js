@@ -149,3 +149,12 @@ test("E9: Kaputte Router machen den Weg länger oder sperren ihn nicht ganz", ()
   assert.ok(N.validPath(l3, ["handy", "a", "c", "mail", "g", "h", "oma"]));
   assert.ok(!N.validPath(l3, ["handy", "b", "c", "mail", "g", "h", "oma"]), "kaputter Router darf nicht gehen");
 });
+
+test("E9: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
+  const fs = require("node:fs");
+  for (const q of B.e9.quests.filter((x) => x.type === "assign")) for (const it of q.items) {
+    if (!it.img) continue;
+    assert.ok(fs.existsSync(path.join(__dirname, "..", it.img)), `${it.img} fehlt`);
+    assert.ok(it.alt, `${it.img} ohne alt`);
+  }
+});
