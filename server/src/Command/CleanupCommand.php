@@ -71,7 +71,7 @@ final class CleanupCommand extends Command
             $players = (int) $this->connection->fetchOne('SELECT COUNT(*) FROM player WHERE teacher = false');
             $classes = (int) $this->connection->fetchOne('SELECT COUNT(*) FROM school_class');
             if (!$dryRun) {
-                $this->connection->transactional(function (Connection $c): void {
+                $this->connection->transactional(static function (Connection $c): void {
                     $c->executeStatement('DELETE FROM player WHERE teacher = false');
                     $c->executeStatement('DELETE FROM school_class');
                 });
@@ -93,7 +93,7 @@ final class CleanupCommand extends Command
             $ids = array_map(static fn ($p): ?int => $p->getId(), $children);
             $classes = null === $name ? (int) $this->connection->fetchOne('SELECT COUNT(*) FROM school_class WHERE group_key = ?', [$group]) : 0;
             if (!$dryRun) {
-                $this->connection->transactional(function (Connection $c) use ($ids, $group, $name): void {
+                $this->connection->transactional(static function (Connection $c) use ($ids, $group, $name): void {
                     if ([] !== $ids) {
                         $c->executeStatement('DELETE FROM player WHERE id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
                     }
@@ -116,7 +116,7 @@ final class CleanupCommand extends Command
         $players = (int) $this->connection->fetchOne('SELECT COUNT(*) FROM player WHERE last_login_at < ?', [$cutoff]);
         $classes = (int) $this->connection->fetchOne('SELECT COUNT(*) FROM school_class WHERE updated_at < ?', [$cutoff]);
         if (!$dryRun) {
-            $this->connection->transactional(function (Connection $c) use ($cutoff): void {
+            $this->connection->transactional(static function (Connection $c) use ($cutoff): void {
                 $c->executeStatement('DELETE FROM player WHERE last_login_at < ?', [$cutoff]);
                 $c->executeStatement('DELETE FROM school_class WHERE updated_at < ?', [$cutoff]);
             });
