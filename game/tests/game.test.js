@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "js/net.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -96,11 +96,11 @@ test("Karte: jeder Ort ist eindeutig und spielbare Orte haben Inhalte", () => {
 
 test("Quest-IDs passen zum Muster des Servers", () => {
   const pattern = /^e(10|[1-9])-q[1-9]$/;
-  for (const unit of [B.e6, B.e7, B.e8]) for (const q of unit.quests) assert.match(q.id, pattern);
+  for (const unit of [B.e6, B.e7, B.e8, B.e9]) for (const q of unit.quests) assert.match(q.id, pattern);
 });
 
-test("E8: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
-  for (const q of B.e8.quests.filter((x) => x.type === "assign")) {
+test("E8/E9: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
+  for (const q of [...B.e8.quests, ...B.e9.quests].filter((x) => x.type === "assign")) {
     for (const it of q.items) {
       for (const f of q.fields) assert.ok(f.options.includes(it[f.key]), `${q.id}: "${it[f.key]}" fehlt in ${f.key}`);
       assert.ok(it.explain && it.from && it.text);
@@ -119,5 +119,42 @@ test("E8: Frag-Bot hat in jeder Antwort genau zwei falsche Sätze mit Korrektur"
     assert.equal(wrong.length, 2);
     for (const s of wrong) assert.ok(s.fix);
     assert.ok(r.lexicon.length >= 3);
+  }
+});
+
+test("E9: jedes Paket hat einen Weg um die kaputten Router herum", () => {
+  const N = B.net;
+  for (const q of B.e9.quests.filter((x) => x.type === "route")) {
+    q.levels.forEach((lv, i) => {
+      const ids = lv.nodes.map((n) => n.id);
+      assert.equal(new Set(ids).size, ids.length, `${q.id} Paket ${i + 1}: doppelte Knoten`);
+      for (const e of lv.edges) for (const id of e) assert.ok(ids.includes(id), `${q.id} Paket ${i + 1}: unbekannter Knoten ${id}`);
+      for (const id of lv.broken || []) assert.equal(lv.nodes.find((n) => n.id === id).kind, "router", "nur Router gehen kaputt");
+      assert.ok(N.shortest(lv) > 0, `${q.id} Paket ${i + 1}: kein Weg`);
+      for (const n of lv.nodes) if (n.kind !== "router") assert.ok(n.label, "Client und Server brauchen ein Schild");
+      for (const n of lv.nodes) assert.ok(n.x >= 30 && n.x <= (lv.w || 600) - 30 && n.y >= 30 && n.y <= (lv.h || 360) - 30, `${n.id} liegt am Rand`);
+      if (lv.ask) assert.ok(lv.ask.options.includes(lv.ask.answer) && lv.ask.explain);
+      else assert.ok(lv.explain);
+    });
+  }
+});
+
+test("E9: Kaputte Router machen den Weg länger oder sperren ihn nicht ganz", () => {
+  const N = B.net;
+  const lv = B.e9.quests[0].levels[1];
+  assert.ok(N.shortest(lv) >= N.shortest(Object.assign({}, lv, { broken: [] })));
+  // Paket 3 muss über den Mail-Server laufen
+  const l3 = B.e9.quests[0].levels[2];
+  assert.equal(N.shortest(Object.assign({}, l3, { broken: (l3.broken || []).concat([]) })), 6);
+  assert.ok(N.validPath(l3, ["handy", "a", "c", "mail", "g", "h", "oma"]));
+  assert.ok(!N.validPath(l3, ["handy", "b", "c", "mail", "g", "h", "oma"]), "kaputter Router darf nicht gehen");
+});
+
+test("E9: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
+  const fs = require("node:fs");
+  for (const q of B.e9.quests.filter((x) => x.type === "assign")) for (const it of q.items) {
+    if (!it.img) continue;
+    assert.ok(fs.existsSync(path.join(__dirname, "..", it.img)), `${it.img} fehlt`);
+    assert.ok(it.alt, `${it.img} ohne alt`);
   }
 });
