@@ -27,6 +27,11 @@ node --test ../game/tests/*.test.js       # Spiellogik (im Repo-Hauptordner: gam
 Die Tests brauchen die Datenbank und den Mock-Anmeldedienst (beides in `compose.yaml`).
 In GitHub laufen sie bei jedem Pull Request automatisch (`.github/workflows/ci.yml`).
 
+## Echter Betrieb an einer Schule
+
+Server-Paket in `deploy/`, Anleitung in [`../docs/BETRIEB.md`](../docs/BETRIEB.md),
+Datenschutz und Löschbefehle in [`../docs/DATENSCHUTZ.md`](../docs/DATENSCHUTZ.md).
+
 ## Einstellungen für eine Schule
 
 Alles steht in `.env.local` (nie einchecken). Wichtig:
@@ -39,6 +44,8 @@ Alles steht in `.env.local` (nie einchecken). Wichtig:
 | `OIDC_CLAIM_USER_ID`, `OIDC_CLAIM_GROUPS`, `OIDC_CLAIM_ROLES`, `OIDC_SCOPES` | nur bei `generic` |
 | `APP_TEACHER_ROLES`, `APP_TEACHER_GROUPS` | wer als Lehrkraft gilt (kommagetrennt) |
 | `APP_LOGIN_LABEL` | Text auf dem Anmelde-Button |
+| `APP_RETENTION_DAYS` | Löschfrist für Konten ohne Anmeldung (Standard 365) |
+| `TRUSTED_PROXIES` | IP des Reverse Proxys, falls einer davor steht |
 | `APP_SECRET`, `DATABASE_URL` | wie bei jeder Symfony-App |
 
 IServ-Client (Verwaltung › System › Single-Sign-On): Rücksprung-Adresse

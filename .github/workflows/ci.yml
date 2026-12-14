@@ -83,3 +83,38 @@ jobs:
 
       - name: Alle Checks
         run: composer check
+
+  deploy:
+    name: Server-Paket (Docker)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Einstellungen wie auf einem Schulserver (ohne echtes SSO)
+        run: |
+          cp env.example .env
+          sed -i 's/^SERVER_NAME=.*/SERVER_NAME=:80/' .env
+          sed -i "s/^APP_SECRET=.*/APP_SECRET=$(openssl rand -hex 32)/" .env
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" .env
+          sed -i 's/^OIDC_CLIENT_ID=.*/OIDC_CLIENT_ID=ci/;s/^OIDC_CLIENT_SECRET=.*/OIDC_CLIENT_SECRET=ci/' .env
+
+      - name: Bauen und starten
+        run: docker compose up -d --build
+
+      - name: Spiel und API antworten
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost/spiel/ > /dev/null && break
+            sleep 2
+          done
+          curl -sf http://localhost/spiel/ | grep -q "Bitania"
+          curl -sf http://localhost/spiel/assets/karte.webp > /dev/null
+          curl -sf http://localhost/api/me | grep -q '"loggedIn":false'
+          docker compose exec -T php bin/console app:cleanup --dry-run
+
+      - name: Protokoll bei Fehler
+        if: failure()
+        run: docker compose logs --no-color | tail -100
