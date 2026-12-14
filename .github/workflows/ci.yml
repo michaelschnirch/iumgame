@@ -110,11 +110,11 @@ jobs:
             curl -sf http://localhost/spiel/ > /dev/null && break
             sleep 2
           done
-          check() { code=$(curl -s -o /tmp/body -w '%{http_code}' "http://localhost$1"); echo "$1 -> $code"; head -c 300 /tmp/body; echo; [ "$code" = 200 ] && grep -q "$2" /tmp/body; }
+          check() { code=$(curl -s -o /tmp/body -w '%{http_code}' "http://localhost$1"); echo "$1 -> $code"; head -c 300 /tmp/body; echo; [ "$code" = "$3" ] && grep -q "$2" /tmp/body; }
           ok=0
-          check /spiel/ "Bitania" || ok=1
-          check /spiel/assets/karte.webp "WEBP" || ok=1
-          check /api/me '"loggedIn":false' || ok=1
+          check /spiel/ "Bitania" 200 || ok=1
+          check /spiel/assets/karte.webp "WEBP" 200 || ok=1
+          check /api/me '"loggedIn":false' 401 || ok=1   # not logged in: 401 by design
           docker compose exec -T php bin/console app:cleanup --dry-run || ok=1
           exit $ok
 
