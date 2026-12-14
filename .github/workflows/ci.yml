@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    name: Spiel (Logik-Tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Spiellogik testen
+        run: node --test game/tests/*.test.js
+
+  server:
+    name: Spielserver
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: bitania_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app -d bitania_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      # Simulated login for the functional tests (synthetic users only)
+      mock-oidc:
+        image: ghcr.io/navikt/mock-oauth2-server:6.0.4
+        ports: ["8080:8080"]
+        env:
+          JSON_CONFIG: '{"interactiveLogin": true}'
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: "postgresql://app:app@127.0.0.1:5432/bitania?serverVersion=17&charset=utf8"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: intl, pdo_pgsql
+          coverage: none
+
+      - name: Composer install
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Sicherheitsprüfung der Abhängigkeiten
+        run: composer audit
+
+      - name: Migrationen auf frischer Datenbank
+        run: |
+          php bin/console doctrine:database:create --if-not-exists --env=test
+          php bin/console doctrine:migrations:migrate --no-interaction --env=test
+          php bin/console doctrine:schema:validate --env=test
+
+      - name: Auf Mock-OIDC-Server warten
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8080/default/.well-known/openid-configuration > /dev/null && exit 0
+            sleep 2
+          done
+          echo "Mock-OIDC-Server nicht erreichbar" >&2
+          exit 1
+
+      - name: Alle Checks
+        run: composer check
