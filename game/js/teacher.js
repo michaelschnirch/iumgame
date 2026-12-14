@@ -44,7 +44,8 @@
 
   function render() {
     const places = built.filter((p) => !detail.active || detail.unlocked.includes(p.id));
-    const quests = places.flatMap((p) => B[p.id].quests.map((q, i) => ({ id: q.id, label: `E${p.n}.${i + 1}`, title: q.title })));
+    const quests = places.flatMap((p) => B[p.id].quests.map((q, i) => ({ id: q.id, label: q.optional ? `E${p.n} Bonus` : `E${p.n}.${i + 1}`, title: q.title, optional: !!q.optional })));
+    const required = quests.filter((q) => !q.optional);
     const seen = {};
     const names = detail.children.map((c) => { seen[c.name] = (seen[c.name] || 0) + 1; return seen[c.name] > 1 ? `${c.name} (${seen[c.name]})` : c.name; });
 
@@ -76,8 +77,8 @@
           : `<div class="tablewrap"><table class="prog-table">
               <thead><tr><th scope="col">Name</th>${quests.map((q) => `<th scope="col" title="${esc(q.title)}">${esc(q.label)}<br><small>${esc(q.title)}</small></th>`).join("")}<th scope="col">Gelöst</th></tr></thead>
               <tbody>${detail.children.map((c, i) => {
-                const done = quests.filter((q) => c.progress[q.id]).length;
-                return `<tr><th scope="row">${esc(names[i])}</th>${quests.map((q) => starsCell(c.progress[q.id] || 0)).join("")}<td>${done}/${quests.length}</td></tr>`;
+                const done = required.filter((q) => c.progress[q.id]).length;
+                return `<tr><th scope="row">${esc(names[i])}</th>${quests.map((q) => starsCell(c.progress[q.id] || 0)).join("")}<td>${done}/${required.length}</td></tr>`;
               }).join("")}</tbody>
             </table></div>
             <p class="sub">Sterne: wie gut eine Aufgabe gelöst wurde (3 = auf Anhieb). Es werden nur Vornamen gespeichert.</p>`}

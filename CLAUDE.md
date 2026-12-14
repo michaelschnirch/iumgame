@@ -21,8 +21,9 @@ technisch versiert, kein hauptberuflicher Programmierer: Änderungen verständli
    Klassenfahrten-App (`michaelschnirch/klassenfahrten-app`, `src/Iserv/IservClaimsMapper.php`)
    nachgewiesen sind. Andere SSO-Anbieter nur über den generischen OIDC-Weg.
 4. **Bildungsplan treu.** Inhalte jeder Quest folgen `material/planung/IuM_5_6_Einheitenplanung.md`.
-   E7: nur Anweisungen und Schleife mit fester Anzahl, keine Verzweigungen. Befehle wie in
-   der Klassenarbeit Kl. 6: `schritt`, `links`, `rechts`, `wiederhole n mal`.
+   E7: Pflicht-Quests nur Anweisungen und Schleife mit fester Anzahl, keine Verzweigungen. Befehle wie in
+   der Klassenarbeit Kl. 6: `schritt`, `links`, `rechts`, `wiederhole n mal`. Ausnahme: freiwillige
+   Bonus-Quest (`optional: true`) mit `falls … sonst` für Profis (Entscheidung E10).
 5. **Datensparsam.** Keine Freitexte von Kindern speichern, kein Chat, kein Tracking,
    keine externen CDNs oder Schriften im Spiel (alles selbst ausliefern).
 6. **Ehrlich testen.** Nur berichten, was wirklich gelaufen ist.

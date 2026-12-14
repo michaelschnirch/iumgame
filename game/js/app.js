@@ -81,7 +81,8 @@
     document.body.appendChild(f); f.submit();
   }
   const qs = (id) => (state.q[id] = state.q[id] || { lv: {}, done: false, stars: 0 });
-  const placeDone = (p) => p.quests.every((q) => qs(q.id).done);
+  // Bonus-Quests (optional: true) sind freiwillig und zählen nicht für den Stempel.
+  const placeDone = (p) => p.quests.every((q) => q.optional || qs(q.id).done);
 
   // ---------- Vorlesen ----------
   function speak(text) {
@@ -249,9 +250,9 @@
       ${bubble(P.teaser, "denkt")}
       <div class="quests">${P.quests.map((q, i) => {
         const s = qs(q.id);
-        const open = i === 0 || qs(P.quests[i - 1].id).done;
-        return `<a class="qcard ${open ? "" : "locked"}" ${open ? `href="#${q.id}"` : `aria-disabled="true"`}>
-          <span class="qn">${i + 1}</span><span><b>${esc(q.title)}</b><small>${open ? esc(q.intro) : "Erst die Quest davor lösen."}</small></span>
+        const open = q.optional ? done : i === 0 || qs(P.quests[i - 1].id).done;
+        return `<a class="qcard ${open ? "" : "locked"}${q.optional ? " bonus" : ""}" ${open ? `href="#${q.id}"` : `aria-disabled="true"`}>
+          <span class="qn">${q.optional ? "★" : i + 1}</span><span><b>${q.optional ? "Bonus: " : ""}${esc(q.title)}</b><small>${open ? esc(q.intro) : q.optional ? "Freiwillig für Profis. Erst alle anderen Quests lösen." : "Erst die Quest davor lösen."}</small></span>
           ${s.done ? stars(s.stars) : open ? `<span class="go">Los</span>` : ""}</a>`;
       }).join("")}</div>
       ${done ? `<div class="merke" data-text="${esc(P.merksatz)}"><div class="stamp">Repariert!</div><div><h2>Merke</h2><p>${esc(P.merksatz)}</p>${sayBtn}</div>${lena("daumen")}</div>` : ""}
@@ -282,18 +283,18 @@
     const s = qs(q.id);
     let li = 0;
     while (li < q.levels.length - 1 && s.lv[li] !== undefined) li++;
-    let program = [], target = null, fails = 0, running = false;
+    let program = [], target = "", fails = 0, running = false;
 
     function render() {
-      const L = q.levels[li], m = R.parseMap(L.map);
+      const L = q.levels[li], m = (L.maps || [L.map]).map(R.parseMap);
       app.innerHTML = top(P.id) + `<section class="quest">
         <h1>${esc(q.title)}</h1>
         <div class="dots">${q.levels.map((_, i) => `<button type="button" class="dot ${i === li ? "on" : ""} ${s.lv[i] !== undefined ? "ok" : ""}" data-l="${i}" ${i > 0 && s.lv[i - 1] === undefined ? "disabled" : ""}>Level ${i + 1}</button>`).join("")}</div>
         <div class="play">
-          <div class="field">${R.boardSvg(m, L.dir)}<p class="msg" id="msg" role="status" aria-live="polite">${esc(q.intro)}</p></div>
+          <div class="field">${m.length > 1 ? `<div class="boards">${m.map((x, k) => `<figure>${R.boardSvg(x, L.dir, { label: `Spielfeld ${"AB"[k]} mit Robo` })}<figcaption>Feld ${"AB"[k]}</figcaption></figure>`).join("")}</div>` : R.boardSvg(m[0], L.dir)}<p class="msg" id="msg" role="status" aria-live="polite">${esc(q.intro)}</p></div>
           <div class="editor">
-            <div class="pal" aria-label="Befehle">${q.palette.map((c) => `<button type="button" class="blk ${c}${c === "wiederhole" ? " loop" : ""}" data-add="${c}">${c === "wiederhole" ? "wiederhole n mal" : c}</button>`).join("")}</div>
-            <div class="prog ${target === null ? "target" : ""}" id="prog"><div class="ph">Programm${q.palette.includes("wiederhole") ? " (tippe auf einen wiederhole-Block, um hineinzulegen)" : ""}</div>${progHtml()}</div>
+            <div class="pal" aria-label="Befehle">${q.palette.map((c) => `<button type="button" class="blk ${c}${c === "wiederhole" ? " loop" : c === "falls" ? " if" : ""}" data-add="${c}">${c === "wiederhole" ? "wiederhole n mal" : c === "falls" ? "falls … sonst" : c}</button>`).join("")}</div>
+            <div class="prog ${target === "" ? "target" : ""}" id="prog"><div class="ph">Programm${q.palette.includes("falls") ? " (tippe in ein Fach von wiederhole, dann oder sonst, um dort hineinzulegen)" : q.palette.includes("wiederhole") ? " (tippe in das Fach von wiederhole, um hineinzulegen; tippe auf den Rand, um wieder unten anzuhängen)" : ""}</div>${progHtml()}</div>
             <div class="count">Blöcke: ${R.countBlocks(program)} · Lena schafft es mit ${L.best}</div>
             <div class="row"><button class="btn primary" id="run" type="button">▶ Start</button><button class="btn" id="clear" type="button">Alles löschen</button><button class="btn ghost" id="hint" type="button">Lena fragen</button></div>
           </div>
@@ -302,43 +303,72 @@
       bind(m, L);
     }
 
-    function progHtml() {
-      if (!program.length) return `<div class="empty">Noch leer. Tippe oben auf einen Befehl.</div>`;
-      return program.map((c, i) => {
-        if (c[0] === "wiederhole") {
-          return `<div class="blk loop ${target === i ? "sel" : ""}" data-sel="${i}">
-            <div class="lh"><b>wiederhole</b><button type="button" class="num" data-n="${i}" data-d="-1" aria-label="weniger">−</button><b>${c[1]}</b><button type="button" class="num" data-n="${i}" data-d="1" aria-label="mehr">+</button><b>mal</b><button type="button" class="x" data-del="${i}" aria-label="Block löschen">×</button></div>
-            <div class="inner">${c[2].map((d, j) => `<div class="blk ${d[0]}">${d[0]}<button type="button" class="x" data-del="${i}.${j}" aria-label="löschen">×</button></div>`).join("") || `<div class="empty">hier hineinlegen</div>`}</div></div>`;
-        }
-        return `<div class="blk ${c[0]}">${c[0]}<button type="button" class="x" data-del="${i}" aria-label="löschen">×</button></div>`;
-      }).join("");
+    // Programm als Baum. Ein "Behälter" ist eine Liste von Blöcken; sein Pfad ist z. B. "" (Hauptprogramm),
+    // "0.2" (Inhalt von wiederhole an Stelle 0), "1.2"/"1.3" (dann/sonst von falls an Stelle 1).
+    const listAt = (path) => {
+      if (!path) return program;
+      const k = path.split(".").map(Number);
+      let l = program;
+      for (let i = 0; i < k.length; i += 2) l = l[k[i]][k[i + 1]];
+      return l;
+    };
+    const join = (path, ...k) => (path ? path + "." : "") + k.join(".");
+    const maxN = q.maxN || 12;
+    const CONDS = ["vorne", "rechts", "links"];
+
+    function listHtml(list, path) {
+      const sel = target === path ? " sel" : "";
+      const items = list.map((c, i) => blockHtml(c, join(path, i))).join("");
+      if (!path) return items || `<div class="empty">Noch leer. Tippe oben auf einen Befehl.</div>`;
+      return `<div class="inner${sel}" data-sel="${path}">${items || `<div class="empty">hier hineinlegen</div>`}</div>`;
     }
 
+    function blockHtml(c, bp) {
+      const x = `<button type="button" class="x" data-del="${bp}" aria-label="Block löschen">×</button>`;
+      if (c[0] === "wiederhole") {
+        return `<div class="blk loop">
+          <div class="lh"><b>wiederhole</b><button type="button" class="num" data-n="${bp}" data-d="-1" aria-label="weniger">−</button><b>${c[1]}</b><button type="button" class="num" data-n="${bp}" data-d="1" aria-label="mehr">+</button><b>mal</b>${x}</div>
+          ${listHtml(c[2], join(bp, 2))}</div>`;
+      }
+      if (c[0] === "falls") {
+        return `<div class="blk if">
+          <div class="lh"><b>falls</b><button type="button" class="cond" data-c="${bp}" aria-label="Bedingung wechseln: ${R.COND[c[1]]}">${R.COND[c[1]]} ⟳</button>${x}</div>
+          ${listHtml(c[2], join(bp, 2))}<div class="lh"><b>sonst</b></div>${listHtml(c[3], join(bp, 3))}</div>`;
+      }
+      return `<div class="blk ${c[0]}">${c[0]}${x}</div>`;
+    }
+    const progHtml = () => listHtml(program, "");
+
     function bind(m, L) {
-      app.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => { li = +b.dataset.l; program = []; target = null; fails = 0; render(); }));
+      app.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => { li = +b.dataset.l; program = []; target = ""; fails = 0; render(); }));
       app.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
         if (running) return;
-        const c = b.dataset.add;
-        if (c === "wiederhole") { program.push(["wiederhole", 3, []]); target = program.length - 1; }
-        else if (target !== null && program[target]) program[target][2].push([c]);
-        else program.push([c]);
+        const c = b.dataset.add, list = listAt(target), i = list.length;
+        if (c === "wiederhole") { list.push(["wiederhole", 3, []]); target = join(target, i, 2); }
+        else if (c === "falls") { list.push(["falls", "vorne", [], []]); target = join(target, i, 2); }
+        else list.push([c]);
         render();
       }));
       app.querySelectorAll("[data-sel]").forEach((b) => b.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        target = target === +b.dataset.sel ? null : +b.dataset.sel; render();
+        if (e.target.closest("button") || e.target.closest("[data-sel]") !== b) return;
+        target = target === b.dataset.sel ? "" : b.dataset.sel; render();
       }));
-      $("#prog").addEventListener("click", (e) => { if (e.target.id === "prog" || e.target.classList.contains("ph")) { target = null; render(); } });
+      $("#prog").addEventListener("click", (e) => { if (e.target.id === "prog" || e.target.classList.contains("ph")) { target = ""; render(); } });
+      const blockAt = (bp) => { const k = bp.split("."); const i = +k.pop(); return [listAt(k.join(".")), i, k.join(".")]; };
       app.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
-        const c = program[+b.dataset.n]; c[1] = Math.min(12, Math.max(2, c[1] + +b.dataset.d)); render();
+        const [l, i] = blockAt(b.dataset.n); l[i][1] = Math.min(maxN, Math.max(2, l[i][1] + +b.dataset.d)); render();
+      }));
+      app.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => {
+        const [l, i] = blockAt(b.dataset.c); l[i][1] = CONDS[(CONDS.indexOf(l[i][1]) + 1) % CONDS.length]; render();
       }));
       app.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
-        const [i, j] = b.dataset.del.split(".").map(Number);
-        if (j === undefined) { program.splice(i, 1); if (target === i) target = null; else if (target > i) target--; }
-        else program[i][2].splice(j, 1);
+        const bp = b.dataset.del, [l, i, parent] = blockAt(bp);
+        l.splice(i, 1);
+        // Auswahl zurücksetzen, wenn sie im gelöschten Block lag oder sich Stellen verschoben haben
+        if (target === bp || target.startsWith(bp + ".") || (target.startsWith(parent) && target !== parent)) target = parent;
         render();
       }));
-      $("#clear").addEventListener("click", () => { program = []; target = null; render(); });
+      $("#clear").addEventListener("click", () => { program = []; target = ""; render(); });
       $("#hint").addEventListener("click", () => say(L.hint, "tipp"));
       $("#run").addEventListener("click", () => run(m, L));
     }
@@ -348,32 +378,40 @@
       msg.innerHTML = `${lena(pose || "tipp", "mini")}<span>${esc(text)}</span>`;
     }
 
-    function run(m, L) {
+    function run(ms, L) {
       if (running || !program.length) return;
       running = true;
-      const svg = app.querySelector(".board");
-      const states = R.simulate(m, L.dir, program);
-      R.placeRobo(svg, states[0], false);
-      svg.querySelector(".trail").innerHTML = "";
+      const svgs = [...app.querySelectorAll(".board")];
+      const runs = ms.map((m) => R.simulate(m, L.dir, program, { stopAtGoal: !!q.stopAtGoal }));
+      svgs.forEach((svg, k) => { R.placeRobo(svg, runs[k][0], false); svg.querySelector(".trail").innerHTML = ""; });
       let i = 1;
       const wait = reduce ? 120 : 420;
+      const longest = Math.max(...runs.map((r) => r.length));
       app.querySelectorAll("button").forEach((b) => (b.disabled = true));
       const tick = () => {
-        if (i < states.length) {
-          const st = states[i++];
-          if (st.crash) { svg.classList.add("bump"); return setTimeout(end, wait); }
-          R.placeRobo(svg, st, true); R.trail(svg, st);
-          return setTimeout(tick, wait);
+        if (i < longest) {
+          let crash = false;
+          runs.forEach((states, k) => {
+            const st = states[i];
+            if (!st) return;
+            if (st.crash) { svgs[k].classList.add("bump"); crash = true; return; }
+            R.placeRobo(svgs[k], st, true); R.trail(svgs[k], st);
+          });
+          i++;
+          return setTimeout(crash ? end : tick, wait);
         }
         end();
       };
       const end = () => {
         running = false;
-        const last = states[states.length - 1];
+        const lasts = runs.map((r) => r[r.length - 1]);
         app.querySelectorAll("button").forEach((b) => (b.disabled = false));
-        svg.classList.remove("bump");
-        if (last.crash) { fails++; say(fails >= 2 ? "Bumm! Robo ist gegen eine Kiste gefahren. " + L.hint : "Bumm! Robo ist gegen eine Kiste gefahren. Schau, in welche Richtung er blickt.", "stopp"); return; }
-        if (last.x === m.goal.x && last.y === m.goal.y) {
+        svgs.forEach((svg) => svg.classList.remove("bump"));
+        const where = ms.length > 1 ? (k) => ` (Feld ${"AB"[k]})` : () => "";
+        const ck = lasts.findIndex((l) => l.crash);
+        if (ck >= 0) { fails++; say(fails >= 2 ? `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. ` + L.hint : `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. Schau, in welche Richtung er blickt.`, "stopp"); return; }
+        const miss = lasts.findIndex((l, k) => l.x !== ms[k].goal.x || l.y !== ms[k].goal.y);
+        if (miss < 0) {
           const n = R.countBlocks(program);
           const st = n <= L.best ? 3 : n <= L.best + 3 ? 2 : 1;
           s.lv[li] = Math.max(s.lv[li] || 0, st);
@@ -382,11 +420,11 @@
           save();
           $("#msg").innerHTML = `${lena("daumen", "mini")}<span>Geschafft! ${stars(st)} ${st < 3 ? "Lena schafft es mit weniger Blöcken. Versuch es noch einmal oder" : ""}</span>
             <button class="btn primary" type="button" id="next">${isLast ? "Zurück zum Ort" : "Nächstes Level"}</button>`;
-          $("#next").addEventListener("click", () => { if (isLast) go(P.id); else { li++; program = []; target = null; fails = 0; render(); } });
+          $("#next").addEventListener("click", () => { if (isLast) go(P.id); else { li++; program = []; target = ""; fails = 0; render(); } });
           return;
         }
         fails++;
-        say(fails >= 2 ? "Robo ist stehen geblieben, aber nicht an der Flagge. " + L.hint : "Robo ist stehen geblieben, aber nicht an der Flagge. Fehlen noch Befehle?", "denkt");
+        say(fails >= 2 ? `Robo ist stehen geblieben, aber nicht an der Flagge${where(miss)}. ` + L.hint : `Robo ist stehen geblieben, aber nicht an der Flagge${where(miss)}. Fehlen noch Befehle?`, "denkt");
       };
       setTimeout(tick, 150);
     }

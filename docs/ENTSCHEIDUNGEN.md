@@ -11,6 +11,7 @@
 | E8 | 11.12.2026 | Lizenzen: Code **AGPL-3.0-or-later**, Inhalte **CC BY-NC-SA 4.0**. | Claude (Vorschlag, Michael gefragt) |
 | E9 | 11.12.2026 | Pilot: IuM in Michaels Klasse 6 startet am **1.2.2027**. Server mit IServ-Login muss bis **Mitte Januar 2027** stehen (Test mit IServ-SSO-Client vorher). | Michael |
 | E6 | 11.12.2026 | Technikstack wie Klassenfahrten-App (Symfony 7.4 LTS, FrankenPHP, PostgreSQL, `drenso/symfony-oidc-bundle`), damit Betrieb und Login-Erfahrung übertragbar sind. Spiel-Frontend als statisches JavaScript ohne Build-Zwang. | Claude (Vorschlag) |
+| E10 | 14.12.2026 | E7 bekommt eine **freiwillige Bonus-Quest für Profis** mit Verzweigung (`falls … sonst`, Bedingungen vorne/rechts/links frei). Die Pflicht-Quests bleiben bei Anweisungen und fester Wiederholung (Bildungsplan). Bonus-Quests (`optional: true`) zählen nicht für den Stempel. | Michael |
 
 ## Offen
 

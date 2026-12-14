@@ -4,7 +4,7 @@
 Für Tests mit lokalem Webserver: `python3 -m http.server` in diesem Ordner, dann http://localhost:8000.
 
 - `content/` – Spielinhalte als reine Datenobjekte (Orte, Levels, Texte, Hinweise). Hier Texte ändern.
-- `js/robot.js` – Robo-Engine für E7 (Karte lesen, Programm ausführen, zeichnen)
+- `js/robot.js` – Robo-Engine für E7 (Karte lesen, Programm mit `wiederhole` und `falls` ausführen, zeichnen)
 - `js/codes.js` – Codes für E6 (Morse, Braille, Code 39) und Quest-Typ `codes`
 - `js/feed.js` – Quest-Typen `assign` (einordnen) und `spot` (Fehler finden) für E8 und E9
 - `js/stage.js` – Quest-Typen `build` (Quellenangabe bauen) und `pick` (passendes Plakat wählen) für E10

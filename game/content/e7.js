@@ -1,5 +1,8 @@
 // Ort E7 Roboterwerkstatt – Bildungsplan 3.1.3.1 (1)–(6).
-// Nur Anweisungen (schritt, links, rechts) und Schleife mit fester Anzahl. Keine Verzweigungen.
+// Pflicht-Quests 1–3: nur Anweisungen (schritt, links, rechts) und Schleife mit fester Anzahl, keine Verzweigungen.
+// Quest 4 ist ein freiwilliger Bonus für Profis (optional: true, zählt nicht für den Stempel).
+// Nur dort gibt es "falls … sonst" (Entscheidung Michael, 14.12.2026). Bedingungen: vorne/rechts/links frei.
+// maps statt map: ein Programm steuert zwei Felder gleichzeitig. stopAtGoal: Robo hält an der Flagge an.
 //
 // Kartenzeichen: "#" Kiste/Wand, "." Boden, "S" Start, "Z" Ziel, "A"/"B"/"C" Antwortfelder (Quest 3).
 // dir: Blickrichtung am Start: "N", "O", "S", "W".
@@ -49,6 +52,20 @@ window.BITANIA.e7 = {
         { map: ["#######", "#.....#", "#B...C#", "#.....#", "#.....#", "#..S.A#", "#######"], dir: "N", flow: true,
           program: [["schritt"], ["wiederhole", 2, [["links"], ["schritt"], ["rechts"], ["schritt"]]]],
           note: "Dieses Programm ist als Flussdiagramm gezeichnet. Folge den Pfeilen." }
+      ]
+    },
+    {
+      id: "e7-q4", type: "robot", title: "Robo entscheidet selbst", optional: true, stopAtGoal: true, maxN: 20,
+      intro: "Für Profis: Mit „falls … sonst“ prüft Robo, ob vor ihm frei ist, und entscheidet dann selbst. An der Flagge hält er von allein an.",
+      palette: ["schritt", "links", "rechts", "wiederhole", "falls"],
+      levels: [
+        { map: ["#######", "#S....#", "#####.#", "#Z....#", "#######"], dir: "O", best: 4,
+          hint: "Lege „falls“ in „wiederhole“. Ist vorne frei, macht Robo einen Schritt. Sonst dreht er sich nach rechts. Wie oft muss das passieren?" },
+        { maps: [["########", "#S.....#", "######.#", "######Z#", "########"], ["######", "#S..##", "###.##", "###.##", "#Z..##", "######"]],
+          dir: "O", best: 4,
+          hint: "Ein Programm für beide Felder! Zähle nicht die Schritte, sondern lass Robo prüfen: Ist vorne frei? Nimm lieber eine große Zahl bei „wiederhole“." },
+        { map: ["########", "#S..####", "###.####", "###...##", "#####.##", "#####.Z#", "########"], dir: "O", best: 6,
+          hint: "Manchmal muss Robo rechts, manchmal links abbiegen. Lege in das „sonst“-Fach ein zweites „falls“: Ist rechts frei? Dann rechts, sonst links." }
       ]
     }
   ]
