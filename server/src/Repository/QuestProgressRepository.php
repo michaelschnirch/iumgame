@@ -31,4 +31,18 @@ class QuestProgressRepository extends ServiceEntityRepository
     {
         return $this->findOneBy(['player' => $player, 'questId' => $questId]);
     }
+
+    /**
+     * @param list<Player> $players
+     *
+     * @return list<QuestProgress>
+     */
+    public function findByPlayers(array $players): array
+    {
+        if ([] === $players) {
+            return [];
+        }
+
+        return $this->findBy(['player' => $players]);
+    }
 }

@@ -59,8 +59,8 @@ Keine Freitexte, keine Fotos, kein Chat, kein Tracking, keine externen Schriften
 Löschung aller Spielstände einer Klasse nach Ende von Klasse 6 (Befehl wie
 `app:retention:run` der Klassenfahrten-App).
 
-Gebaut sind bisher (Auftrag 04) nur `player` und `quest_progress`; die anderen Tabellen
-kommen mit den Aufträgen 05 und 09.
+Gebaut sind bisher `player`, `quest_progress` (Auftrag 04) und `school_class` (Auftrag 05:
+Gruppen-Kennung, Name, freigeschaltete Orte). `answer_stat` und `real_task` folgen später.
 
 ## Schnittstelle Spiel ↔ Server (Auftrag 04)
 
@@ -74,6 +74,14 @@ und Speichern im Browser.
 | `PUT /api/progress/{questId}` mit `{"stars": 1..3}` | speichert das beste Ergebnis; braucht Kopfzeile `X-Requested-With: bitania` (Schutz gegen fremde Seiten) |
 | `GET /login`, `/login/check` | Anmeldung beim Anbieter (Rücksprung-Adresse für den SSO-Client: `/login/check`) |
 | `POST /logout` | Abmelden mit CSRF-Token |
+| `GET /api/teacher/classes` | nur Lehrkräfte: eigene Gruppen, ob Spielklasse, freigeschaltete Orte, Anzahl Kinder |
+| `GET /api/teacher/classes/{gruppe}` | nur Lehrkräfte dieser Gruppe: Vornamen und Sterne je Quest |
+| `PUT /api/teacher/classes/{gruppe}` mit `{"unlocked": ["e6", "e7"]}` | Orte freischalten (legt die Spielklasse an) |
+
+Rechte: Eine Lehrkraft sieht nur Gruppen, in denen sie laut letzter Anmeldung selbst Mitglied
+ist. Kinder sehen nur ihren eigenen Spielstand. `/api/me` liefert `unlocked`: die Orte aller
+Spielklassen des Kindes, oder `null` (keine Einschränkung, solange die Gruppe keine Spielklasse
+ist). Die Lehrkräfte-Seite liegt unter `/spiel/lehrkraft.html`.
 
 Im Server-Betrieb speichert das Spiel nichts im Browser (geteilte Schul-PCs).
 
