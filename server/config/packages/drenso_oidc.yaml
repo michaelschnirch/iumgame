@@ -1,0 +1,28 @@
+# Login with OpenID Connect. Works with IServ and other providers (OIDC_PROFILE, see docs/ARCHITEKTUR.md).
+drenso_oidc:
+    clients:
+        default:
+            # OIDC_ISSUER must match the "issuer" of the discovery document exactly (IssuerCheckingWellKnownParser).
+            well_known_url: '%env(OIDC_ISSUER)%/.well-known/openid-configuration'
+            well_known_parser: App\Security\Oidc\IssuerCheckingWellKnownParser
+            additional_token_constraints_provider: App\Security\Oidc\IdTokenConstraintProvider
+            client_id: '%env(OIDC_CLIENT_ID)%'
+            client_secret: '%env(OIDC_CLIENT_SECRET)%'
+            redirect_route: app_login_check
+            code_challenge_method: S256
+            token_leeway_seconds: 60
+
+when@dev:
+    drenso_oidc:
+        clients:
+            default:
+                # The mock server creates new keys on every start.
+                well_known_cache_time: ~
+                jwks_cache_time: ~
+
+when@test:
+    drenso_oidc:
+        clients:
+            default:
+                well_known_cache_time: ~
+                jwks_cache_time: ~
