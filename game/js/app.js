@@ -168,7 +168,7 @@
   }
 
   // ---------- Inselkarte ----------
-  // Hintergrund ist das gemalte Kartenbild (assets/karte.webp, 1024 x 576).
+  // Hintergrund ist das gemalte Kartenbild (assets/karte.webp, Datei 2048 x 1152, Koordinaten 1024 x 576).
   // Darüber liegen nur klickbare Flächen, Schilder, Stempel, Schlösser und das Startschild.
   const MAP_W = 1024, MAP_H = 576;
 
