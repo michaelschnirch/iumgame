@@ -20,13 +20,21 @@ const SOLUTIONS = {
   "e7-q2": [[w(9, [s])], [w(3, [s, r, s, l]), s], [w(3, [s, s, s, r]), s, s]],
 };
 
+// Bonus (freiwillig): Verzweigung "falls … sonst".
+const f = (cond, yes, no) => ["falls", cond, yes, no];
+const BONUS = [
+  [w(12, [f("vorne", [s], [r])])],
+  [w(12, [f("vorne", [s], [r])])],
+  [w(16, [f("vorne", [s], [f("rechts", [r], [l])])])],
+];
+
 function endState(map, dir, program) {
   const states = R.simulate(map, dir, program);
   return states[states.length - 1];
 }
 
 test("E7: jedes Level ist mit genau best Blöcken lösbar", () => {
-  for (const q of B.e7.quests.filter((x) => x.type === "robot")) {
+  for (const q of B.e7.quests.filter((x) => x.type === "robot" && !x.optional)) {
     q.levels.forEach((lv, i) => {
       const m = R.parseMap(lv.map);
       const sol = SOLUTIONS[q.id][i];
@@ -36,6 +44,36 @@ test("E7: jedes Level ist mit genau best Blöcken lösbar", () => {
       assert.equal(R.countBlocks(sol), lv.best, `${q.id} Level ${i + 1}: best stimmt nicht`);
     });
   }
+});
+
+test("E7 Bonus: jedes Level ist mit falls lösbar, best stimmt, Pflicht bleibt ohne falls", () => {
+  const q = B.e7.quests.find((x) => x.optional);
+  assert.ok(q && q.stopAtGoal && q.palette.includes("falls"));
+  q.levels.forEach((lv, i) => {
+    assert.equal(R.countBlocks(BONUS[i]), lv.best, `Bonus Level ${i + 1}: best stimmt nicht`);
+    for (const rows of lv.maps || [lv.map]) {
+      const m = R.parseMap(rows);
+      const st = R.simulate(m, lv.dir, BONUS[i], { stopAtGoal: true });
+      const e = st[st.length - 1];
+      assert.ok(!e.crash, `Bonus Level ${i + 1}: Musterlösung fährt gegen die Wand`);
+      assert.deepEqual([e.x, e.y], [m.goal.x, m.goal.y], `Bonus Level ${i + 1}: Ziel nicht erreicht`);
+    }
+  });
+  // Ohne Verzweigung reicht ein festes Programm nicht für beide Felder von Level 2
+  const lv = q.levels[1], fixed = [w(5, [s]), r, s, s];
+  const ends = lv.maps.map((rows) => { const m = R.parseMap(rows); const st = R.simulate(m, lv.dir, fixed, { stopAtGoal: true }); const e = st[st.length - 1]; return !e.crash && e.x === m.goal.x && e.y === m.goal.y; });
+  assert.deepEqual(ends, [true, false]);
+  for (const p of B.e7.quests.filter((x) => !x.optional && x.palette)) assert.ok(!p.palette.includes("falls"));
+});
+
+test("Robo: falls prüft vorne, rechts und links von Robo aus", () => {
+  const m = R.parseMap(["#####", "#.#.#", "#.S.#", "#####"]);
+  const one = (side) => R.simulate(m, "N", [f(side, [s], [l])]).pop();
+  assert.equal(one("vorne").d, "W"); // vorne (Norden) ist Kiste -> links drehen
+  assert.equal(one("rechts").x, 2);  // rechts ist frei, aber "dann" macht schritt nach vorne -> Kiste
+  assert.ok(one("rechts").crash);
+  const st = R.simulate(m, "O", [f("links", [l, s], [r])]).pop(); // links (Norden) ist Kiste -> sonst: rechts
+  assert.deepEqual([st.x, st.y, st.d], [2, 2, "S"]);
 });
 
 test("E7: Vorhersage-Aufgaben haben genau eine richtige Antwort", () => {
