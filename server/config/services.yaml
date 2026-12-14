@@ -1,0 +1,58 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/Entity/'
+            - '../src/Identity/IdentityData.php'
+            - '../src/Identity/GroupData.php'
+
+    App\Security\Oidc\IssuerCheckingWellKnownParser:
+        arguments:
+            $expectedIssuer: '%env(OIDC_ISSUER)%'
+
+    # Which login provider profile is used: "iserv" or "generic" (configuration, never code).
+    App\Identity\ClaimsMapperInterface:
+        factory: ['App\Identity\ClaimsMapperFactory', 'create']
+        arguments:
+            $profile: '%env(OIDC_PROFILE)%'
+
+    App\Identity\GenericClaimsMapper:
+        arguments:
+            $userIdClaim: '%env(OIDC_CLAIM_USER_ID)%'
+            $groupsClaim: '%env(OIDC_CLAIM_GROUPS)%'
+            $rolesClaim: '%env(OIDC_CLAIM_ROLES)%'
+            $scopes: '%env(csv:OIDC_SCOPES)%'
+
+    App\Identity\TeacherResolver:
+        arguments:
+            $teacherRoles: '%env(csv:APP_TEACHER_ROLES)%'
+            $teacherGroups: '%env(csv:APP_TEACHER_GROUPS)%'
+
+    App\Identity\PlayerSynchronizer:
+        arguments:
+            $issuer: '%env(OIDC_ISSUER)%'
+
+    App\Controller\ApiController:
+        arguments:
+            $loginLabel: '%env(APP_LOGIN_LABEL)%'
+
+when@dev:
+    services:
+        App\Security\Oidc\IssuerCheckingWellKnownParser:
+            arguments:
+                $expectedIssuer: '%env(OIDC_ISSUER)%'
+                $requireHttps: false
+
+when@test:
+    services:
+        App\Security\Oidc\IssuerCheckingWellKnownParser:
+            arguments:
+                $expectedIssuer: '%env(OIDC_ISSUER)%'
+                $requireHttps: false
