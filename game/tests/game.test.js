@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e1.js", "content/e2.js", "content/e3.js", "content/e4.js", "content/e5.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js", "js/west.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -137,8 +137,8 @@ test("Quest-IDs passen zum Muster des Servers", () => {
   for (const unit of [B.e6, B.e7, B.e8, B.e9, B.e10]) for (const q of unit.quests) assert.match(q.id, pattern);
 });
 
-test("E8/E9: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
-  for (const q of [...B.e8.quests, ...B.e9.quests, ...B.e10.quests].filter((x) => x.type === "assign")) {
+test("E1–E5, E8–E10: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
+  for (const q of ["e1", "e2", "e3", "e4", "e5", "e8", "e9", "e10"].flatMap((u) => B[u].quests).filter((x) => x.type === "assign")) {
     for (const it of q.items) {
       for (const f of q.fields) assert.ok(f.options.includes(it[f.key]), `${q.id}: "${it[f.key]}" fehlt in ${f.key}`);
       assert.ok(it.explain && it.from && it.text);
@@ -210,8 +210,8 @@ test("E10: Quellenangaben folgen TULLU, falsche Bausteine sind wirklich anders",
   }
 });
 
-test("E10: jedes Plakat-Paar hat genau ein passendes Plakat", () => {
-  for (const q of B.e10.quests.filter((x) => x.type === "pick")) {
+test("E3/E10: jedes Plakat-Paar hat genau ein passendes Plakat", () => {
+  for (const q of [...B.e3.quests, ...B.e10.quests].filter((x) => x.type === "pick")) {
     for (const r of q.rounds) {
       assert.equal(r.posters.length, 2);
       assert.ok(r.good === 0 || r.good === 1);
@@ -224,4 +224,53 @@ test("Mischen verliert keine Bausteine", () => {
   const a = ["a", "b", "c", "d"];
   let seed = 1; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   assert.deepEqual(B.shuffle(a, rnd).slice().sort(), a);
+});
+
+// ---------- Westinsel (Klasse 5) ----------
+test("E2: jede Suche findet mindestens eine, aber nicht alle Seiten", () => {
+  for (const q of B.e2.quests.filter((x) => x.type === "search")) {
+    const ids = q.pages.map((p) => p.id);
+    assert.equal(new Set(ids).size, ids.length, "Seitennummern doppelt");
+    for (const r of q.rounds) {
+      const hits = B.searchHits(q.pages, r.query);
+      assert.ok(hits.length > 0 && hits.length < q.pages.length, `${r.query.join(" ")}: ${hits.length} Treffer`);
+      for (const w of r.query) assert.ok(B.searchIndex(q.pages).some(([x]) => x === w), `${w} fehlt im Index`);
+      assert.ok(r.explain);
+    }
+  }
+  // Mehr Suchwörter heißt weniger (oder gleich viele) Treffer
+  const q = B.e2.quests[0];
+  assert.deepEqual(B.searchHits(q.pages, ["igel", "winterschlaf"]), [1, 3]);
+  assert.deepEqual(B.searchHits(q.pages, ["igel", "futter", "garten"]), [2]);
+});
+
+test("E3: jeder Gestaltungsauftrag ist am Anfang noch nicht erfüllt und mit dem Ziel lösbar", () => {
+  for (const q of B.e3.quests.filter((x) => x.type === "format")) {
+    for (const r of q.rounds) {
+      assert.ok(B.formatDiff(r.lines, B.formatStart(r.lines)).length > 0, `${r.task}: schon fertig`);
+      const goal = r.lines.map((L) => ({ p: Object.assign({}, L.g), s: L.segs.map((x) => Object.assign({}, x.g)) }));
+      assert.deepEqual(B.formatDiff(r.lines, goal), []);
+      assert.ok(r.task && r.explain);
+    }
+  }
+});
+
+test("E5: jede Chat-Szene hat genau eine passende Antwort, alle mit Rückmeldung", () => {
+  for (const q of B.e5.quests.filter((x) => x.type === "chat")) {
+    assert.ok(q.group);
+    for (const r of q.rounds) {
+      assert.equal(r.options.filter((o) => o.ok).length, 1, r.ask);
+      for (const o of r.options) assert.ok(o.t && o.explain);
+      assert.ok(r.msgs.length > 0);
+    }
+  }
+});
+
+test("Westinsel: alle Orte E1–E5 sind spielbar und nutzen nur bekannte Quest-Typen", () => {
+  const known = ["assign", "spot", "build", "pick", "route", "codes", "robot", "predict", "search", "format", "chat"];
+  for (const id of ["e1", "e2", "e3", "e4", "e5"]) {
+    assert.equal(B.places.find((p) => p.id === id).status, "play");
+    assert.ok(B[id].teaser && B[id].merksatz);
+    for (const q of B[id].quests) assert.ok(known.includes(q.type), `${q.id}: ${q.type}`);
+  }
 });

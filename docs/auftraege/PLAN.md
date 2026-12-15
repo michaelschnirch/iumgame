@@ -11,5 +11,5 @@ Jeder Auftrag = ein Branch + ein PR.
 | 05 | Lehrkräfte-Ansicht (PR 5: Klasse, Orte, Fortschritt) | Klasse wählen, Orte freischalten, Fortschritt, Stolpersteine, Echte-Welt-Aufträge |
 | 06 | Pilot Klasse 6 vorbereiten | IServ-SSO-Client, Deployment, Elterninfo, Löschkonzept |
 | 07 | Orte E8–E10 (E8 in PR 7) | |
-| 08 | Westinsel E1–E5 | vorhandene Mini-Apps (Quellen-Detektiv, Mach's nach!, Feed-Check, Chat-Simulator) einbauen |
+| 08 | Westinsel E1–E5 (erledigt) | Hafen, Suchturm, Druckerei, Markt, Plauderplatz mit 19 Quests; neue Quest-Typen `search`, `format`, `chat` in `game/js/west.js`. Die Mini-Apps vom Materialordner sind als eigene Quests nachgebaut (Quellen-Detektiv, Chat-Simulator), nicht eingebettet |
 | 09 | Klassencode-Login | Rückfall ohne SSO, Login-Karten drucken |

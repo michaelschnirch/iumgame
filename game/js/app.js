@@ -217,7 +217,7 @@
 
     const mobile = mobileMap.matches;
     app.innerHTML = top() + `<section class="mapwrap">
-      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang beim gelben Schild am ${next.name} an!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
+      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi, der kleine Kobold, hat auf der ${next.island === 5 ? "Westinsel" : "Ostinsel"} alles durcheinandergebracht. Fang beim gelben Schild an: ${next.name}!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
       ${mobile ? `<div class="isl-switch" role="group" aria-label="Insel wählen">
         <button type="button" class="chip ${mapIsland === 6 ? "on" : ""}" data-isl="6" aria-pressed="${mapIsland === 6}">Ostinsel · Kl. 6</button>
         <button type="button" class="chip ${mapIsland === 5 ? "on" : ""}" data-isl="5" aria-pressed="${mapIsland === 5}">Westinsel · Kl. 5</button></div>` : ""}
@@ -269,6 +269,7 @@
     if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
     if (q.type === "assign" || q.type === "spot") return B.feedQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "build" || q.type === "pick") return B.stageQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
+    if (q.type === "search" || q.type === "format" || q.type === "chat") return B.westQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "route") return B.routeQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go, reduce });
   }
 

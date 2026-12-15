@@ -8,6 +8,7 @@ Für Tests mit lokalem Webserver: `python3 -m http.server` in diesem Ordner, dan
 - `js/codes.js` – Codes für E6 (Morse, Braille, Code 39) und Quest-Typ `codes`
 - `js/feed.js` – Quest-Typen `assign` (einordnen) und `spot` (Fehler finden) für E8 und E9
 - `js/stage.js` – Quest-Typen `build` (Quellenangabe bauen) und `pick` (passendes Plakat wählen) für E10
+- `js/west.js` – Quest-Typen der Westinsel (Klasse 5): `search` (Suchmaschinen-Index, E2), `format` (Text gestalten, E3), `chat` (Klassenchat, E5)
 - `js/net.js` – Quest-Typ `route` für E9: Datenpaket über Router schicken, kaputte Router umgehen
 - `js/app.js` – Ablauf: Anmeldung, Inselkarte, Ort, Quests, Spielstand
 - `css/bitania.css` – Gestaltung im IuM-Branding

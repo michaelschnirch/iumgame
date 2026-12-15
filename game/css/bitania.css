@@ -278,3 +278,53 @@ h2.small{font-size:18px}
 .poster.ok{border-color:#2e8b57}
 .poster.no{opacity:.45;cursor:not-allowed}
 .poster:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+
+/* Westinsel: Suchmaschinen-Index (E2) */
+.searchbox{display:flex;align-items:center;gap:10px;border:3px solid var(--blue);border-radius:999px;padding:8px 18px;font-size:20px;margin-bottom:12px;background:#fff}
+table.index{width:100%;border-collapse:collapse;font-size:16px}
+table.index th,table.index td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+table.index th{color:var(--soft);font-size:14px}
+table.index tr.hit td{background:#fff4d1;font-weight:800}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.page{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 10px 10px 44px;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font:inherit}
+.page .pn{position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.page small{color:var(--soft)}
+.page.on{border-color:var(--blue);background:#e7f0f8}
+.page.ok{border-color:#2e8b57;background:#e3f4ea}
+.page:focus-visible,.seg:focus-visible,.tool:focus-visible,.ans:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+@media(max-width:480px){.pages{grid-template-columns:minmax(0,1fr)}}
+
+/* Westinsel: Text gestalten (E3) */
+.doc{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 14px #0001;padding:22px 26px;min-height:220px;font-family:"Liberation Sans",Arial,sans-serif}
+.doc .dl{margin:0 0 10px;font-size:17px;font-weight:400;color:var(--ink)}
+.doc h3.dl{font-size:26px;color:var(--blue);font-weight:700;margin-bottom:14px}
+.doc .dl.li{padding-left:22px;position:relative}
+.doc .dl.li:before{content:"•";position:absolute;left:6px}
+.doc .dl.ce{text-align:center}
+.seg{font:inherit;color:inherit;background:none;border:0;padding:2px 1px;border-radius:4px;cursor:pointer;white-space:pre-wrap}
+.seg:hover{background:#e7f0f8}
+.seg.fb{font-weight:800}
+.seg.fi{font-style:italic}
+.seg.fu{text-decoration:underline;text-decoration-thickness:2px}
+.seg.sel{background:#cfe0f0;box-shadow:0 0 0 2px var(--blue2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tool{min-width:48px;min-height:46px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.tool.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.tool:disabled{opacity:.45;cursor:default}
+
+/* Westinsel: Klassenchat (E5) */
+.chatwin{border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#e9efe6}
+.chatwin header{background:var(--teal);color:#fff;font-weight:800;padding:10px 14px}
+.cms{display:flex;flex-direction:column;gap:8px;padding:12px;max-height:420px;overflow-y:auto}
+.cm{align-self:flex-start;max-width:85%;background:#fff;border-radius:4px 14px 14px 14px;padding:6px 12px;box-shadow:0 1px 0 #0001}
+.cm b{color:var(--blue);font-size:14px;margin-right:8px}
+.cm small{color:var(--soft);font-size:12px}
+.cm p{margin:2px 0 0}
+.cm.me{align-self:flex-end;background:#dff3d6;border-radius:14px 4px 14px 14px}
+.answers{display:grid;gap:10px}
+.ans{text-align:left;padding:10px 14px;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.ans:hover{border-color:var(--blue)}
+.ans.ok{border-color:#2e8b57;background:#e3f4ea}
+.ans.no{border-color:#d8402b;color:#8a2a1c;background:#fbe9e6}
+.page:disabled,.ans:disabled,.seg:disabled{color:inherit;cursor:default}
+.ans:disabled:not(.ok):not(.no){opacity:.6}
