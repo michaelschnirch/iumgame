@@ -328,3 +328,71 @@ table.index tr.hit td{background:#fff4d1;font-weight:800}
 .ans.no{border-color:#d8402b;color:#8a2a1c;background:#fbe9e6}
 .page:disabled,.ans:disabled,.seg:disabled{color:inherit;cursor:default}
 .ans:disabled:not(.ok):not(.no){opacity:.6}
+
+/* Westinsel: Ortsbild */
+.place .scene{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:18px;margin:0 0 6px;box-shadow:0 4px 0 var(--line)}
+
+/* Passwort-Tresor (E1) */
+.vault{margin:0}.vault img{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px}
+.pwbox{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:56px;margin:10px 0;padding:8px;border:3px dashed var(--blue);border-radius:12px;background:#fff;font-family:ui-monospace,Consolas,monospace}
+.pwbox .ph{color:var(--soft);font-family:inherit}
+.pwb{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);font:700 18px ui-monospace,Consolas,monospace;cursor:pointer}
+.pwb.wort{background:#e7f0f8;border-color:#9cc0de}.pwb.zahl{background:#fff4d1;border-color:#F5B921}.pwb.zeichen{background:#fde3cc;border-color:#F28C28}
+.pwb:disabled{opacity:.4;cursor:default}.pwbox .pwb:disabled{opacity:1}
+.meter{height:18px;border-radius:999px;background:var(--line);overflow:hidden}.meter .bar{height:100%;transition:width .4s}
+.crack{font-size:18px;margin:8px 0 0}
+
+/* Detektiv mit Lupe (E2) */
+.browser{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.bbar{display:flex;gap:10px;align-items:center;background:#e9eef3;padding:6px 10px;font-size:14px}
+.bbar .dots{color:#b6c2cd;letter-spacing:2px}.bbar .url{background:#fff;border-radius:999px;padding:2px 12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bpage{padding:12px;display:flex;flex-direction:column;align-items:stretch;gap:4px;cursor:zoom-in}
+.bp{text-align:left;border:2px solid transparent;background:none;font:inherit;padding:4px 8px;border-radius:8px;cursor:zoom-in;color:var(--ink)}
+.bp:hover{border-color:var(--yel);background:#fffaf0}
+.bp.h{font-size:24px;font-weight:800;color:var(--blue)}.bp.meta{font-size:14px;color:var(--soft)}.bp.src{font-size:14px;font-style:italic}
+.bp.ad{background:#ffe1f1;color:#c2185b;font-weight:800;text-align:center}.bp.foot{font-size:13px;color:var(--soft);border-top:1px solid var(--line);border-radius:0;margin-top:8px}
+.bp.cg{border-color:#2e8b57;background:#e3f4ea}.bp.cb{border-color:#d8402b;background:#fbe9e6}
+.bp:disabled{cursor:default;color:var(--ink)}.bp.ad:disabled{color:#c2185b}
+.dbogen{background:#fff8e6;border:2px solid var(--yel);border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.dbogen ul{list-style:none;margin:0;padding:0}.dbogen li{padding:4px 0;border-bottom:1px dashed #e8d9a8}
+.dbogen li.g{color:#1d6b40}.dbogen li.b{color:#a2321f}.dbogen li.open{color:#c7b77d}
+
+/* Fehlerbild (E3) */
+.fdoc .fp{border:2px solid transparent;border-radius:8px;padding:2px 6px;cursor:zoom-in}
+.fdoc .fp:hover{border-color:var(--yel)}.fdoc .fp.fixed{border-color:#2e8b57;background:#eef8f1}
+.fdoc .fp:focus-visible{outline:4px solid var(--yel)}
+.fdoc h3{font-size:26px;color:var(--blue);margin:0 0 6px}.fdoc p{margin:4px 0}.fdoc ul{margin:4px 0;padding-left:24px}
+.fdoc .src{font-size:13px;color:var(--soft)}
+.ftab{border-collapse:collapse;margin:4px 0}.ftab th,.ftab td{border:1px solid #9cc0de;padding:3px 10px;text-align:left}.ftab th{background:#e7f0f8}
+.flist{margin:0;padding-left:22px}.flist li{margin:4px 0}
+
+/* Datenspuren (E4) */
+.tpath{list-style:none;display:flex;gap:6px;margin:0 0 10px;padding:0}
+.tpath li{position:relative;flex:1;text-align:center;font-size:12px;opacity:.45}
+.tpath li img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.tpath li.here{opacity:1}.tpath li.here img{outline:3px solid var(--yel)}.tpath li.past{opacity:.8}
+.tpath .foot{position:absolute;top:2px;right:4px;font-style:normal;font-size:18px}
+.tstation{margin:0}.tstation img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px}
+.tstation figcaption{font-size:18px;margin-top:8px}
+.leaks{margin:0 0 10px;padding-left:4px;list-style:none}.leaks li{padding:3px 0}.leaks .none{color:var(--soft)}
+.ads{display:flex;flex-wrap:wrap;gap:8px}.ad{background:#ffe1f1;color:#a3154b;border-radius:10px;padding:6px 10px;font-weight:700}.ad.none{background:var(--bg);color:var(--soft)}
+
+/* Nachricht entschärfen (E5) */
+.cm.orig{opacity:.75;text-decoration:line-through;text-decoration-color:#d8402b}
+.cm small{display:block}
+.thermo{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:22px}
+.tbar{flex:1;height:18px;border-radius:999px;background:linear-gradient(90deg,#d8402b,#F5B921,#2e8b57);position:relative;overflow:hidden}
+.tbar div{height:100%;border-right:4px solid #14202b;background:transparent;transition:width .3s}
+.react{font-size:18px}.react .face{font-size:34px;vertical-align:middle}
+
+/* Lösungsseite */
+.solutions .card{max-width:1100px}
+.solq{border-top:1px solid var(--line);padding:10px 0}
+.solq h3{margin:0 0 6px;color:var(--blue)}
+table.sol{border-collapse:collapse;width:100%;font-size:15px}
+table.sol th,table.sol td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.tocs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tocs a{padding:4px 12px;border-radius:999px;background:var(--bg);font-weight:800;text-decoration:none;color:var(--blue)}
+.tswitch{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
+.robsol{display:flex;flex-wrap:wrap;gap:14px}.robsol figure{margin:0;width:260px}.robsol svg{width:100%;height:auto}
+@media print{.bar,.foot,.tswitch,.tocs{display:none}.solq{break-inside:avoid}}

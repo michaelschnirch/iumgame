@@ -2,24 +2,42 @@
 // Anmelden und sichere Passwörter, Regeln der Nutzungsordnung; Eingabe, Verarbeitung, Ausgabe;
 // Schichten Hardware – Betriebssystem – Programme; Ordner und Speicherorte; Bedienkonzepte.
 // Alle Namen sind erfunden. Quest-Typ "assign": wie in E8 (siehe content/e8.js).
+// Quest-Typ "tresor" (js/west2.js): Passwort aus Bausteinen, known = Info, die Glitchi kennt;
+//   goal = so viele Jahre muss der Tresor mindestens halten.
 window.BITANIA = window.BITANIA || {};
 window.BITANIA.e1 = {
   id: "e1",
+  scene: "assets/west/e1-szene.webp", sceneAlt: "Lena winkt am Hafen, hinter ihr legt die Fähre an.",
   teaser: "Endlich! Lena kommt mit der Fähre auf Bitania an. Doch am Inseltor piept ein Computer: Anmeldung gesperrt! Und im Hafenlager hat Glitchi, der kleine Kobold, alle Dateien durcheinandergeworfen. Hilfst du Lena, sich anzumelden und ihren digitalen Arbeitsplatz einzurichten?",
   merksatz: "Ein sicheres Passwort ist lang, gemischt und geheim. Am Ende meldest du dich ab. Ein Computer arbeitet nach dem EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe. Das Betriebssystem verbindet die Geräte mit deinen Programmen. Speichere jede Datei mit einem klaren Namen im passenden Ordner. Und wenn etwas schiefgeht: Strg + Z macht es rückgängig.",
   quests: [
     {
-      id: "e1-q1", type: "assign", title: "Das Inseltor", unit: "Idee",
-      intro: "Das Inseltor öffnet sich nur, wenn Lena sicher mit ihrem Konto umgeht. Ist das eine gute oder eine schlechte Idee?",
-      hint: "Überleg: Könnte jemand das Passwort erraten? Könnte jemand anderes an Lenas Konto kommen?",
+      id: "e1-q1", type: "tresor", title: "Der Passwort-Tresor",
+      img: "assets/west/e1-tresor.webp", alt: "Eine große runde Tresortür, ein kleiner Roboter versucht, sie aufzuknacken.",
+      intro: "Glitchis Knack-Roboter probiert eine Million Passwörter pro Sekunde. Bau aus Bausteinen ein Passwort und schau, wie lange er bräuchte. Jedes Wort und jedes Zeichen macht es schwerer.",
+      blocks: [
+        { t: "Igel", kind: "wort" }, { t: "rakete", kind: "wort" }, { t: "Wolke", kind: "wort" }, { t: "möwe", kind: "wort" }, { t: "Fähre", kind: "wort" }, { t: "Lena", kind: "wort", known: true },
+        { t: "7", kind: "zahl" }, { t: "42", kind: "zahl" }, { t: "903", kind: "zahl" }, { t: "2015", kind: "zahl", known: true }, { t: "123456", kind: "zahl", known: true },
+        { t: "!", kind: "zeichen" }, { t: "#", kind: "zeichen" }, { t: "?", kind: "zeichen" }, { t: "&", kind: "zeichen" }
+      ],
+      rounds: [
+        { task: "Der Tresor soll mindestens 1 Jahr lang halten.", goal: 1,
+          hint: "Nimm mehr Bausteine. Mische Wörter, Zahlen und Zeichen.",
+          explain: "Geschafft! Jeder weitere Baustein vervielfacht die Arbeit des Roboters. Darum sind lange Passwörter so viel sicherer als kurze." },
+        { task: "Glitchi weiß, dass Lena so heißt und 2015 geboren ist. Bau ein Passwort, das mindestens 1000 Jahre hält.", goal: 1000,
+          hint: "Ein Wort mehr hilft am meisten.",
+          explain: "Name, Geburtsjahr und 123456 probiert jeder Knacker zuerst. Ein gutes Passwort hat nichts mit dir zu tun." },
+        { task: "Profi-Auftrag: Mit höchstens sechs Bausteinen soll der Tresor eine Million Jahre halten.", goal: 1000000,
+          hint: "Wörter bringen am meisten. Ein Zeichen dazu, und es wird noch schwerer.",
+          explain: "Super! Merk dir so ein Passwort mit einer kleinen Geschichte: Der Igel fliegt mit der Rakete in die Wolke … Und verrate es niemandem außer deinen Eltern." }
+      ]
+    },
+    {
+      id: "e1-q2", type: "assign", title: "Hafenordnung", unit: "Idee",
+      intro: "Im Hafen gilt eine Nutzungsordnung, genau wie im Computerraum. Ist das eine gute oder eine schlechte Idee?",
+      hint: "Überleg: Könnte jemand anderes an Lenas Konto kommen oder in ihrem Namen etwas tun?",
       fields: [{ key: "ok", label: "Gute oder schlechte Idee?", options: ["Gute Idee", "Schlechte Idee"] }],
       items: [
-        { from: "Passwort", text: "Lena nimmt als Passwort: lena2015", ok: "Schlechte Idee",
-          explain: "Name und Geburtsjahr kann man leicht erraten. Ein gutes Passwort hat nichts mit dir zu tun." },
-        { from: "Passwort", text: "Lena denkt sich einen Satz aus: „Mein Hund Bello frisst jeden Tag 3 Würste!“ Ihr Passwort sind die Anfangsbuchstaben: MHBfjT3W!", ok: "Gute Idee",
-          explain: "Der Satz ist leicht zu merken, das Passwort aber schwer zu erraten: Es ist lang und hat Groß- und Kleinbuchstaben, eine Zahl und ein Zeichen." },
-        { from: "Passwort", text: "Lena nimmt als Passwort: 123456", ok: "Schlechte Idee",
-          explain: "123456 ist eines der häufigsten Passwörter der Welt. Ein Programm errät es in weniger als einer Sekunde." },
         { from: "Freundschaft", text: "Lenas beste Freundin fragt nach dem Passwort. Lena sagt es ihr.", ok: "Schlechte Idee",
           explain: "Ein Passwort ist wie eine Zahnbürste: Man teilt es mit niemandem, auch nicht mit der besten Freundin. Nur deine Eltern dürfen es kennen." },
         { from: "Computerraum", text: "Am Ende der Stunde meldet Lena sich ab.", ok: "Gute Idee",
@@ -33,7 +51,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q2", type: "assign", title: "Geräte im Hafenbüro", unit: "Gerät",
+      id: "e1-q3", type: "assign", title: "Geräte im Hafenbüro", unit: "Gerät",
       intro: "Ein Computer arbeitet nach dem EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe. Dazu kommt ein Speicher. Was macht welches Gerät?",
       hint: "Kommt etwas in den Computer hinein (Eingabe), kommt etwas heraus (Ausgabe), wird gerechnet (Verarbeitung) oder aufgehoben (Speichern)?",
       fields: [{ key: "eva", label: "Was macht das Gerät?", options: ["Eingabe", "Verarbeitung", "Ausgabe", "Speichern"] }],
@@ -50,7 +68,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q3", type: "assign", title: "Wer macht was?", unit: "Teil",
+      id: "e1-q4", type: "assign", title: "Wer macht was?", unit: "Teil",
       intro: "Ein Computer hat drei Schichten. Unten die Hardware: alles, was man anfassen kann. In der Mitte das Betriebssystem: Es verbindet die Hardware mit den Programmen. Oben die Programme, mit denen du arbeitest. Wohin gehört was?",
       hint: "Kann man es anfassen? Dann ist es Hardware. Brauchst du es für eine bestimmte Aufgabe, zum Beispiel Schreiben? Dann ist es ein Programm.",
       fields: [{ key: "layer", label: "Zu welcher Schicht gehört das?", options: ["Hardware", "Betriebssystem", "Programm"] }],
@@ -66,7 +84,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q4", type: "assign", title: "Ordnung im Hafenlager", unit: "Datei",
+      id: "e1-q5", type: "assign", title: "Ordnung im Hafenlager", unit: "Datei",
       intro: "Glitchi hat alle Dateien auf den Desktop gekippt. Lena hat für jedes Fach einen Ordner angelegt. In welchen Ordner kommt welche Datei?",
       hint: "Lies den Dateinamen genau. Die Endung hinter dem Punkt verrät, ob es ein Text (.odt, .pdf) oder ein Bild (.jpg, .png) ist.",
       fields: [{ key: "dir", label: "In welchen Ordner?", options: ["Deutsch", "Mathe", "IuM", "Bilder"] }],
@@ -83,7 +101,7 @@ window.BITANIA.e1 = {
       outro: "Alles aufgeräumt! Tipp: Gib Dateien immer einen Namen, der sagt, was drin ist. „Gedicht_Herbst“ findest du wieder, „Dokument1“ nicht."
     },
     {
-      id: "e1-q5", type: "assign", title: "Kniffe für Profis", unit: "Fall",
+      id: "e1-q6", type: "assign", title: "Kniffe für Profis", unit: "Fall",
       intro: "Lena lernt ein paar Kniffe, die in fast jedem Programm funktionieren. Welcher hilft hier?",
       hint: "Strg + Z macht rückgängig. Strg + C kopiert, Strg + V fügt ein. Ein Rechtsklick öffnet ein Menü mit Befehlen. Teilen gibt anderen Zugriff auf eine Datei.",
       fields: [{ key: "trick", label: "Welcher Kniff hilft?", options: ["Strg + Z", "Strg + C und Strg + V", "Rechtsklick", "Teilen"] }],

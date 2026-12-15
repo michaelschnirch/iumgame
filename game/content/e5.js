@@ -7,9 +7,12 @@
 //   ask (Frage), options (t = Antwort, ok = passt, explain = Rückmeldung, send: false = wird nicht
 //   als Nachricht gezeigt, msg = was im Chat erscheint, falls anders als t) und after (Nachrichten nach der richtigen Antwort).
 // Quest-Typ "assign": wie in E8 (siehe content/e8.js).
+// Quest-Typ "rewrite" (js/west2.js): slots mit Bausteinen, v = Wirkung (minus = verletzend), vague = weicht aus;
+//   geschafft, wenn nichts ausweicht und die Summe mindestens goal ist.
 window.BITANIA = window.BITANIA || {};
 window.BITANIA.e5 = {
   id: "e5",
+  scene: "assets/west/e5-szene.webp", sceneAlt: "Kinder sitzen am Brunnen auf dem Plauderplatz und chatten.",
   teaser: "Am Plauderplatz treffen sich alle Kinder der Insel, und natürlich gibt es auch eine Klassengruppe im Chat. Doch seit Glitchi mitliest, gibt es Missverständnisse, Streit und sogar eine komische Nachricht von einem Fremden. Hilfst du Lena, dass sich im Chat wieder alle wohlfühlen?",
   merksatz: "Im Chat fehlen Stimme, Gesicht und Tonfall. Darum wird schnell etwas falsch verstanden. Schreib freundlich, frag nach und klär Streit lieber persönlich. Gib Fremden keine persönlichen Daten und triff dich nie allein mit jemandem aus dem Netz. Beleidigen und Bloßstellen tut weh und kann sogar strafbar sein. Gemeinsame Regeln helfen allen.",
   quests: [
@@ -98,7 +101,43 @@ window.BITANIA.e5 = {
       ]
     },
     {
-      id: "e5-q3", type: "assign", title: "Unser Chat-Vertrag", unit: "Regel",
+      id: "e5-q3", type: "rewrite", title: "Nachricht entschärfen",
+      intro: "Glitchi hat fiese Nachrichten vorgeschrieben. Bau sie in jeder Zeile aus Bausteinen um. Das Thermometer zeigt, wie die Nachricht ankommt. Wichtig: Es muss trotzdem klar sein, worum es geht.",
+      rounds: [
+        { to: "Ben (privat)", who: "Ben", goal: 4,
+          orig: "Du hast schon WIEDER das Plakat vergessen!!! Typisch du 🙄",
+          task: "Ben hat das Gruppenplakat zu Hause liegen lassen. Lena ist sauer. Sag klar, was los ist, ohne Ben zu verletzen.",
+          slots: [
+            { label: "Anfang", options: [{ t: "Hey Ben,", v: 1 }, { t: "BEN!!!", v: -2 }, { t: "Hallo Ben,", v: 1 }] },
+            { label: "Was ist los?", options: [{ t: "das Plakat fehlt heute.", v: 1 }, { t: "du hast schon WIEDER alles vergessen!!!", v: -2 }, { t: "ach, egal.", v: 0, vague: true, why: "„Egal“ stimmt ja nicht. Ben weiß dann nicht, dass das Plakat fehlt, und morgen fehlt es wieder." }] },
+            { label: "Bitte", options: [{ t: "Kannst du es morgen mitbringen?", v: 2 }, { t: "Typisch du 🙄", v: -2 }, { t: "Du bist echt nutzlos.", v: -3 }] },
+            { label: "Schluss", options: [{ t: "Danke! 🙂", v: 1 }, { t: "😡", v: -2 }, { t: "Bis morgen!", v: 1 }] }
+          ],
+          explain: "Klar in der Sache, freundlich im Ton. Ben weiß, was er tun soll, und fühlt sich nicht angegriffen." },
+        { to: "Mia (privat)", who: "Mia", goal: 4,
+          orig: "Warum antwortest du nicht??? Bist du sauer oder was",
+          task: "Mia hat seit gestern nicht geantwortet. Lena macht sich Sorgen. Bau eine Nachricht, die nicht drängelt.",
+          slots: [
+            { label: "Anfang", options: [{ t: "Hi Mia,", v: 1 }, { t: "Hallo???", v: -2 }, { t: "MIA!!!!", v: -2 }] },
+            { label: "Was ist los?", options: [{ t: "ich hab dir gestern geschrieben.", v: 1 }, { t: "du ignorierst mich!", v: -2 }, { t: "schon gut.", v: 0, vague: true, why: "Dann weiß Mia gar nicht, was du von ihr möchtest." }] },
+            { label: "Frage", options: [{ t: "Ist alles okay bei dir?", v: 2 }, { t: "Antworte SOFORT!", v: -3 }, { t: "Meld dich, wenn du Zeit hast.", v: 2 }] },
+            { label: "Schluss", options: [{ t: "🙂", v: 1 }, { t: "😤", v: -2 }, { t: "Sonst bin ich sauer.", v: -2 }] }
+          ],
+          explain: "Niemand muss sofort antworten. Vielleicht hatte Mia einfach keine Zeit. So eine Nachricht beantwortet man gern." },
+        { to: "Klasse 5b 🐬", who: "die Klasse", goal: 4,
+          orig: "Wer nicht zu meinem Geburtstag kommt, ist raus!!!",
+          task: "Ben lädt die Klasse zum Geburtstag ein, aber seine Nachricht klingt wie eine Drohung. Hilf ihm.",
+          slots: [
+            { label: "Anfang", options: [{ t: "Hallo zusammen,", v: 1 }, { t: "Hört her!", v: -1 }, { t: "Hi Leute 🎉", v: 1 }] },
+            { label: "Was ist los?", options: [{ t: "ich feiere am Samstag Geburtstag.", v: 1 }, { t: "wer nicht kommt, ist raus!", v: -3 }, { t: "vielleicht mach ich was.", v: 0, vague: true, why: "Jetzt weiß niemand, ob und wann gefeiert wird." }] },
+            { label: "Einladung", options: [{ t: "Ich freue mich über alle, die kommen!", v: 2 }, { t: "Ihr MÜSST kommen.", v: -2 }, { t: "Wer nicht kommt, ist nicht mein Freund.", v: -3 }] },
+            { label: "Schluss", options: [{ t: "Sagt mir bis Mittwoch Bescheid 🎂", v: 1 }, { t: "😠", v: -2 }, { t: "Bis Samstag!", v: 1 }] }
+          ],
+          explain: "Eine Einladung soll Lust machen, nicht Druck. Wer nicht kann, darf das ohne Angst sagen." }
+      ]
+    },
+    {
+      id: "e5-q4", type: "assign", title: "Unser Chat-Vertrag", unit: "Regel",
       intro: "Die 5b schreibt Regeln für ihren Klassenchat. Ist das eine gute Regel für den Chat-Vertrag?",
       hint: "Eine gute Regel sorgt dafür, dass sich alle im Chat wohlfühlen und niemand verletzt wird.",
       fields: [{ key: "rule", label: "Gehört das in den Chat-Vertrag?", options: ["Gute Regel", "Schlechte Regel"] }],

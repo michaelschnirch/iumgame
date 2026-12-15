@@ -7,9 +7,12 @@
 //   die im Index stehen (klein geschrieben). rounds = Suchanfragen; richtig sind alle Seiten,
 //   auf denen alle Suchwörter stehen (wird ausgerechnet).
 // Quest-Typ "assign": wie in E8 (siehe content/e8.js).
+// Quest-Typ "lupe" (js/west2.js): Seite aus Teilen; clue = Hinweis (good: gutes Zeichen oder Warnzeichen),
+//   verdict = richtiges Urteil aus verdicts.
 window.BITANIA = window.BITANIA || {};
 window.BITANIA.e2 = {
   id: "e2",
+  scene: "assets/west/e2-szene.webp", sceneAlt: "Lena steht mit einem großen Fernrohr oben auf dem Suchturm.",
   teaser: "Vom Suchturm aus sieht man die ganze Insel. Hier wohnt Bitanias Suchmaschine. Lena braucht Infos für einen Steckbrief über Igel. Doch Glitchi hat auf manche Seiten Unsinn geschrieben, und zwei Seiten behaupten genau das Gegenteil. Hilfst du Lena, gut zu suchen und gute Quellen zu finden?",
   merksatz: "Eine Suchmaschine durchsucht nicht das ganze Internet, sondern ihren Index: eine riesige Liste mit Wörtern und den Seiten, auf denen sie stehen. Nimm wenige, genaue Suchwörter. Eine Kindersuchmaschine zeigt geprüfte Seiten für Kinder. Prüfe jede Quelle: Wer hat sie geschrieben, wie aktuell ist sie, und steht es woanders genauso? Widersprechen sich zwei Quellen, frag eine dritte, verlässliche Quelle.",
   quests: [
@@ -48,29 +51,42 @@ window.BITANIA.e2 = {
       ]
     },
     {
-      id: "e2-q3", type: "assign", title: "Quellen-Detektiv", unit: "Seite",
-      intro: "Lena hat viele Seiten über Igel gefunden. Nicht jeder Seite kann sie trauen. Was macht sie mit der Seite?",
-      hint: "Frag dich: Wer hat das geschrieben? Wie aktuell ist es? Will mir jemand etwas verkaufen? Steht es woanders genauso?",
-      fields: [{ key: "use", label: "Was macht Lena mit der Seite?", options: ["Benutzen", "Nicht benutzen", "Weiter prüfen"] }],
-      items: [
-        { from: "Kinderlexikon Wissenswelt", text: "Artikel „Igel“. Die Autorin ist Biologin, die Seite wurde dieses Jahr aktualisiert, es gibt ein Impressum.", use: "Benutzen",
-          explain: "Autorin bekannt, aktuell, Impressum vorhanden: Das sind gute Zeichen für eine verlässliche Quelle." },
-        { from: "igel-fakten-krass.xyz", text: "IGEL KÖNNEN FLIEGEN!!! Kein Autor, kein Impressum, überall blinkt Werbung.", use: "Nicht benutzen",
-          explain: "Niemand steht dafür ein, und die Behauptung ist offensichtlich falsch. Hier hat wohl Glitchi geschrieben." },
-        { from: "Kindersuchmaschine", text: "Lena hat die Seite über eine Kindersuchmaschine gefunden. Dort prüft eine Redaktion die Seiten, bevor sie angezeigt werden.", use: "Benutzen",
-          explain: "Kindersuchmaschinen zeigen nur geprüfte Seiten für Kinder. Bei großen Suchmaschinen wie Google musst du selbst viel mehr prüfen." },
-        { from: "Zwei Seiten", text: "Seite A sagt: Igel halten drei Monate Winterschlaf. Seite B sagt: sechs Monate.", use: "Weiter prüfen",
-          explain: "Wenn sich Quellen widersprechen, schaut Lena in einer dritten, verlässlichen Quelle nach, zum Beispiel im Lexikon oder in einem Buch aus der Bücherei. Übrigens: Meist dauert der Winterschlaf etwa von November bis März oder April, je nach Wetter." },
-        { from: "Igelfutter-Shop", text: "„Nur mit unserem Spezialfutter bleiben Igel gesund! Jetzt bestellen!“", use: "Nicht benutzen",
-          explain: "Der Shop will Futter verkaufen. Seine Behauptung ist Werbung, keine neutrale Information." },
-        { from: "Forum", text: "Ein Nutzer schreibt: „Mein Opa sagt, Igel trinken gern Milch.“", use: "Nicht benutzen",
-          explain: "Eine Meinung ohne Beleg. Und sie ist sogar falsch: Milch macht Igel krank. Wasser ist richtig." },
-        { from: "Naturschutzverein", text: "Tipps zum Igelschutz, geschrieben von einer Tierärztin. Mit Impressum und Datum.", use: "Benutzen",
-          explain: "Eine Fachfrau schreibt, und man sieht, wer hinter der Seite steckt." },
-        { from: "Alte Seite", text: "Eine Seite über Igel in Deutschland. Letzte Änderung vor 17 Jahren.", use: "Weiter prüfen",
-          explain: "Vieles stimmt vielleicht noch, aber Zahlen können veraltet sein. Lena vergleicht mit einer aktuellen Quelle." },
-        { from: "Videokanal", text: "Ein unbekannter Kanal sagt etwas anderes als das Lexikon.", use: "Weiter prüfen",
-          explain: "Wer hat recht? Lena prüft mit einer weiteren, verlässlichen Quelle, bevor sie etwas in ihren Steckbrief schreibt." }
+      id: "e2-q3", type: "lupe", title: "Detektiv mit Lupe",
+      intro: "Lena hat drei Seiten über Igel gefunden. Nimm die Lupe und tippe auf alles, was dir etwas über die Seite verrät: Wer hat sie geschrieben? Wann? Will jemand etwas verkaufen? Dann urteilst du.",
+      verdicts: ["Benutzen", "Nicht benutzen", "Weiter prüfen"],
+      rounds: [
+        { url: "wissenswelt-kinderlexikon.de/igel", verdict: "Benutzen",
+          parts: [
+            { kind: "meta", t: "🧒 Gefunden mit einer Kindersuchmaschine", clue: { good: true, note: "Über eine Kindersuchmaschine gefunden: Dort prüft eine Redaktion die Seiten." } },
+            { kind: "h", t: "Der Igel" },
+            { kind: "meta", t: "Von Dr. Mia Stachel, Biologin", clue: { good: true, note: "Die Autorin ist genannt, und sie ist Fachfrau." } },
+            { kind: "meta", t: "Zuletzt aktualisiert: März 2026", clue: { good: true, note: "Die Seite ist aktuell." } },
+            { kind: "p", t: "Igel sind Säugetiere. Sie fressen Käfer, Würmer und Schnecken." },
+            { kind: "p", t: "Meist von November bis März halten sie Winterschlaf." },
+            { kind: "src", t: "Quellen: Naturkundemuseum, Buch „Tiere im Garten“", clue: { good: true, note: "Die Seite sagt, woher ihr Wissen stammt." } },
+            { kind: "foot", t: "Impressum · Kontakt", clue: { good: true, note: "Mit Impressum: Man sieht, wer hinter der Seite steckt." } }
+          ],
+          explain: "Lauter gute Zeichen: Fachautorin, aktuell, Quellen und Impressum. Diese Seite kann Lena für ihren Steckbrief benutzen." },
+        { url: "igel-fakten-krass.xyz", verdict: "Nicht benutzen",
+          parts: [
+            { kind: "ad", t: "🎰 GEWINNE JETZT EIN HANDY! Hier klicken!", clue: { good: false, note: "Blinkende Werbung mit Gewinnspiel: Die Seite will vor allem Klicks." } },
+            { kind: "h", t: "KRASS!!! IGEL KÖNNEN FLIEGEN!!!", clue: { good: false, note: "Viele Ausrufezeichen und eine unglaubliche Behauptung." } },
+            { kind: "meta", t: "von xX_IgelKing_Xx", clue: { good: false, note: "Kein echter Name: Niemand weiß, wer das geschrieben hat." } },
+            { kind: "p", t: "Das verschweigen dir alle! Igel fliegen nachts heimlich über die Gärten." },
+            { kind: "p", t: "Teile das sofort mit allen deinen Freunden!!!", clue: { good: false, note: "„Sofort teilen!“: So verbreiten sich Falschmeldungen." } },
+            { kind: "foot", t: "© irgendwann", clue: { good: false, note: "Kein Impressum und kein Datum." } }
+          ],
+          explain: "Nur Warnzeichen. Hier hat wohl Glitchi geschrieben. Diese Seite benutzt Lena nicht und teilt sie auch nicht." },
+        { url: "tierforum-online.net/igel-winterschlaf", verdict: "Weiter prüfen",
+          parts: [
+            { kind: "h", t: "Wie lange schlafen Igel im Winter?" },
+            { kind: "meta", t: "Beitrag von Gartenfreund58 · 14.11.2009", clue: { good: false, note: "Der Beitrag ist schon sehr alt." } },
+            { kind: "p", t: "Ich glaube, Igel schlafen so ungefähr sechs Wochen.", clue: { good: false, note: "„Ich glaube“: eine Vermutung, kein geprüftes Wissen." } },
+            { kind: "p", t: "Antwort von Lisa_K: Im Lexikon steht aber etwas ganz anderes!", clue: { good: false, note: "Zwei Quellen widersprechen sich." } },
+            { kind: "p", t: "Antwort von Tom: Mein Igel im Garten war ganz lange weg." },
+            { kind: "foot", t: "Impressum · Forenregeln", clue: { good: true, note: "Das Forum hat ein Impressum." } }
+          ],
+          explain: "Ein Forum ist kein Lexikon, und hier widersprechen sich die Angaben. Lena prüft mit einer dritten, verlässlichen Quelle, zum Beispiel mit einem Buch aus der Bücherei." }
       ],
       outro: "Lena hat ihre Igel-Infos zusammen und notiert bei jeder Info die Quelle. Jetzt geht es in die Druckerei: Dort wird aus den Notizen ein schöner Steckbrief."
     }

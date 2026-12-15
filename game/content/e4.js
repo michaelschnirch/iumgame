@@ -3,9 +3,12 @@
 // Abofallen, „Gratis“ mit Daten bezahlen, Altersgrenzen; Datenspuren und App-Berechtigungen,
 // personalisierte Werbung. Alle Apps, Firmen und Namen sind erfunden.
 // Quest-Typ "assign": wie in E8 (siehe content/e8.js).
+// Quest-Typ "trail" (js/west2.js): stations mit Optionen; leak = Spur, die der Datenhändler bekommt (fact, ad).
+//   Runde 1 sagt Glitchis Handy überall Ja, in Runde 2 entscheidet das Kind.
 window.BITANIA = window.BITANIA || {};
 window.BITANIA.e4 = {
   id: "e4",
+  scene: "assets/west/e4-szene.webp", sceneAlt: "Ein bunter Markt, Glitchi verteilt Handys, Lena schaut misstrauisch.",
   teaser: "Auf dem Markt ist es laut und bunt. Überall blinkt es: Gratis! Nur heute! Jetzt klicken! Glitchi verteilt Handys mit Apps, die angeblich nichts kosten. Lena merkt: Hier stimmt etwas nicht. Hilfst du ihr, Werbung zu erkennen, Kostenfallen zu umgehen und ihre Daten zu schützen?",
   merksatz: "Medien machen Spaß. Achte aber auf Warnzeichen, zum Beispiel wenn du nicht mehr aufhören kannst oder deswegen Streit entsteht. Werbung erkennst du an Wörtern wie „Anzeige“, „Werbung“ oder „gesponsert“, auch bei Influencern. „Gratis“ heißt oft: Du bezahlst mit deinen Daten. Lies, ab welchem Alter eine App erlaubt ist. Gib einer App nur frei, was sie wirklich braucht.",
   quests: [
@@ -82,29 +85,39 @@ window.BITANIA.e4 = {
       ]
     },
     {
-      id: "e4-q4", type: "assign", title: "Datenspuren", unit: "Anfrage",
-      intro: "Apps fragen, was sie benutzen dürfen: Standort, Kamera, Kontakte und mehr. Jede Freigabe hinterlässt Datenspuren. Was würdest du erlauben?",
-      hint: "Frag dich: Braucht die App das wirklich, um zu funktionieren?",
-      fields: [{ key: "allow", label: "Erlauben oder ablehnen?", options: ["Erlauben", "Ablehnen"] }],
-      items: [
-        { from: "Karten-App", text: "Möchte deinen Standort, während du sie benutzt, um dir den Weg zum Schwimmbad zu zeigen.", allow: "Erlauben",
-          explain: "Ohne Standort kann die Karte den Weg nicht zeigen. „Nur während der Nutzung“ ist die beste Einstellung." },
-        { from: "Taschenlampen-App", text: "Möchte deinen Standort.", allow: "Ablehnen",
-          explain: "Eine Taschenlampe muss nicht wissen, wo du bist." },
-        { from: "Kamera-App", text: "Möchte die Kamera benutzen.", allow: "Erlauben",
-          explain: "Für Fotos braucht die App die Kamera. Das passt." },
-        { from: "Puzzlespiel", text: "Möchte auf alle deine Kontakte zugreifen.", allow: "Ablehnen",
-          explain: "Ein Puzzle braucht keine Telefonnummern deiner Freunde. Das sind auch nicht deine Daten, sondern ihre." },
-        { from: "Sprachnachrichten-App", text: "Möchte das Mikrofon benutzen, damit du Sprachnachrichten aufnehmen kannst.", allow: "Erlauben",
-          explain: "Ohne Mikrofon keine Sprachnachricht. Das passt." },
-        { from: "Video-App", text: "Möchte dir personalisierte Werbung zeigen. Dafür merkt sie sich, welche Videos du schaust.", allow: "Ablehnen",
-          explain: "Aus deinen Videos schließt die App auf deine Interessen und zeigt dir passende Werbung. Das kannst du ablehnen. Die App funktioniert trotzdem." },
-        { from: "Quiz-App", text: "Möchte Zugriff auf alle deine Fotos.", allow: "Ablehnen",
-          explain: "Für ein Quiz braucht die App keine Fotos. Dort sind oft auch andere Menschen zu sehen." },
-        { from: "Wetter-App", text: "Möchte immer deinen genauen Standort, auch wenn du sie gar nicht benutzt.", allow: "Ablehnen",
-          explain: "Für das Wetter reicht der ungefähre Ort, und nur, wenn du die App öffnest. Ständige Ortung verrät, wo du wohnst und zur Schule gehst." }
+      id: "e4-q4", type: "trail", title: "Datenspuren-Spaziergang",
+      intro: "Glitchi hat Lena ein Handy geschenkt, das überall Ja sagt. Lauf mit Lena über den Markt und schau, welche Spuren sie hinterlässt.",
+      intro2: "Jetzt bist du dran! Lauf noch einmal über den Markt und entscheide selbst. Die Apps sollen trotzdem funktionieren.",
+      stations: [
+        { title: "App-Stand", img: "assets/west/e4-app.webp", alt: "Ein Kind tippt auf dem Markt auf ein Handy, hinter ihm leuchten kleine Fußspuren.",
+          text: "Lena lädt eine kostenlose Taschenlampen-App. Die App fragt: Darf ich deinen Standort und deine Kontakte sehen?",
+          options: [
+            { t: "Erlauben", leak: { fact: "wohnt in der Hafenstraße und hat 48 Kontakte", ad: "Pizza-Lieferdienst Hafenstraße" }, explain: "Eine Taschenlampe braucht weder Standort noch Kontakte. Jetzt kennt die App deinen Wohnort und deine Freunde." },
+            { t: "Ablehnen", explain: "Richtig! Die Taschenlampe leuchtet trotzdem." }
+          ] },
+        { title: "Glücksrad", img: "assets/west/e4-gewinn.webp", alt: "Ein Marktstand mit Glücksrad, ein Verkäufer hält einem Kind ein Formular hin.",
+          text: "Am Glücksrad: Gib Name, Adresse und Geburtstag ein und gewinne ein Handy!",
+          options: [
+            { t: "Mitmachen", leak: { fact: "heißt Lena und hat am 3. Mai Geburtstag", ad: "Geburtstagsgutschein vom Spielzeugladen" }, explain: "Bei solchen Gewinnspielen geht es meist um deine Daten, nicht um den Gewinn." },
+            { t: "Weitergehen", explain: "Gut so. Ein Handy für drei Klicks gibt es nicht." }
+          ] },
+        { title: "Video-Bank", img: "assets/west/e4-video.webp", alt: "Ein Junge schaut auf einer Bank ein Katzenvideo, Herzchen steigen auf.",
+          text: "Die Video-App fragt: Sollen wir dir Werbung passend zu deinen Videos zeigen?",
+          options: [
+            { t: "Ja, passt schon", leak: { fact: "schaut jeden Abend Katzenvideos", ad: "Katzenfutter und Kuschelkatzen" }, explain: "Personalisierte Werbung heißt: Die App merkt sich, was du schaust, und schließt daraus, was du kaufen könntest." },
+            { t: "Nein, keine personalisierte Werbung", explain: "Die Videos laufen genauso. Du siehst nur Werbung, die nicht auf dich zugeschnitten ist." }
+          ] },
+        { title: "Weg zum Schwimmbad", img: "assets/west/e4-karte.webp", alt: "Ein Kind folgt mit dem Handy einer Karte zum Schwimmbad.",
+          text: "Die Karten-App will dir den Weg zum Schwimmbad zeigen. Sie fragt nach deinem Standort.",
+          options: [
+            { t: "Immer, auch im Hintergrund", leak: { fact: "ist jeden Dienstag um 15 Uhr im Schwimmbad", ad: "Schwimmbrille und Badeanzug" }, explain: "Immer heißt: Die App weiß auch, wo du bist, wenn du sie gar nicht benutzt." },
+            { t: "Nur während ich die App benutze", explain: "Perfekt. Die Karte zeigt dir den Weg, aber sie folgt dir nicht den ganzen Tag." }
+          ] }
       ],
-      outro: "Lena hat alle Fallen erkannt, und Glitchis Gratis-Handys bleiben liegen. Prüf doch zu Hause mit deinen Eltern, was die Apps auf deinem Gerät alles dürfen."
+      dealer: { name: "Der Datenhändler", img: "assets/west/e4-haendler.webp", alt: "Ein Händler im langen Mantel vor einer Pinnwand mit Bildern und roten Fäden.",
+        after1: "Vier Mal Ja, und der Datenhändler weiß, wo Lena wohnt, wann sie Geburtstag hat, was sie mag und wo sie dienstags ist. Das verkauft er an Werbefirmen.",
+        after2: "Gut gemacht! Alle Apps funktionieren, aber der Datenhändler weiß kaum etwas über dich." },
+      outro: "Lena hat alle Fallen erkannt, und Glitchis Ja-Handy bleibt liegen. Prüf doch zu Hause mit deinen Eltern, was die Apps auf deinem Gerät alles dürfen."
     }
   ]
 };
