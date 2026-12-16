@@ -396,3 +396,8 @@ table.sol th,table.sol td{border-bottom:1px solid var(--line);padding:5px 8px;te
 .tswitch{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
 .robsol{display:flex;flex-wrap:wrap;gap:14px}.robsol figure{margin:0;width:260px}.robsol svg{width:100%;height:auto}
 @media print{.bar,.foot,.tswitch,.tocs{display:none}.solq{break-inside:avoid}}
+/* Beispiel-Dokument in Formatkarten (E3) und Kopfbild je Quest */
+.post .minidoc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:4px 0 10px;font-size:1.05rem;box-shadow:inset 0 0 0 4px #f4f7fb}
+.post .minidoc p,.post .minidoc ul,.post .minidoc h3{margin:.2em 0}
+.quest .qpic{float:right;width:min(34%,220px);aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 8px 12px;box-shadow:0 3px 0 var(--line)}
+.quest .play,.quest .field,.quest .editor{clear:both}

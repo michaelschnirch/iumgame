@@ -34,7 +34,7 @@
 
     function frame(left, right) {
       app.innerHTML = top(P.id) + `<section class="quest west west-${q.type}">
-        <h1>${esc(q.title)}</h1><p class="sub">${unit} ${ri + 1} von ${total}</p>
+        ${B.qpic ? B.qpic(q) : ""}<h1>${esc(q.title)}</h1><p class="sub">${unit} ${ri + 1} von ${total}</p>
         <div class="play"><div class="field">${left}</div><div class="editor">${right}<p class="msg" id="msg" role="status" aria-live="polite"></p></div></div></section>`;
       bindTop();
     }

@@ -69,7 +69,7 @@
 
     function frame(inner, it) {
       app.innerHTML = top(P.id) + `<section class="quest codes">
-        <h1>${esc(q.title)}</h1><p class="sub">Aufgabe ${ii + 1} von ${q.items.length}</p>
+        ${B.qpic ? B.qpic(q) : ""}<h1>${esc(q.title)}</h1><p class="sub">Aufgabe ${ii + 1} von ${q.items.length}</p>
         <div class="play">
           <div class="field">${inner}<p class="msg" id="msg" role="status" aria-live="polite">${esc(ii === 0 ? q.intro : "")} ${esc(it.note || "")}</p></div>
           <div class="editor"><h2 class="small">${it.kind === "match" ? "Zur Erinnerung" : "Tabelle"}</h2>${refTable(it.code)}</div>

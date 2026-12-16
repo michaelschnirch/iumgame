@@ -91,7 +91,7 @@ window.BITANIA = window.BITANIA || {};
         ]
       },
       {
-        id: "e9-q4", type: "assign", title: "Was hilft?",
+        id: "e9-q4", type: "assign", pics: true, title: "Was hilft?",
         intro: "In der Klassengruppe wird über Jonas gelästert, und jemand hat das Sturzfoto doch gepostet. Was hilft Jonas, und was macht es schlimmer?",
         hint: "Stell dir vor, du wärst Jonas. Würde dir das helfen?",
         fields: [{ key: "effect", label: "Hilft das Jonas?", options: ["Hilft", "Macht es schlimmer"] }],

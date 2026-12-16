@@ -17,7 +17,7 @@ window.BITANIA.e5 = {
   merksatz: "Im Chat fehlen Stimme, Gesicht und Tonfall. Darum wird schnell etwas falsch verstanden. Schreib freundlich, frag nach und klär Streit lieber persönlich. Gib Fremden keine persönlichen Daten und triff dich nie allein mit jemandem aus dem Netz. Beleidigen und Bloßstellen tut weh und kann sogar strafbar sein. Gemeinsame Regeln helfen allen.",
   quests: [
     {
-      id: "e5-q1", type: "assign", title: "Sicher chatten", unit: "Nachricht",
+      id: "e5-q1", type: "assign", pics: true, title: "Sicher chatten", unit: "Nachricht",
       intro: "Auf Lenas Handy kommen Nachrichten an. Manche sind von Freunden, manche von Fremden. Was macht Lena?",
       hint: "Kennst du die Person wirklich? Will sie persönliche Daten, Fotos oder ein Treffen? Oder könnte es ein Missverständnis sein?",
       fields: [{ key: "do", label: "Was macht Lena?", options: ["Antworten", "Nachfragen", "Nicht antworten, Erwachsenen zeigen"] }],
@@ -41,7 +41,7 @@ window.BITANIA.e5 = {
       ]
     },
     {
-      id: "e5-q2", type: "chat", title: "Stress in der 5b",
+      id: "e5-q2", type: "chat", pic: "assets/quests/e5-q2.webp", title: "Stress in der 5b",
       group: "Klasse 5b 🐬",
       intro: "Das ist die Klassengruppe der 5b. Lies die Nachrichten und entscheide, was Lena schreibt oder tut.",
       rounds: [
@@ -101,7 +101,7 @@ window.BITANIA.e5 = {
       ]
     },
     {
-      id: "e5-q3", type: "rewrite", title: "Nachricht entschärfen",
+      id: "e5-q3", type: "rewrite", pic: "assets/quests/e5-q3.webp", title: "Nachricht entschärfen",
       intro: "Glitchi hat fiese Nachrichten vorgeschrieben. Bau sie in jeder Zeile aus Bausteinen um. Das Thermometer zeigt, wie die Nachricht ankommt. Wichtig: Es muss trotzdem klar sein, worum es geht.",
       rounds: [
         { to: "Ben (privat)", who: "Ben", goal: 4,
@@ -137,7 +137,7 @@ window.BITANIA.e5 = {
       ]
     },
     {
-      id: "e5-q4", type: "assign", title: "Unser Chat-Vertrag", unit: "Regel",
+      id: "e5-q4", type: "assign", pics: true, title: "Unser Chat-Vertrag", unit: "Regel",
       intro: "Die 5b schreibt Regeln für ihren Klassenchat. Ist das eine gute Regel für den Chat-Vertrag?",
       hint: "Eine gute Regel sorgt dafür, dass sich alle im Chat wohlfühlen und niemand verletzt wird.",
       fields: [{ key: "rule", label: "Gehört das in den Chat-Vertrag?", options: ["Gute Regel", "Schlechte Regel"] }],

@@ -10,7 +10,7 @@ window.BITANIA.e6 = {
   merksatz: "Ein Code legt fest, wie Zeichen in andere Zeichen übersetzt werden. Morsecode überträgt Nachrichten mit Licht oder Ton über weite Entfernungen, Brailleschrift können blinde Menschen mit den Fingern lesen, und Strichcodes wie Code 39 kann ein Computer blitzschnell lesen.",
   quests: [
     {
-      id: "e6-q1", type: "codes", title: "Lichtsignale",
+      id: "e6-q1", type: "codes", pic: "assets/quests/e6-q1.webp", title: "Lichtsignale",
       intro: "Mia blinkt vom Leuchtturm zurück. Kurz ist ein Punkt, lang ist ein Strich. Übersetze mit der Morsetabelle!",
       items: [
         { kind: "decode", code: "morse", word: "MIA", note: "Wer blinkt da? Lies die Zeichen von links nach rechts." },
@@ -19,7 +19,7 @@ window.BITANIA.e6 = {
       ]
     },
     {
-      id: "e6-q2", type: "codes", title: "Tasträtsel",
+      id: "e6-q2", type: "codes", pic: "assets/quests/e6-q2.webp", title: "Tasträtsel",
       intro: "An der Tür vom Hafenlager hängt ein Schild in Brailleschrift. Jede Zelle hat sechs Plätze für Punkte. Vergleiche mit der Tabelle!",
       items: [
         { kind: "decode", code: "braille", word: "EIS" },
@@ -28,7 +28,7 @@ window.BITANIA.e6 = {
       ]
     },
     {
-      id: "e6-q3", type: "codes", title: "Lager-Scanner",
+      id: "e6-q3", type: "codes", pic: "assets/quests/e6-q3.webp", title: "Lager-Scanner",
       intro: "Glitchi hat die Etiketten im Lager vertauscht. Der Scanner liest Code 39: Jedes Zeichen besteht aus 5 Strichen und 4 Lücken, drei davon sind breit. Vorne und hinten steht ein Stern als Start- und Stoppzeichen.",
       items: [
         { kind: "decode", code: "code39", word: "K12", note: "Welche drei Zeichen stehen zwischen den Sternen?" },

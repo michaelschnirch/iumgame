@@ -33,7 +33,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q2", type: "assign", title: "Hafenordnung", unit: "Idee",
+      id: "e1-q2", type: "assign", pics: true, title: "Hafenordnung", unit: "Idee",
       intro: "Im Hafen gilt eine Nutzungsordnung, genau wie im Computerraum. Ist das eine gute oder eine schlechte Idee?",
       hint: "Überleg: Könnte jemand anderes an Lenas Konto kommen oder in ihrem Namen etwas tun?",
       fields: [{ key: "ok", label: "Gute oder schlechte Idee?", options: ["Gute Idee", "Schlechte Idee"] }],
@@ -51,7 +51,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q3", type: "assign", title: "Geräte im Hafenbüro", unit: "Gerät",
+      id: "e1-q3", type: "assign", pics: true, title: "Geräte im Hafenbüro", unit: "Gerät",
       intro: "Ein Computer arbeitet nach dem EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe. Dazu kommt ein Speicher. Was macht welches Gerät?",
       hint: "Kommt etwas in den Computer hinein (Eingabe), kommt etwas heraus (Ausgabe), wird gerechnet (Verarbeitung) oder aufgehoben (Speichern)?",
       fields: [{ key: "eva", label: "Was macht das Gerät?", options: ["Eingabe", "Verarbeitung", "Ausgabe", "Speichern"] }],
@@ -68,7 +68,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q4", type: "assign", title: "Wer macht was?", unit: "Teil",
+      id: "e1-q4", type: "assign", pics: true, title: "Wer macht was?", unit: "Teil",
       intro: "Ein Computer hat drei Schichten. Unten die Hardware: alles, was man anfassen kann. In der Mitte das Betriebssystem: Es verbindet die Hardware mit den Programmen. Oben die Programme, mit denen du arbeitest. Wohin gehört was?",
       hint: "Kann man es anfassen? Dann ist es Hardware. Brauchst du es für eine bestimmte Aufgabe, zum Beispiel Schreiben? Dann ist es ein Programm.",
       fields: [{ key: "layer", label: "Zu welcher Schicht gehört das?", options: ["Hardware", "Betriebssystem", "Programm"] }],
@@ -84,7 +84,7 @@ window.BITANIA.e1 = {
       ]
     },
     {
-      id: "e1-q5", type: "assign", title: "Ordnung im Hafenlager", unit: "Datei",
+      id: "e1-q5", type: "assign", pics: true, title: "Ordnung im Hafenlager", unit: "Datei",
       intro: "Glitchi hat alle Dateien auf den Desktop gekippt. Lena hat für jedes Fach einen Ordner angelegt. In welchen Ordner kommt welche Datei?",
       hint: "Lies den Dateinamen genau. Die Endung hinter dem Punkt verrät, ob es ein Text (.odt, .pdf) oder ein Bild (.jpg, .png) ist.",
       fields: [{ key: "dir", label: "In welchen Ordner?", options: ["Deutsch", "Mathe", "IuM", "Bilder"] }],
@@ -101,7 +101,7 @@ window.BITANIA.e1 = {
       outro: "Alles aufgeräumt! Tipp: Gib Dateien immer einen Namen, der sagt, was drin ist. „Gedicht_Herbst“ findest du wieder, „Dokument1“ nicht."
     },
     {
-      id: "e1-q6", type: "assign", title: "Kniffe für Profis", unit: "Fall",
+      id: "e1-q6", type: "assign", pics: true, title: "Kniffe für Profis", unit: "Fall",
       intro: "Lena lernt ein paar Kniffe, die in fast jedem Programm funktionieren. Welcher hilft hier?",
       hint: "Strg + Z macht rückgängig. Strg + C kopiert, Strg + V fügt ein. Ein Rechtsklick öffnet ein Menü mit Befehlen. Teilen gibt anderen Zugriff auf eine Datei.",
       fields: [{ key: "trick", label: "Welcher Kniff hilft?", options: ["Strg + Z", "Strg + C und Strg + V", "Rechtsklick", "Teilen"] }],

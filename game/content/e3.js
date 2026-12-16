@@ -25,19 +25,19 @@ window.BITANIA = window.BITANIA || {};
         hint: "Kannst du es für ein einzelnes Wort mitten im Satz einstellen? Dann ist es ein Zeichenformat.",
         fields: [{ key: "kind", label: "Was ist das?", options: ["Zeichenformat", "Absatzformat"] }],
         items: [
-          { from: "Format", text: "fett", kind: "Zeichenformat", explain: "Ein einzelnes Wort kann fett sein, der Rest nicht. Fett ist ein Zeichenformat." },
-          { from: "Format", text: "zentriert", kind: "Absatzformat", explain: "Zentriert wird immer die ganze Zeile bis zum nächsten Absatz." },
-          { from: "Format", text: "kursiv", kind: "Zeichenformat", explain: "Kursiv geht auch für ein einzelnes Wort." },
-          { from: "Format", text: "Aufzählung mit Punkten", kind: "Absatzformat", explain: "Jeder Absatz bekommt einen eigenen Aufzählungspunkt." },
-          { from: "Format", text: "Schriftfarbe", kind: "Zeichenformat", explain: "Du kannst einen einzelnen Buchstaben rot färben. Das ist ein Zeichenformat." },
-          { from: "Format", text: "Zeilenabstand", kind: "Absatzformat", explain: "Der Abstand zwischen den Zeilen gilt für den ganzen Absatz." },
-          { from: "Format", text: "Schriftgröße", kind: "Zeichenformat", explain: "Auch die Größe lässt sich für einzelne Zeichen ändern." },
-          { from: "Format", text: "Überschrift", kind: "Absatzformat", explain: "Eine Überschrift ist ein ganzer Absatz mit einer eigenen Vorlage." },
-          { from: "Format", text: "unterstrichen", kind: "Zeichenformat", explain: "Unterstreichen kannst du einzelne Wörter." }
+          { from: "Format", text: "fett", demo: '<p>Der Igel hat <b>Stacheln</b>.</p><p>Er frisst Käfer.</p>', kind: "Zeichenformat", explain: "Ein einzelnes Wort kann fett sein, der Rest nicht. Fett ist ein Zeichenformat." },
+          { from: "Format", text: "zentriert", demo: '<p style="text-align:center">Der Igel hat Stacheln.</p><p>Er frisst Käfer.</p>', kind: "Absatzformat", explain: "Zentriert wird immer die ganze Zeile bis zum nächsten Absatz." },
+          { from: "Format", text: "kursiv", demo: '<p>Der Igel hat <i>Stacheln</i>.</p><p>Er frisst Käfer.</p>', kind: "Zeichenformat", explain: "Kursiv geht auch für ein einzelnes Wort." },
+          { from: "Format", text: "Aufzählung mit Punkten", demo: '<ul><li>Der Igel hat Stacheln.</li><li>Er frisst Käfer.</li></ul>', kind: "Absatzformat", explain: "Jeder Absatz bekommt einen eigenen Aufzählungspunkt." },
+          { from: "Format", text: "Schriftfarbe", demo: '<p>Der Igel hat <span style="color:#c0392b">Stacheln</span>.</p><p>Er frisst Käfer.</p>', kind: "Zeichenformat", explain: "Du kannst einen einzelnen Buchstaben rot färben. Das ist ein Zeichenformat." },
+          { from: "Format", text: "Zeilenabstand", demo: '<p style="line-height:2.2">Der Igel hat Stacheln. Er frisst gern Käfer und Würmer und schläft im Winter.</p>', kind: "Absatzformat", explain: "Der Abstand zwischen den Zeilen gilt für den ganzen Absatz." },
+          { from: "Format", text: "Schriftgröße", demo: '<p>Der Igel hat <span style="font-size:1.6em">Stacheln</span>.</p><p>Er frisst Käfer.</p>', kind: "Zeichenformat", explain: "Auch die Größe lässt sich für einzelne Zeichen ändern." },
+          { from: "Format", text: "Überschrift", demo: '<h3>Der Igel</h3><p>Er hat Stacheln und frisst Käfer.</p>', kind: "Absatzformat", explain: "Eine Überschrift ist ein ganzer Absatz mit einer eigenen Vorlage." },
+          { from: "Format", text: "unterstrichen", demo: '<p>Der Igel hat <u>Stacheln</u>.</p><p>Er frisst Käfer.</p>', kind: "Zeichenformat", explain: "Unterstreichen kannst du einzelne Wörter." }
         ]
       },
       {
-        id: "e3-q2", type: "format", title: "Steckbrief retten",
+        id: "e3-q2", type: "format", pic: "assets/quests/e3-q2.webp", title: "Steckbrief retten",
         intro: "Tippe im Text auf ein Wort und dann auf ein Format. Mit Rückgängig machst du einen Schritt zurück, genau wie mit Strg + Z.",
         rounds: [
           {
@@ -73,7 +73,7 @@ window.BITANIA = window.BITANIA || {};
         ]
       },
       {
-        id: "e3-q3", type: "fehler", title: "Fehlerbild an der Druckpresse",
+        id: "e3-q3", type: "fehler", pic: "assets/quests/e3-q3.webp", title: "Fehlerbild an der Druckpresse",
         intro: "Glitchi hat Lenas Blätter verpfuscht, bevor sie in die Druckpresse kommen. Finde alle Gestaltungsfehler und tippe sie an. Achtung: Nicht alles ist falsch!",
         rounds: [
           { parts: [
@@ -106,7 +106,7 @@ window.BITANIA = window.BITANIA || {};
         ]
       },
       {
-        id: "e3-q4", type: "pick", title: "Was wirkt?",
+        id: "e3-q4", type: "pick", pic: "assets/quests/e3-q4.webp", title: "Was wirkt?",
         intro: "Zum Schluss hängt die Druckerin zwei Entwürfe auf. Lies, was das Blatt bewirken soll, und wähle den passenden Entwurf.",
         rounds: [
           { goal: "Der Steckbrief soll die wichtigsten Igel-Infos übersichtlich zeigen.", good: 0,

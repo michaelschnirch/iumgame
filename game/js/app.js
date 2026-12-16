@@ -11,6 +11,8 @@
   const app = $("#app");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lena = (pose, cls) => `<img class="lena ${cls || ""}" src="assets/lena/${pose}.webp" alt="Lena">`;
+  // Kopfbild einer Quest (q.pic), rein schmückend: Der Text daneben sagt dasselbe.
+  B.qpic = (q) => (q.pic ? `<img class="qpic" src="${esc(q.pic)}" alt="">` : "");
   const stars = (n) => `<span class="stars" aria-label="${n} von 3 Sternen">${"★".repeat(n)}${"☆".repeat(3 - n)}</span>`;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
