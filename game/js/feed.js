@@ -10,7 +10,7 @@
 
     function frame(left, right) {
       app.innerHTML = top(P.id) + `<section class="quest feed">
-        <h1>${esc(q.title)}</h1><p class="sub">${q.type === "assign" ? "Beitrag" : "Frage"} ${ii + 1} von ${total}</p>
+        <h1>${esc(q.title)}</h1><p class="sub">${q.type === "assign" ? (q.unit || "Beitrag") : "Frage"} ${ii + 1} von ${total}</p>
         <div class="play">
           <div class="field">${left}<p class="msg" id="msg" role="status" aria-live="polite">${ii === 0 ? esc(q.intro) : ""}</p></div>
           <div class="editor">${right}</div>

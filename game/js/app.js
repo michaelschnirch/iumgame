@@ -32,6 +32,8 @@
     const unit = B[id.split("-")[0]];
     return unit && unit.quests ? unit.quests.find((q) => q.id === id) : null;
   }
+  // Im Server-Betrieb steht der Lösungslink nicht im Fuß; Lehrkräfte finden ihn oben in der Leiste.
+  if (SERVER) { const l = document.getElementById("sollink"); if (l) l.remove(); }
   async function boot() {
     app.innerHTML = `<section class="login"><div class="login-card">${lena("winkt", "big")}<div><h1>Bitania</h1><p class="sub">Einen Moment …</p></div></div></section>`;
     try {
@@ -155,11 +157,18 @@
   }
 
   // ---------- Kopfzeile ----------
+  // Lösungen: im Server-Betrieb nur für Lehrkräfte, ohne Server nur mit eingeschalteter Lehrkraft-Vorschau (loesungen.html).
+  const teacherMode = () => {
+    if (SERVER) return !!(me && me.teacher);
+    try { return localStorage.getItem("bitania.teacherPreview") === "1"; } catch (e) { return false; }
+  };
   function top(back) {
+    const qm = location.hash.match(/^#(e\d+-q\d)$/);
+    const sol = teacherMode() ? `<a class="btn ghost small" href="loesungen.html#${qm ? qm[1] : (location.hash.slice(1) || "")}" target="_blank" rel="noopener">Lösung</a>` : "";
     const stamps = B.places.filter((p) => B[p.id] && placeDone(B[p.id])).length;
     return `<header class="bar">${back ? `<a class="btn ghost" href="#${back}">← Zurück</a>` : `<b class="logo">Bitania</b>`}
       <span class="who">${esc(state.player)} · Stempel ${stamps}/10<span id="unsaved" class="unsaved" ${unsaved.length ? "" : "hidden"}> · ⚠ noch nicht gespeichert</span></span>
-      ${SERVER && me && me.teacher ? `<a class="btn ghost small" href="lehrkraft.html">Lehrkräfte</a>` : ""}
+      ${sol}${SERVER && me && me.teacher ? `<a class="btn ghost small" href="lehrkraft.html">Lehrkräfte</a>` : ""}
       <button class="btn ghost small" id="out" type="button">Abmelden</button></header>`;
   }
   function bindTop() {
@@ -217,7 +226,7 @@
 
     const mobile = mobileMap.matches;
     app.innerHTML = top() + `<section class="mapwrap">
-      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi hat auf der Ostinsel alles durcheinandergebracht. Fang beim gelben Schild am ${next.name} an!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
+      ${bubble(next ? (started ? `Weiter geht's! Als Nächstes wartet ${next.name} auf dich.` : `Willkommen auf Bitania! Glitchi, der kleine Kobold, hat auf der ${next.island === 5 ? "Westinsel" : "Ostinsel"} alles durcheinandergebracht. Fang beim gelben Schild an: ${next.name}!`) : "Alle freigeschalteten Orte sind repariert. Super gemacht!", "winkt")}
       ${mobile ? `<div class="isl-switch" role="group" aria-label="Insel wählen">
         <button type="button" class="chip ${mapIsland === 6 ? "on" : ""}" data-isl="6" aria-pressed="${mapIsland === 6}">Ostinsel · Kl. 6</button>
         <button type="button" class="chip ${mapIsland === 5 ? "on" : ""}" data-isl="5" aria-pressed="${mapIsland === 5}">Westinsel · Kl. 5</button></div>` : ""}
@@ -247,6 +256,7 @@
     const done = placeDone(P);
     app.innerHTML = top("karte") + `<section class="place">
       <h1>E${meta.n} ${esc(meta.name)}</h1><p class="sub">${esc(meta.unit)}</p>
+      ${P.scene ? `<img class="scene" src="${esc(P.scene)}" alt="${esc(P.sceneAlt || "")}">` : ""}
       ${bubble(P.teaser, "denkt")}
       <div class="quests">${P.quests.map((q, i) => {
         const s = qs(q.id);
@@ -269,6 +279,8 @@
     if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
     if (q.type === "assign" || q.type === "spot") return B.feedQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "build" || q.type === "pick") return B.stageQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
+    if (q.type === "search" || q.type === "format" || q.type === "chat") return B.westQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
+    if (["tresor", "lupe", "fehler", "trail", "rewrite"].includes(q.type)) return B.west2Quest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "route") return B.routeQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go, reduce });
   }
 

@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e1.js", "content/e2.js", "content/e3.js", "content/e4.js", "content/e5.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js", "js/west.js", "js/west2.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -14,19 +14,8 @@ const R = B.robot;
 const s = ["schritt"], l = ["links"], r = ["rechts"];
 const w = (n, body) => ["wiederhole", n, body];
 
-// Musterlösungen mit genau "best" Blöcken (Bildungsplan: nur Anweisungen und feste Wiederholung).
-const SOLUTIONS = {
-  "e7-q1": [[s, s, s, s], [s, s, r, s, s, l, s, s], [s, s, s, r, s, s, r, s, s, s]],
-  "e7-q2": [[w(9, [s])], [w(3, [s, r, s, l]), s], [w(3, [s, s, s, r]), s, s]],
-};
-
 // Bonus (freiwillig): Verzweigung "falls … sonst".
 const f = (cond, yes, no) => ["falls", cond, yes, no];
-const BONUS = [
-  [w(12, [f("vorne", [s], [r])])],
-  [w(12, [f("vorne", [s], [r])])],
-  [w(16, [f("vorne", [s], [f("rechts", [r], [l])])])],
-];
 
 function endState(map, dir, program) {
   const states = R.simulate(map, dir, program);
@@ -37,7 +26,7 @@ test("E7: jedes Level ist mit genau best Blöcken lösbar", () => {
   for (const q of B.e7.quests.filter((x) => x.type === "robot" && !x.optional)) {
     q.levels.forEach((lv, i) => {
       const m = R.parseMap(lv.map);
-      const sol = SOLUTIONS[q.id][i];
+      const sol = lv.solution;
       const e = endState(m, lv.dir, sol);
       assert.ok(!e.crash, `${q.id} Level ${i + 1}: Musterlösung fährt gegen die Wand`);
       assert.deepEqual([e.x, e.y], [m.goal.x, m.goal.y], `${q.id} Level ${i + 1}: Ziel nicht erreicht`);
@@ -50,10 +39,10 @@ test("E7 Bonus: jedes Level ist mit falls lösbar, best stimmt, Pflicht bleibt o
   const q = B.e7.quests.find((x) => x.optional);
   assert.ok(q && q.stopAtGoal && q.palette.includes("falls"));
   q.levels.forEach((lv, i) => {
-    assert.equal(R.countBlocks(BONUS[i]), lv.best, `Bonus Level ${i + 1}: best stimmt nicht`);
+    assert.equal(R.countBlocks(lv.solution), lv.best, `Bonus Level ${i + 1}: best stimmt nicht`);
     for (const rows of lv.maps || [lv.map]) {
       const m = R.parseMap(rows);
-      const st = R.simulate(m, lv.dir, BONUS[i], { stopAtGoal: true });
+      const st = R.simulate(m, lv.dir, lv.solution, { stopAtGoal: true });
       const e = st[st.length - 1];
       assert.ok(!e.crash, `Bonus Level ${i + 1}: Musterlösung fährt gegen die Wand`);
       assert.deepEqual([e.x, e.y], [m.goal.x, m.goal.y], `Bonus Level ${i + 1}: Ziel nicht erreicht`);
@@ -98,7 +87,7 @@ test("E7: nur erlaubte Befehle, keine verschachtelte Wiederholung", () => {
       check(c[2], depth + 1);
     }
   });
-  Object.values(SOLUTIONS).flat().forEach((p) => check(p, 0));
+  B.e7.quests.filter((q) => q.type === "robot" && !q.optional).flatMap((q) => q.levels.map((lv) => lv.solution)).forEach((p) => check(p, 0));
   B.e7.quests.filter((x) => x.type === "predict").forEach((q) => q.items.forEach((it) => check(it.program, 0)));
 });
 
@@ -137,8 +126,8 @@ test("Quest-IDs passen zum Muster des Servers", () => {
   for (const unit of [B.e6, B.e7, B.e8, B.e9, B.e10]) for (const q of unit.quests) assert.match(q.id, pattern);
 });
 
-test("E8/E9: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
-  for (const q of [...B.e8.quests, ...B.e9.quests, ...B.e10.quests].filter((x) => x.type === "assign")) {
+test("E1–E5, E8–E10: jede Einordnung hat genau eine passende Antwort und eine Erklärung", () => {
+  for (const q of ["e1", "e2", "e3", "e4", "e5", "e8", "e9", "e10"].flatMap((u) => B[u].quests).filter((x) => x.type === "assign")) {
     for (const it of q.items) {
       for (const f of q.fields) assert.ok(f.options.includes(it[f.key]), `${q.id}: "${it[f.key]}" fehlt in ${f.key}`);
       assert.ok(it.explain && it.from && it.text);
@@ -210,8 +199,8 @@ test("E10: Quellenangaben folgen TULLU, falsche Bausteine sind wirklich anders",
   }
 });
 
-test("E10: jedes Plakat-Paar hat genau ein passendes Plakat", () => {
-  for (const q of B.e10.quests.filter((x) => x.type === "pick")) {
+test("E3/E10: jedes Plakat-Paar hat genau ein passendes Plakat", () => {
+  for (const q of [...B.e3.quests, ...B.e10.quests].filter((x) => x.type === "pick")) {
     for (const r of q.rounds) {
       assert.equal(r.posters.length, 2);
       assert.ok(r.good === 0 || r.good === 1);
@@ -224,4 +213,125 @@ test("Mischen verliert keine Bausteine", () => {
   const a = ["a", "b", "c", "d"];
   let seed = 1; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   assert.deepEqual(B.shuffle(a, rnd).slice().sort(), a);
+});
+
+// ---------- Westinsel (Klasse 5) ----------
+test("E2: jede Suche findet mindestens eine, aber nicht alle Seiten", () => {
+  for (const q of B.e2.quests.filter((x) => x.type === "search")) {
+    const ids = q.pages.map((p) => p.id);
+    assert.equal(new Set(ids).size, ids.length, "Seitennummern doppelt");
+    for (const r of q.rounds) {
+      const hits = B.searchHits(q.pages, r.query);
+      assert.ok(hits.length > 0 && hits.length < q.pages.length, `${r.query.join(" ")}: ${hits.length} Treffer`);
+      for (const w of r.query) assert.ok(B.searchIndex(q.pages).some(([x]) => x === w), `${w} fehlt im Index`);
+      assert.ok(r.explain);
+    }
+  }
+  // Mehr Suchwörter heißt weniger (oder gleich viele) Treffer
+  const q = B.e2.quests[0];
+  assert.deepEqual(B.searchHits(q.pages, ["igel", "winterschlaf"]), [1, 3]);
+  assert.deepEqual(B.searchHits(q.pages, ["igel", "futter", "garten"]), [2]);
+});
+
+test("E3: jeder Gestaltungsauftrag ist am Anfang noch nicht erfüllt und mit dem Ziel lösbar", () => {
+  for (const q of B.e3.quests.filter((x) => x.type === "format")) {
+    for (const r of q.rounds) {
+      assert.ok(B.formatDiff(r.lines, B.formatStart(r.lines)).length > 0, `${r.task}: schon fertig`);
+      const goal = r.lines.map((L) => ({ p: Object.assign({}, L.g), s: L.segs.map((x) => Object.assign({}, x.g)) }));
+      assert.deepEqual(B.formatDiff(r.lines, goal), []);
+      assert.ok(r.task && r.explain);
+    }
+  }
+});
+
+test("E5: jede Chat-Szene hat genau eine passende Antwort, alle mit Rückmeldung", () => {
+  for (const q of B.e5.quests.filter((x) => x.type === "chat")) {
+    assert.ok(q.group);
+    for (const r of q.rounds) {
+      assert.equal(r.options.filter((o) => o.ok).length, 1, r.ask);
+      for (const o of r.options) assert.ok(o.t && o.explain);
+      assert.ok(r.msgs.length > 0);
+    }
+  }
+});
+
+test("Westinsel: alle Orte E1–E5 sind spielbar und nutzen nur bekannte Quest-Typen", () => {
+  const known = ["assign", "spot", "build", "pick", "route", "codes", "robot", "predict", "search", "format", "chat", "tresor", "lupe", "fehler", "trail", "rewrite"];
+  for (const id of ["e1", "e2", "e3", "e4", "e5"]) {
+    assert.equal(B.places.find((p) => p.id === id).status, "play");
+    assert.ok(B[id].teaser && B[id].merksatz);
+    for (const q of B[id].quests) assert.ok(known.includes(q.type), `${q.id}: ${q.type}`);
+  }
+});
+
+const W = (t) => ["e1", "e2", "e3", "e4", "e5"].flatMap((u) => B[u].quests).filter((q) => q.type === t);
+
+test("E1 Tresor: jeder Auftrag ist mit höchstens sechs Bausteinen ohne bekannte Infos lösbar", () => {
+  for (const q of W("tresor")) {
+    const free = q.blocks.filter((b) => !b.known);
+    // bestes Passwort: Bausteine mit den meisten Bits zuerst
+    const best = free.slice().sort((a, b) => B.tresorBits([b]) - B.tresorBits([a])).slice(0, 6);
+    for (const r of q.rounds) assert.ok(B.tresorSeconds(best) >= r.goal * B.YEAR, r.task);
+    assert.ok(q.blocks.some((b) => b.known), "es gibt Glitchi-Fallen");
+    // ein einzelnes Wort hält nicht einmal einen Tag
+    assert.ok(B.tresorSeconds([free[0]]) < 86400);
+  }
+});
+
+test("E2 Lupe: jede Seite hat mehrere Hinweise und ein gültiges Urteil", () => {
+  for (const q of W("lupe")) for (const r of q.rounds) {
+    assert.ok(q.verdicts.includes(r.verdict));
+    assert.ok(r.parts.filter((p) => p.clue).length >= 3);
+    assert.ok(r.parts.some((p) => !p.clue), "es gibt auch Stellen ohne Hinweis");
+  }
+  assert.deepEqual(new Set(W("lupe")[0].rounds.map((r) => r.verdict)).size, 3);
+});
+
+test("E3 Fehlerbild: jedes Blatt hat Fehler mit Erklärung und auch richtige Stellen", () => {
+  for (const q of W("fehler")) for (const r of q.rounds) {
+    const bad = r.parts.filter((p) => p.bad);
+    assert.ok(bad.length >= 3);
+    for (const p of bad) assert.ok(p.note && p.good && p.bad !== p.good);
+    assert.ok(r.parts.some((p) => !p.bad));
+  }
+});
+
+test("E4 Datenspuren: jede Station hat eine Spur-Antwort und eine sichere Antwort", () => {
+  for (const q of W("trail")) {
+    for (const st of q.stations) {
+      assert.equal(st.options.filter((o) => o.leak).length, 1, st.title);
+      assert.ok(st.options.some((o) => !o.leak));
+      for (const o of st.options) if (o.leak) assert.ok(o.leak.fact && o.leak.ad);
+    }
+    assert.ok(q.dealer.after1 && q.dealer.after2);
+  }
+});
+
+test("E5 Entschärfen: freundliche Bausteine erreichen das Ziel, Ausweichen zählt nicht", () => {
+  for (const q of W("rewrite")) for (const r of q.rounds) {
+    const best = {};
+    r.slots.forEach((s, i) => { let k = -1; s.options.forEach((o, j) => { if (!o.vague && (k < 0 || o.v > s.options[k].v)) k = j; }); best[i] = k; });
+    assert.ok(B.rewriteScore(r, best) >= r.goal, r.orig);
+    const worst = {};
+    r.slots.forEach((s, i) => { worst[i] = s.options.reduce((k, o, j) => (o.v < s.options[k].v ? j : k), 0); });
+    assert.ok(B.rewriteScore(r, worst) < 0);
+    assert.ok(r.slots.some((s) => s.options.some((o) => o.vague && o.why)));
+  }
+});
+
+test("Westinsel: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
+  const fs = require("node:fs");
+  const imgs = [];
+  for (const u of ["e1", "e2", "e3", "e4", "e5"]) {
+    imgs.push([B[u].scene, B[u].sceneAlt]);
+    for (const q of B[u].quests) {
+      if (q.img) imgs.push([q.img, q.alt]);
+      for (const st of q.stations || []) imgs.push([st.img, st.alt]);
+      if (q.dealer) imgs.push([q.dealer.img, q.dealer.alt]);
+    }
+  }
+  for (const [img, alt] of imgs) {
+    assert.ok(img && fs.existsSync(path.join(__dirname, "..", img)), `${img} fehlt`);
+    assert.ok(alt, `${img} ohne alt`);
+  }
 });
