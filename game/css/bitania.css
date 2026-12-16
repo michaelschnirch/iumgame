@@ -330,7 +330,7 @@ table.index tr.hit td{background:#fff4d1;font-weight:800}
 .ans:disabled:not(.ok):not(.no){opacity:.6}
 
 /* Westinsel: Ortsbild */
-.place .scene{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:18px;margin:0 0 6px;box-shadow:0 4px 0 var(--line)}
+.place .scene{display:block;width:100%;max-width:560px;height:auto;aspect-ratio:4/3;object-fit:contain;margin:0 auto 6px;border-radius:18px;box-shadow:0 4px 0 var(--line);background:#fff}
 
 /* Passwort-Tresor (E1) */
 .vault{margin:0}.vault img{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px}

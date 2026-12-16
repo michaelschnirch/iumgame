@@ -13,7 +13,7 @@ window.BITANIA.e1 = {
   quests: [
     {
       id: "e1-q1", type: "tresor", title: "Der Passwort-Tresor",
-      img: "assets/west/e1-tresor.webp", alt: "Eine große runde Tresortür, ein kleiner Roboter versucht, sie aufzuknacken.",
+      img: "assets/west/e1-tresor.webp", alt: "Eine große runde Tresortür, ein kleiner Roboter versucht, sie aufzuknacken. Lena schaut gelassen zu.",
       intro: "Glitchis Knack-Roboter probiert eine Million Passwörter pro Sekunde. Bau aus Bausteinen ein Passwort und schau, wie lange er bräuchte. Jedes Wort und jedes Zeichen macht es schwerer.",
       blocks: [
         { t: "Igel", kind: "wort" }, { t: "rakete", kind: "wort" }, { t: "Wolke", kind: "wort" }, { t: "möwe", kind: "wort" }, { t: "Fähre", kind: "wort" }, { t: "Lena", kind: "wort", known: true },

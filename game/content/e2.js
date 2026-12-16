@@ -12,7 +12,7 @@
 window.BITANIA = window.BITANIA || {};
 window.BITANIA.e2 = {
   id: "e2",
-  scene: "assets/west/e2-szene.webp", sceneAlt: "Lena steht mit einem großen Fernrohr oben auf dem Suchturm.",
+  scene: "assets/west/e2-szene.webp", sceneAlt: "Lena steht mit einer Lupe vor dem Suchturm und zeigt hinauf zum großen Fernrohr.",
   teaser: "Vom Suchturm aus sieht man die ganze Insel. Hier wohnt Bitanias Suchmaschine. Lena braucht Infos für einen Steckbrief über Igel. Doch Glitchi hat auf manche Seiten Unsinn geschrieben, und zwei Seiten behaupten genau das Gegenteil. Hilfst du Lena, gut zu suchen und gute Quellen zu finden?",
   merksatz: "Eine Suchmaschine durchsucht nicht das ganze Internet, sondern ihren Index: eine riesige Liste mit Wörtern und den Seiten, auf denen sie stehen. Nimm wenige, genaue Suchwörter. Eine Kindersuchmaschine zeigt geprüfte Seiten für Kinder. Prüfe jede Quelle: Wer hat sie geschrieben, wie aktuell ist sie, und steht es woanders genauso? Widersprechen sich zwei Quellen, frag eine dritte, verlässliche Quelle.",
   quests: [
