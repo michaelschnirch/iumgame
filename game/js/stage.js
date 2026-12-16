@@ -16,7 +16,7 @@
 
     function frame(left, right) {
       app.innerHTML = top(P.id) + `<section class="quest stage">
-        <h1>${esc(q.title)}</h1><p class="sub">${q.type === "build" ? "Bild" : "Plakat-Paar"} ${ri + 1} von ${total}</p>
+        ${B.qpic ? B.qpic(q) : ""}<h1>${esc(q.title)}</h1><p class="sub">${q.type === "build" ? "Bild" : "Plakat-Paar"} ${ri + 1} von ${total}</p>
         <div class="play"><div class="field">${left}</div><div class="editor">${right}<p class="msg" id="msg" role="status" aria-live="polite"></p></div></div></section>`;
       bindTop();
     }

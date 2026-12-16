@@ -67,7 +67,7 @@
       const render = (msg) => {
         const last = path[path.length - 1];
         app.innerHTML = top(P.id) + `<section class="quest route">
-          <h1>${esc(q.title)}</h1><p class="sub">Paket ${li + 1} von ${q.levels.length}</p>
+          ${B.qpic ? B.qpic(q) : ""}<h1>${esc(q.title)}</h1><p class="sub">Paket ${li + 1} von ${q.levels.length}</p>
           <div class="field"><p class="task">${esc(lv.text)}</p>${draw()}
             <div class="row">${sent ? "" : `<button class="btn" type="button" id="undo" ${path.length < 2 ? "disabled" : ""}>Schritt zurück</button>
               <button class="btn primary" type="button" id="send" ${last === lv.to ? "" : "disabled"}>Paket losschicken</button>`}</div>

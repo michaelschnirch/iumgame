@@ -13,7 +13,7 @@ window.BITANIA.e4 = {
   merksatz: "Medien machen Spaß. Achte aber auf Warnzeichen, zum Beispiel wenn du nicht mehr aufhören kannst oder deswegen Streit entsteht. Werbung erkennst du an Wörtern wie „Anzeige“, „Werbung“ oder „gesponsert“, auch bei Influencern. „Gratis“ heißt oft: Du bezahlst mit deinen Daten. Lies, ab welchem Alter eine App erlaubt ist. Gib einer App nur frei, was sie wirklich braucht.",
   quests: [
     {
-      id: "e4-q1", type: "assign", title: "Mediencheck", unit: "Eintrag",
+      id: "e4-q1", type: "assign", pics: true, title: "Mediencheck", unit: "Eintrag",
       intro: "Lena hat mit ihren Freunden eine Woche lang ein Medientagebuch geführt. Ist alles im grünen Bereich, oder gibt es ein Warnzeichen?",
       hint: "Warnzeichen sind zum Beispiel: Man kann nicht aufhören, schläft schlecht, trifft keine Freunde mehr oder bekommt schlechte Laune ohne Handy.",
       fields: [{ key: "ok", label: "Wie siehst du das?", options: ["Alles im grünen Bereich", "Warnzeichen"] }],
@@ -37,7 +37,7 @@ window.BITANIA.e4 = {
       ]
     },
     {
-      id: "e4-q2", type: "assign", title: "Ist das Werbung?",
+      id: "e4-q2", type: "assign", pics: true, title: "Ist das Werbung?",
       intro: "Auf dem Markt und im Handy: Überall wird Lena etwas angeboten. Ist das Werbung?",
       hint: "Achte auf Wörter wie Anzeige, Werbung, gesponsert oder Produktplatzierung. Und frag dich: Will hier jemand, dass ich etwas kaufe?",
       fields: [{ key: "ad", label: "Ist das Werbung?", options: ["Werbung", "Keine Werbung"] }],
@@ -61,7 +61,7 @@ window.BITANIA.e4 = {
       ]
     },
     {
-      id: "e4-q3", type: "assign", title: "Wirklich gratis?", unit: "Angebot",
+      id: "e4-q3", type: "assign", pics: true, title: "Wirklich gratis?", unit: "Angebot",
       intro: "Am Marktstand gibt es lauter Apps und Angebote, die angeblich nichts kosten. Lies das Kleingedruckte. Was steckt dahinter?",
       hint: "Lies genau: Steht irgendwo ein Preis? Will jemand deine Daten? Steht ein Mindestalter dabei?",
       fields: [{ key: "trap", label: "Was steckt dahinter?", options: ["Kostenfalle", "Du zahlst mit Daten", "Nicht für dein Alter", "In Ordnung"] }],

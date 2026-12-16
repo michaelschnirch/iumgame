@@ -335,3 +335,19 @@ test("Westinsel: jedes Bild gibt es wirklich und hat einen Alternativtext", () =
     assert.ok(alt, `${img} ohne alt`);
   }
 });
+
+test("Karten- und Kopfbilder: jede Datei gibt es wirklich, keine Einordnen-Quest bleibt ohne Bilder", () => {
+  const fs = require("node:fs");
+  const has = (p) => fs.existsSync(path.join(__dirname, "..", p));
+  for (const u of ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]) {
+    for (const q of B[u].quests) {
+      if (q.pic) assert.ok(has(q.pic), `${q.pic} fehlt`);
+      if (q.type !== "assign") continue;
+      q.items.forEach((it, i) => {
+        const pic = it.img || (q.pics ? `assets/items/${q.id}-${i + 1}.webp` : "");
+        assert.ok(pic || it.demo, `${q.id} Karte ${i + 1} hat weder Bild noch Beispiel`);
+        if (pic) assert.ok(has(pic), `${pic} fehlt`);
+      });
+    }
+  }
+});

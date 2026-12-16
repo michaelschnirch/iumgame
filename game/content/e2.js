@@ -17,7 +17,7 @@ window.BITANIA.e2 = {
   merksatz: "Eine Suchmaschine durchsucht nicht das ganze Internet, sondern ihren Index: eine riesige Liste mit Wörtern und den Seiten, auf denen sie stehen. Nimm wenige, genaue Suchwörter. Eine Kindersuchmaschine zeigt geprüfte Seiten für Kinder. Prüfe jede Quelle: Wer hat sie geschrieben, wie aktuell ist sie, und steht es woanders genauso? Widersprechen sich zwei Quellen, frag eine dritte, verlässliche Quelle.",
   quests: [
     {
-      id: "e2-q1", type: "search", title: "Der Index",
+      id: "e2-q1", type: "search", pic: "assets/quests/e2-q1.webp", title: "Der Index",
       intro: "Die Suchmaschine hat sich vorher alle Seiten angeschaut und die Wörter in einen Index geschrieben. Schlag die Suchwörter im Index nach und tippe alle Seiten an, die gefunden werden.",
       pages: [
         { id: 1, title: "Igel im Winter", site: "Kinderlexikon Wissenswelt", words: ["igel", "winterschlaf", "garten", "laub"] },
@@ -35,7 +35,7 @@ window.BITANIA.e2 = {
       ]
     },
     {
-      id: "e2-q2", type: "assign", title: "Gute Suchwörter", unit: "Suche",
+      id: "e2-q2", type: "assign", pics: true, title: "Gute Suchwörter", unit: "Suche",
       intro: "Lena will etwas wissen und tippt etwas in die Suchmaschine. Sind das gute Suchwörter?",
       hint: "Gute Suchwörter sind wenige, genaue Wörter. Ganze Sätze mit „bitte“ und „danke“ braucht die Suchmaschine nicht.",
       fields: [{ key: "q", label: "Wie gut ist die Suche?", options: ["Gute Suchwörter", "Zu ungenau", "Zu viele Wörter"] }],
@@ -51,7 +51,7 @@ window.BITANIA.e2 = {
       ]
     },
     {
-      id: "e2-q3", type: "lupe", title: "Detektiv mit Lupe",
+      id: "e2-q3", type: "lupe", pic: "assets/quests/e2-q3.webp", title: "Detektiv mit Lupe",
       intro: "Lena hat drei Seiten über Igel gefunden. Nimm die Lupe und tippe auf alles, was dir etwas über die Seite verrät: Wer hat sie geschrieben? Wann? Will jemand etwas verkaufen? Dann urteilst du.",
       verdicts: ["Benutzen", "Nicht benutzen", "Weiter prüfen"],
       rounds: [

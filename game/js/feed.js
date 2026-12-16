@@ -10,7 +10,7 @@
 
     function frame(left, right) {
       app.innerHTML = top(P.id) + `<section class="quest feed">
-        <h1>${esc(q.title)}</h1><p class="sub">${q.type === "assign" ? (q.unit || "Beitrag") : "Frage"} ${ii + 1} von ${total}</p>
+        ${B.qpic ? B.qpic(q) : ""}<h1>${esc(q.title)}</h1><p class="sub">${q.type === "assign" ? (q.unit || "Beitrag") : "Frage"} ${ii + 1} von ${total}</p>
         <div class="play">
           <div class="field">${left}<p class="msg" id="msg" role="status" aria-live="polite">${ii === 0 ? esc(q.intro) : ""}</p></div>
           <div class="editor">${right}</div>
@@ -42,9 +42,10 @@
     // ---------- Einordnen ----------
     function assign() {
       const it = q.items[ii], picked = {};
+      const pic = it.img || (q.pics ? `assets/items/${q.id}-${ii + 1}.webp` : "");
       const show = () => {
         const done = q.fields.every((f) => picked[f.key] === it[f.key]);
-        frame(`<article class="post"><header><span class="avatar" aria-hidden="true">${esc(it.from.trim()[0] === "@" ? it.from.trim()[1] : it.from.trim()[0])}</span><b>${esc(it.from)}</b></header>${it.img ? `<img class="snap" src="${esc(it.img)}" alt="${esc(it.alt || "")}">` : ""}<p>${esc(it.text)}</p></article>`,
+        frame(`<article class="post"><header><span class="avatar" aria-hidden="true">${esc(it.from.trim()[0] === "@" ? it.from.trim()[1] : it.from.trim()[0])}</span><b>${esc(it.from)}</b></header>${pic ? `<img class="snap" src="${esc(pic)}" alt="${esc(it.alt || "")}">` : ""}${it.demo ? `<div class="minidoc" aria-label="Beispiel">${it.demo}</div>` : ""}<p>${esc(it.text)}</p></article>`,
           q.fields.map((f) => `<div class="field-q"><h2 class="small">${esc(f.label)}</h2>
             <div class="row">${f.options.map((o) => {
               const state = picked[f.key] === o ? (o === it[f.key] ? "ok" : "no") : "";

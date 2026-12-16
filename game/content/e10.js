@@ -27,7 +27,7 @@ window.BITANIA.e10 = {
           explain: "„Alle Rechte vorbehalten“ heißt: Nur mit Erlaubnis des Fotostudios. Dass ein Bild in der Bildersuche auftaucht, heißt nicht, dass man es benutzen darf." },
         { from: "Inselfest · Zeichnung von Lena", img: "assets/e10/q1-4.webp", alt: "Eine bunte Kinderzeichnung von einem Fest auf einer Insel.", text: "Lena hat das Bild selbst gemalt.", ok: "Ja, einfach so",
           explain: "Wer ein Bild selbst macht, ist die Urheberin. Lena darf ihr eigenes Bild benutzen, wie sie will." },
-        { from: "Berühmte Zeichentrickfigur · aus einem Kinofilm", text: "Lena findet ein Bild von ihrer Lieblingsfigur aus einem Kinofilm. Die würde super aufs Plakat passen!", ok: "Nein",
+        { from: "Berühmte Zeichentrickfigur · aus einem Kinofilm", img: "assets/items/e10-q1-5.webp", alt: "Lena schaut am Laptop begeistert auf eine Zeichentrickfigur aus einem Kinofilm.", text: "Lena findet ein Bild von ihrer Lieblingsfigur aus einem Kinofilm. Die würde super aufs Plakat passen!", ok: "Nein",
           explain: "Figuren aus Filmen gehören den Filmfirmen. Ohne Erlaubnis darf man sie nicht für eigene Plakate benutzen, auch nicht abgemalt." },
         { from: "Konfetti · Grafik von Ben Bunt · Lizenz CC BY-SA 4.0", img: "assets/e10/q1-6.webp", alt: "Bunte Konfetti, Luftschlangen und Luftballons.", text: "SA heißt: Wenn du die Grafik veränderst, musst du dein Werk unter derselben Lizenz teilen.", ok: "Ja, mit Quellenangabe",
           explain: "BY-SA erlaubt die Nutzung mit Namensnennung. Wer die Grafik verändert, gibt sein Werk auch wieder frei." },
@@ -52,7 +52,7 @@ window.BITANIA.e10 = {
       ]
     },
     {
-      id: "e10-q3", type: "pick", title: "Wirkung testen",
+      id: "e10-q3", type: "pick", pic: "assets/quests/e10-q3.webp", title: "Wirkung testen",
       intro: "Ein Plakat soll etwas bewirken. Lies die Absicht und wähle das Plakat, das dazu passt.",
       rounds: [
         { goal: "Alle Kinder sollen Lust bekommen, zum Inselfest zu kommen.", good: 0,

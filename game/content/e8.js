@@ -13,7 +13,7 @@ window.BITANIA.e8 = {
   merksatz: "Hinter jedem Beitrag steckt jemand mit einem Ziel: informieren, verkaufen, Aufmerksamkeit bekommen oder etwas teilen. Frag immer: Wer steckt dahinter, und warum? Auch Maschinen und Chatbots erzeugen Inhalte. Sie klingen oft sicher, können sich aber irren. Prüfe Wichtiges mit einer zweiten Quelle.",
   quests: [
     {
-      id: "e8-q1", type: "assign", title: "Wer steckt dahinter?",
+      id: "e8-q1", type: "assign", pics: true, title: "Wer steckt dahinter?",
       intro: "In Lenas Feed stehen sieben Beiträge. Finde für jeden heraus, wer ihn geschrieben hat und warum.",
       fields: [
         { key: "who", label: "Wer hat das gepostet?", options: ["Influencer", "Firma", "Redaktion", "Amt", "Privatperson", "Unbekanntes Konto"] },
@@ -37,7 +37,7 @@ window.BITANIA.e8 = {
       ]
     },
     {
-      id: "e8-q2", type: "assign", title: "Mensch oder Maschine?",
+      id: "e8-q2", type: "assign", pics: true, title: "Mensch oder Maschine?",
       intro: "Manche Inhalte macht ein Mensch, andere erzeugt ein Computerprogramm automatisch. Ordne zu!",
       fields: [
         { key: "maker", label: "Wer hat das gemacht?", options: ["Ein Mensch", "Eine Maschine"] }
@@ -62,7 +62,7 @@ window.BITANIA.e8 = {
       ]
     },
     {
-      id: "e8-q3", type: "spot", title: "Frag-Bot prüfen",
+      id: "e8-q3", type: "spot", pic: "assets/quests/e8-q3.webp", title: "Frag-Bot prüfen",
       intro: "Lena fragt den Frag-Bot. Er antwortet schnell und klingt sehr sicher. Aber in jeder Antwort sind genau zwei Sätze falsch. Prüfe mit dem Lexikon und tippe die falschen Sätze an.",
       rounds: [
         { question: "Erzähl mir etwas über Igel.",
