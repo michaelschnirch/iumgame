@@ -56,7 +56,7 @@
         if (wrongField) say(esc(q.hint || "Schau noch einmal genau hin. Wer schreibt hier, und was steht dabei?"), "denkt");
         app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
           picked[b.dataset.f] = b.dataset.o;
-          if (b.dataset.o !== it[b.dataset.f]) mistakes++;
+          if (b.dataset.o !== it[b.dataset.f]) { mistakes++; B.oops(); }
           show();
         }));
       };
@@ -86,7 +86,7 @@
           const wrongIdx = r.sentences.map((s, i) => (s.wrong ? i : -1)).filter((i) => i >= 0);
           const hits = wrongIdx.filter((i) => sel.has(i)).length, extra = [...sel].filter((i) => !r.sentences[i].wrong).length;
           if (hits === need && extra === 0) { checked = true; return show(); }
-          mistakes++;
+          mistakes++; B.oops();
           say(extra > 0
             ? "Mindestens ein markierter Satz steht so auch im Lexikon. Vergleiche Satz für Satz."
             : `Du hast ${hits} von ${need} falschen Sätzen gefunden. Vergleiche jeden Satz mit dem Lexikon.`, "denkt");

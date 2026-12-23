@@ -13,3 +13,4 @@ Jeder Auftrag = ein Branch + ein PR.
 | 07 | Orte E8–E10 (E8 in PR 7) | |
 | 08 | Westinsel E1–E5 (erledigt) | Hafen, Suchturm, Druckerei, Markt, Plauderplatz mit 19 Quests; neue Quest-Typen `search`, `format`, `chat` in `game/js/west.js`. Die Mini-Apps vom Materialordner sind als eigene Quests nachgebaut (Quellen-Detektiv, Chat-Simulator), nicht eingebettet |
 | 09 | Klassencode-Login | Rückfall ohne SSO, Login-Karten drucken |
+| 10 | „Lena erklärt“ (Prototyp) | Zu allen 38 Quests: Erklärfilm in drei Szenen mit Vorlesen, Probierfrage, Material, Spickzettel zum Drucken. Lenas Stimme ist für 10 Quests aufgenommen, sonst liest die Gerätestimme |

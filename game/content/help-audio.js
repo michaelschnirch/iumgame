@@ -1,0 +1,35 @@
+// Von tools/record-help.mjs erzeugt, nicht von Hand ändern. Schlüssel = Prüfsumme des Textes, Wert = Datei in assets/audio/.
+// Ändert sich ein Text, passt der Schlüssel nicht mehr, und das Spiel nimmt automatisch die Computerstimme.
+window.BITANIA = window.BITANIA || {};
+window.BITANIA.helpAudio = {
+  "slw18s": "e1-q3-1-slw18s.mp3",
+  "vo5vmu": "e1-q3-2-vo5vmu.mp3",
+  "fuiqpv": "e1-q3-3-fuiqpv.mp3",
+  "cinlnb": "e2-q1-1-cinlnb.mp3",
+  "ezo5k9": "e2-q1-2-ezo5k9.mp3",
+  "1e0v5l5": "e2-q1-3-1e0v5l5.mp3",
+  "amzofy": "e3-q1-1-amzofy.mp3",
+  "p19dfw": "e3-q1-2-p19dfw.mp3",
+  "8i3cm6": "e3-q1-3-8i3cm6.mp3",
+  "1ir281a": "e4-q4-1-1ir281a.mp3",
+  "bn3g4h": "e4-q4-2-bn3g4h.mp3",
+  "1p8bhho": "e4-q4-3-1p8bhho.mp3",
+  "17d2v2t": "e5-q2-1-17d2v2t.mp3",
+  "11zn279": "e5-q2-2-11zn279.mp3",
+  "1blbok2": "e5-q2-3-1blbok2.mp3",
+  "dbmmj2": "e6-q1-1-dbmmj2.mp3",
+  "12r17zr": "e6-q1-2-12r17zr.mp3",
+  "1ptmjj": "e6-q1-3-1ptmjj.mp3",
+  "vet4ih": "e7-q1-1-vet4ih.mp3",
+  "7k9toh": "e7-q1-2-7k9toh.mp3",
+  "1h0mzgi": "e7-q1-3-1h0mzgi.mp3",
+  "15kupu2": "e8-q3-1-15kupu2.mp3",
+  "kkahpt": "e8-q3-2-kkahpt.mp3",
+  "s171ck": "e8-q3-3-s171ck.mp3",
+  "1w9z19h": "e9-q1-1-1w9z19h.mp3",
+  "87zz4g": "e9-q1-2-87zz4g.mp3",
+  "tcxwpm": "e9-q1-3-tcxwpm.mp3",
+  "15d57gf": "e10-q1-1-15d57gf.mp3",
+  "19la3ve": "e10-q1-2-19la3ve.mp3",
+  "1ch8yrc": "e10-q1-3-1ch8yrc.mp3"
+};
