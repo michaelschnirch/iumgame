@@ -58,7 +58,7 @@ window.BITANIA.e1 = {
       items: [
         { from: "Tastatur", text: "Lena tippt ihren Namen.", eva: "Eingabe", explain: "Mit der Tastatur gibst du Buchstaben und Zahlen in den Computer ein." },
         { from: "Bildschirm", text: "Lena sieht die Karte von Bitania.", eva: "Ausgabe", explain: "Der Bildschirm zeigt dir, was der Computer ausgibt." },
-        { from: "Prozessor", text: "Ein kleiner Chip im Gehäuse rechnet Milliarden Mal pro Sekunde.", eva: "Verarbeitung", explain: "Der Prozessor ist das Rechenwerk. Er verarbeitet alle Eingaben." },
+        { from: "Prozessor", text: "Ein kleiner Chip im Gehäuse rechnet Milliarden Mal pro Sekunde.", eva: "Verarbeitung", explain: "Der Prozessor rechnet. Er verarbeitet, was du eingibst." },
         { from: "Maus", text: "Lena klickt auf das Inseltor.", eva: "Eingabe", explain: "Mit der Maus zeigst und klickst du. Das ist eine Eingabe." },
         { from: "Drucker", text: "Der Fahrplan der Fähre kommt auf Papier heraus.", eva: "Ausgabe", explain: "Der Drucker gibt etwas auf Papier aus." },
         { from: "Festplatte", text: "Lenas Fotos bleiben auch nach dem Ausschalten erhalten.", eva: "Speichern", explain: "Auf der Festplatte (oder SSD) werden Dateien dauerhaft gespeichert." },

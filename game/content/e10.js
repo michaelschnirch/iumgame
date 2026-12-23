@@ -37,7 +37,7 @@ window.BITANIA.e10 = {
     },
     {
       id: "e10-q2", type: "build", title: "Quellenangabe bauen",
-      intro: "Unter jedes fremde Bild gehört eine Quellenangabe. Die Reihenfolge merkst du dir mit TULLU: Titel, Urheber, Lizenz, Link oder Ort. Tippe die Bausteine in der richtigen Reihenfolge an.",
+      intro: "Unter jedes fremde Bild gehört eine Quellenangabe. Das Merkwort heißt TULLU: Titel, Urheber, Lizenz, Link zur Lizenz, Ursprungsort. Hier baust du die vier wichtigsten Teile: Titel, Urheber, Lizenz und Fundort. Tippe die Bausteine in der richtigen Reihenfolge an.",
       parts: ["Titel", "Urheber", "Lizenz", "Fundort"],
       rounds: [
         { img: "assets/e10/q1-1.webp", alt: "Ein Feld mit Sonnenblumen.",
