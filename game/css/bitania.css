@@ -401,3 +401,63 @@ table.sol th,table.sol td{border-bottom:1px solid var(--line);padding:5px 8px;te
 .post .minidoc p,.post .minidoc ul,.post .minidoc h3{margin:.2em 0}
 .quest .qpic{float:right;width:min(34%,220px);aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 8px 12px;box-shadow:0 3px 0 var(--line)}
 .quest .play,.quest .field,.quest .editor{clear:both}
+
+/* „Lena erklärt“: Knopf und Hilfefenster (js/help.js) */
+.hfab{position:fixed;right:16px;bottom:14px;z-index:6;display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 18px 4px 8px;border:3px solid var(--blue);border-radius:999px;background:var(--yel);color:var(--ink);font-weight:800;cursor:pointer;box-shadow:0 4px 0 #0003}
+.hfab[hidden]{display:none}
+.hfab .lena{height:52px;margin:-14px 0 0}
+.hfab:hover{filter:brightness(1.05)}
+.hfab:focus-visible,.help :is(a,button):focus-visible{outline:4px solid var(--org);outline-offset:2px}
+.hfab.offer{animation:nudge .5s 3}
+@keyframes nudge{30%{transform:translateY(-8px)}60%{transform:rotate(-2deg)}}
+.has-help{padding-bottom:84px}
+.help{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:4px solid var(--blue);border-radius:22px;background:var(--bg);color:var(--ink);overflow:auto}
+.help::backdrop{background:#14202bb3}
+.hhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 6px}
+.hhead h2{margin:0}.hhead small{color:var(--soft);font-weight:700}.hhead .btn{flex:none}
+.htabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px 18px 10px}
+.htabs .chip{background:#fff}.htabs .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hbody{padding:0 18px}.hbody h3{color:var(--blue);margin:14px 0 6px}
+.scene-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 0 var(--line)}
+.fig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:170px}
+.ftile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:104px;max-width:210px;padding:12px;border:3px solid var(--line);border-radius:16px;background:var(--bg);font-weight:700;text-align:center;font-size:16px;line-height:1.25}
+.ftile .fe{font-size:40px;line-height:1.1;letter-spacing:-2px}
+.ftile.ok{border-color:#2e8b57;background:#eaf6ee}.ftile.no{border-color:#d8402b;background:#fdeeeb}
+.ftile .bcell{width:56px;height:74px}.ftile .c39.small{height:62px}
+.ftile .board{max-height:200px}.frobo{display:block;width:180px}
+.ftile.bare{max-width:none;padding:0;border:0;background:none}
+.ftile .prog.ro{min-height:0;padding:8px;gap:4px;font-size:15px;background:#fff}.ftile .prog .blk{min-width:0;min-height:36px;padding:4px 12px}
+.fmorse{display:flex;gap:4px;min-height:30px;align-items:center}
+.fop{font-size:28px;font-weight:800;color:var(--blue)}
+.scene-card .ftile,.scene-card .fop{animation:pop .35s both;animation-delay:calc(var(--i)*.35s)}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.hsay{display:flex;align-items:center;gap:12px;margin-top:12px}
+.hsay .lena{height:96px;flex:none}.hsay p{margin:0;font-size:19px}
+.hprog{display:flex;gap:6px;margin-top:12px}.hprog i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.hprog .past{background:var(--blue)}.hprog .now{background:var(--yel)}
+.hcheck{background:#fff;border-radius:18px;padding:4px 16px 16px;box-shadow:0 4px 0 var(--line)}
+.hcheck .fig{min-height:0;margin:8px 0}
+.hcheck .chip{text-align:left;border-radius:16px}
+.hcheck .chip.ok{background:#eaf6ee;border-color:#2e8b57}.hcheck .chip.no{background:#fdeeeb;border-color:#d8402b}
+.hwords{margin:0}.hwords div{background:#fff;border-radius:12px;padding:8px 14px;margin-bottom:6px}.hwords dt{font-weight:800;color:var(--blue)}.hwords dd{margin:0}
+.hlinks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hlinks a{display:block;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}.hlinks a:hover{border-color:var(--blue)}
+.hlinks b{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:1px 8px;font-size:14px;margin-right:6px}.hlinks small{color:var(--soft)}
+.hfoot{padding:14px 18px 16px;text-align:center}.hfoot small{display:block;color:var(--soft);margin-top:6px}
+@media(max-width:560px){.ftile{min-width:84px;padding:8px;font-size:15px}.ftile .fe{font-size:32px}.fig{min-height:120px;gap:6px}.hsay .lena{height:72px}.hsay p{font-size:17px}.hctl .btn{flex:1 1 40%;padding:6px 8px;font-size:16px}.htabs{gap:4px;flex-wrap:nowrap}.htabs .chip{padding:4px 9px;font-size:14px;flex:1 1 auto}.hhead,.htabs,.hbody,.hfoot{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.hfab.offer,.scene-card .ftile,.scene-card .fop{animation:none}}
+
+/* Alle Erklärungen und Spickzettel (erklaerungen.html) */
+.expl .unit{margin:26px 0}
+.xq{background:#fff;border-radius:16px;padding:12px 18px;margin:0 0 14px;box-shadow:0 4px 0 var(--line);scroll-margin-top:70px}
+.xq h3{margin:0;color:var(--blue)}.xq h4{margin:12px 0 4px}
+.xq .fig{min-height:0;justify-content:flex-start;margin:6px 0}
+.xq .ftile{min-width:0;padding:6px 10px;font-size:14px;border-width:2px}.xq .ftile .fe{font-size:24px}.xq .fop{font-size:20px}
+.xq ol{padding-left:22px;margin:8px 0}.xq li{margin:0 0 8px}
+.xq details{margin-top:8px}.xq .hwords div{background:var(--bg)}
+@media print{
+  body.one .xq:not(.pick),body.one .unit:not(.has-pick),.xq .hlinks,.xq .noprint,.noprint{display:none}
+  .xq{box-shadow:none;border:1px solid #9cc0de;break-inside:avoid}
+  .expl .unit{break-before:page;margin:0}.expl .unit:first-of-type{break-before:auto}
+  body{background:#fff;font-size:12pt}
+}
