@@ -26,7 +26,7 @@ Die IServ-Anmeldung kommt mit dem Spielserver (Auftrag 04).
 
 ## Erklärungen ändern
 
-Texte stehen in `content/help.js` unter der Quest-Nummer, zum Beispiel `"e1-q3"`. Zu 10 Quests gibt es Aufnahmen von
+Texte stehen in `content/help.js` unter der Quest-Nummer, zum Beispiel `"e1-q3"`. Zu allen 38 Quests gibt es Aufnahmen von
 Lenas Stimme in `assets/audio/`. Jede Aufnahme gehört genau zu einem Text: Wird der Text geändert, liest automatisch
 die deutsche Stimme des Geräts vor, bis die Szene neu aufgenommen ist:
 

@@ -101,8 +101,8 @@ window.BITANIA.help = {
   "e1-q6": {
     title: "Vier Helfer für jeden Tag",
     scenes: [
-      { t: "Strg heißt Steuerung. Halte die Taste gedrückt und tippe dann den Buchstaben dazu. Strg und Z ist die Zurück-Taste für Fehler.", fig: [["⌨️", "Strg halten"], "+", ["🇿", "Z tippen"], "→", ["↩️", "ein Schritt zurück", "ok"]] },
-      { t: "Strg und C macht eine Kopie. Die liegt unsichtbar in der Zwischenablage. Erst mit Strg und V legst du sie irgendwo ab.", fig: [["📄", "Strg + C"], "→", ["📋", "Zwischenablage"], "→", ["📄📄", "Strg + V", "ok"]] },
+      { say: "Die Buchstaben S, T, R, G stehen für Steuerung. Halte die Taste gedrückt und tippe dann den Buchstaben dazu. Steuerung und Z ist die Zurück-Taste für Fehler.", t: "Strg heißt Steuerung. Halte die Taste gedrückt und tippe dann den Buchstaben dazu. Strg und Z ist die Zurück-Taste für Fehler.", fig: [["⌨️", "Strg halten"], "+", ["🇿", "Z tippen"], "→", ["↩️", "ein Schritt zurück", "ok"]] },
+      { say: "Steuerung und C macht eine Kopie. Die liegt unsichtbar in der Zwischenablage. Erst mit Steuerung und V legst du sie irgendwo ab.", t: "Strg und C macht eine Kopie. Die liegt unsichtbar in der Zwischenablage. Erst mit Strg und V legst du sie irgendwo ab.", fig: [["📄", "Strg + C"], "→", ["📋", "Zwischenablage"], "→", ["📄📄", "Strg + V", "ok"]] },
       { t: "Mit der rechten Maustaste fragst du: Was kann ich hier alles tun? Und mit Teilen lässt du andere an deine Datei.", fig: [["🖱️", "Rechtsklick"], "→", ["📜", "Menü"], "·", ["👥", "Teilen"]] }
     ],
     words: [["Zwischenablage", "Ein unsichtbarer Merkzettel. Er behält immer nur das zuletzt Kopierte."]],
@@ -126,7 +126,7 @@ window.BITANIA.help = {
     title: "Von der Frage zum Suchwort",
     scenes: [
       { t: "Du willst wissen: Wie schnell kann ein Gepard rennen? Unterstreiche in Gedanken die wichtigen Wörter.", fig: [["❓", "Wie schnell rennt ein Gepard?"], "→", ["✏️", "wichtige Wörter"]] },
-      { t: "Übrig bleiben zwei: Gepard und schnell. Noch genauer als schnell ist das Wort Geschwindigkeit.", fig: [["🐆", "Gepard", "ok"], "+", ["💨", "Geschwindigkeit", "ok"]] },
+      { say: "Übrig bleiben zwei Wörter: der Gepard, und schnell. Noch genauer als schnell ist das Wort Geschwindigkeit.", t: "Übrig bleiben zwei: Gepard und schnell. Noch genauer als schnell ist das Wort Geschwindigkeit.", fig: [["🐆", "Gepard", "ok"], "+", ["💨", "Geschwindigkeit", "ok"]] },
       { t: "Prüfe dann: Ist klar, was ich meine? Nur Tier wäre zu wenig. Ein ganzer Brief wäre zu viel.", fig: [["🤏", "zu wenig", "no"], ["👌", "genau richtig", "ok"], ["📜", "zu viel", "no"]] }
     ],
     words: [["Suchwort", "Ein Wort, das genau zu deiner Frage passt."]],
@@ -243,7 +243,7 @@ window.BITANIA.help = {
     scenes: [
       { t: "Im Chat siehst du nicht, wer wirklich schreibt. Ein Name und ein Bild sind schnell erfunden.", fig: [["🎭", "nettes Bild"], "≠", ["❓", "echte Person"]] },
       { t: "Grün heißt: Ich kenne die Person im echten Leben, und die Nachricht ist normal. Gelb heißt: Ich kenne sie, aber ich bin verwirrt.", fig: [["🟢", "bekannt und klar", "ok"], ["🟡", "bekannt, aber komisch"]] },
-      { t: "Rot heißt: Jemand Fremdes will etwas von mir, zum Beispiel Daten, Bilder oder ein Geheimnis. Dann hol dir Hilfe. Du bist nicht schuld.", fig: [["🔴", "fremd und will etwas", "no"], "→", ["🧑‍🏫", "Hilfe holen", "ok"]] }
+      { calm: true, t: "Rot heißt: Jemand Fremdes will etwas von mir, zum Beispiel Daten, Bilder oder ein Geheimnis. Dann hol dir Hilfe. Du bist nicht schuld.", fig: [["🔴", "fremd und will etwas", "no"], "→", ["🧑‍🏫", "Hilfe holen", "ok"]] }
     ],
     words: [["persönliche Daten", "Alles, was verrät, wer du bist und wo man dich findet."], ["blockieren", "Die Person kann dir dann nicht mehr schreiben."]],
     check: { q: "Ein Fremder schreibt: Das bleibt unser Geheimnis, ja? Welche Ampelfarbe ist das?", o: ["Grün", "Gelb", "Rot"], a: 2, why: "Wenn Fremde ein Geheimnis wollen, ist das ein Alarmzeichen." },
@@ -427,7 +427,7 @@ window.BITANIA.help = {
     scenes: [
       { t: "Wer auf einem Foto zu erkennen ist, darf mitbestimmen, ob es ins Netz kommt. Das gilt auch, wenn du selbst fotografiert hast.", fig: [["📸", "du fotografierst"], "≠", ["🙋", "die Person entscheidet", "ok"]] },
       { t: "Schau also zuerst: Ist jemand zu erkennen? Wenn ja, musst du fragen. Bei Kindern müssen auch die Eltern einverstanden sein.", fig: [["👀", "Ist jemand zu erkennen?"], "→", ["💬", "erst fragen"], "+", ["👨‍👩‍👧", "Eltern"]] },
-      { t: "Manche Bilder sind tabu, auch wenn jemand Ja sagt. Nämlich alles, was peinlich ist, jemandem schadet oder gefährlich ist.", fig: [["😳", "peinlich"], ["🩹", "schadet"], ["⚠️", "gefährlich"], "→", ["🚫", "nicht posten", "no"]] }
+      { calm: true, t: "Manche Bilder sind tabu, auch wenn jemand Ja sagt. Nämlich alles, was peinlich ist, jemandem schadet oder gefährlich ist.", fig: [["😳", "peinlich"], ["🩹", "schadet"], ["⚠️", "gefährlich"], "→", ["🚫", "nicht posten", "no"]] }
     ],
     words: [["posten", "Etwas ins Netz stellen, wo andere es sehen."], ["Recht am eigenen Bild", "Du bestimmst mit, wer Fotos von dir zeigen darf."]],
     check: { q: "Mia hat erst Ja gesagt. Jetzt will sie doch nicht, dass ihr Foto im Netz steht. Was ist fair?", o: ["Pech gehabt, Ja ist Ja", "Das Foto löschen", "Mia einen Smiley schicken"], a: 1, why: "Meinungen dürfen sich ändern. Wenn Mia sich nicht wohlfühlt, kommt das Foto weg." },
@@ -436,9 +436,9 @@ window.BITANIA.help = {
   "e9-q4": {
     title: "Vom Streit zum Cybermobbing",
     scenes: [
-      { t: "Streit gibt es überall. Cybermobbing ist etwas anderes: Eine Person wird im Netz immer wieder fertiggemacht, oft von mehreren.", fig: [["🙎↔️🙎", "Streit"], "≠", ["👥👥→🙍", "Cybermobbing", "no"]] },
-      { t: "Es hört nach der Schule nicht auf, denn das Handy ist immer dabei. Und viele schauen zu. Gerade die Zuschauer können viel verändern.", fig: [["📱", "Tag und Nacht"], "+", ["👀", "viele Zuschauer"], "→", ["💪", "Du kannst etwas tun", "ok"]] },
-      { t: "Frag dich: Wird es für die Person dadurch leichter oder schwerer? Und du musst das nicht allein schaffen. Hilfe holen ist mutig, nicht petzen.", fig: [["🤔", "leichter oder schwerer?"], "→", ["🧑‍🏫", "Hilfe holen", "ok"]] }
+      { calm: true, t: "Streit gibt es überall. Cybermobbing ist etwas anderes: Eine Person wird im Netz immer wieder fertiggemacht, oft von mehreren.", fig: [["🙎↔️🙎", "Streit"], "≠", ["👥👥→🙍", "Cybermobbing", "no"]] },
+      { calm: true, t: "Es hört nach der Schule nicht auf, denn das Handy ist immer dabei. Und viele schauen zu. Gerade die Zuschauer können viel verändern.", fig: [["📱", "Tag und Nacht"], "+", ["👀", "viele Zuschauer"], "→", ["💪", "Du kannst etwas tun", "ok"]] },
+      { calm: true, t: "Frag dich: Wird es für die Person dadurch leichter oder schwerer? Und du musst das nicht allein schaffen. Hilfe holen ist mutig, nicht petzen.", fig: [["🤔", "leichter oder schwerer?"], "→", ["🧑‍🏫", "Hilfe holen", "ok"]] }
     ],
     words: [["Cybermobbing", "Jemanden über längere Zeit im Netz beleidigen, bedrohen oder bloßstellen."], ["Beweis", "Etwas, das zeigt, was wirklich passiert ist. Nur Erwachsenen zeigen, nicht weiterschicken."]],
     check: { q: "Zwei Freunde streiten sich einmal im Chat und vertragen sich am nächsten Tag. Ist das Cybermobbing?", o: ["Ja, jeder Streit im Netz", "Nein, das ist ein Streit"], a: 1, why: "Mobbing passiert immer wieder, und eine Person ist unterlegen. Bist du unsicher, sprich trotzdem mit jemandem darüber." },
