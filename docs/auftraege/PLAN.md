@@ -9,7 +9,7 @@ Jeder Auftrag = ein Branch + ein PR.
 | 03 | Ort E6 Codes (erledigt, PR 3) | Lichtsignale (Morse), Tasträtsel (Braille), Lager-Scanner (Code 39) |
 | 04 | Spielserver + OIDC (PR 4) | `server/`: Symfony-Grundgerüst wie Klassenfahrten-App, Mock-OIDC, Profile `iserv` und `generic`, Spielstand-API |
 | 05 | Lehrkräfte-Ansicht (PR 5: Klasse, Orte, Fortschritt) | Klasse wählen, Orte freischalten, Fortschritt, Stolpersteine, Echte-Welt-Aufträge |
-| 06 | Pilot Klasse 6 vorbereiten | IServ-SSO-Client, Deployment, Elterninfo, Löschkonzept |
+| 06 | Pilot Klasse 6 vorbereiten (PR 15) | Server-Paket `server/deploy/`, `docs/BETRIEB.md` (IServ-SSO-Client, Inbetriebnahme), `docs/DATENSCHUTZ.md` mit Löschbefehl `app:cleanup`, `docs/pilot/Elterninfo.md` |
 | 07 | Orte E8–E10 (E8 in PR 7) | |
 | 08 | Westinsel E1–E5 (erledigt) | Hafen, Suchturm, Druckerei, Markt, Plauderplatz mit 19 Quests; neue Quest-Typen `search`, `format`, `chat` in `game/js/west.js`. Die Mini-Apps vom Materialordner sind als eigene Quests nachgebaut (Quellen-Detektiv, Chat-Simulator), nicht eingebettet |
 | 09 | Klassencode-Login | Rückfall ohne SSO, Login-Karten drucken |

@@ -1,6 +1,9 @@
 framework:
     secret: '%env(APP_SECRET)%'
     csrf_protection: true
+    # Needed when a reverse proxy (e.g. of the school board) terminates HTTPS in front of the game server.
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-host']
     # The session is started only when it is used (login, API).
     session:
         cookie_secure: auto
