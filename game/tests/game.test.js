@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 global.window = {};
-for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e1.js", "content/e2.js", "content/e3.js", "content/e4.js", "content/e5.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/stage.js", "js/west.js", "js/west2.js"]) {
+for (const f of ["js/robot.js", "js/codes.js", "content/places.js", "content/e1.js", "content/e2.js", "content/e3.js", "content/e4.js", "content/e5.js", "content/e6.js", "content/e7.js", "content/e8.js", "content/e9.js", "content/e10.js", "js/net.js", "js/social.js", "js/stage.js", "js/west.js", "js/west2.js"]) {
   require(path.join(__dirname, "..", f));
 }
 const B = window.BITANIA;
@@ -177,9 +177,61 @@ test("E9: Kaputte Router machen den Weg länger oder sperren ihn nicht ganz", ()
   assert.ok(!N.validPath(l3, ["handy", "b", "c", "mail", "g", "h", "oma"]), "kaputter Router darf nicht gehen");
 });
 
+test("E9: Foto in drei Paketen hat getrennte Wege, und ein unbedachter Weg blockiert", () => {
+  const lv = B.e9.quests[0].levels[3];
+  const ways = B.net.splitPaths(lv, lv.packets);
+  assert.equal(ways.length, 3);
+  const used = ways.flatMap((p) => p.slice(1, -1));
+  assert.equal(new Set(used).size, used.length, "kein Router doppelt");
+  for (const p of ways) assert.ok(B.net.validPath(lv, p));
+  assert.equal(B.net.splitPaths(lv, 4), null);
+  assert.equal(B.net.splitPaths(Object.assign({}, lv, { broken: ["a", "e", "h"] }), 2), null, "über Kreuz blockiert");
+  assert.deepEqual([...lv.arrive].sort(), [1, 2, 3]);
+  assert.notDeepEqual(lv.arrive, [1, 2, 3], "sonst gibt es nichts zu sortieren");
+  assert.ok(require("node:fs").existsSync(path.join(__dirname, "..", lv.photo)) && lv.photoAlt);
+});
+
+test("assign: zweite Antworten (also) sind gültige, andere Optionen", () => {
+  for (const u of B.places.map((p) => B[p.id]).filter(Boolean)) for (const q of u.quests.filter((x) => x.type === "assign")) for (const it of q.items) for (const [key, list] of Object.entries(it.also || {})) {
+    const field = q.fields.find((f) => f.key === key);
+    assert.ok(field, `${q.id}: Feld ${key} fehlt`);
+    for (const o of list) assert.ok(field.options.includes(o) && o !== it[key], `${q.id}: ${o}`);
+  }
+});
+
+test("E9 Medien-Waage: beide Seiten, begründete Karten und Pläne, Gewicht schlägt Anzahl", () => {
+  const q = B.e9.quests.find((x) => x.type === "waage");
+  for (const r of q.rounds) {
+    for (const side of ["pro", "contra"]) assert.ok(r.cards.some((c) => c.side === side), `${r.who}: ${side} fehlt`);
+    for (const c of r.cards) assert.ok(c.why && ["pro", "contra"].includes(c.side));
+    for (const p of r.plans) assert.ok(p.why);
+    assert.ok(r.plans.some((p) => p.ok) && r.plans.some((p) => !p.ok), r.who);
+  }
+  const paul = q.rounds.find((r) => r.who === "Paul").cards;
+  assert.equal(paul.filter((c) => c.side === "pro").length, paul.filter((c) => c.side === "contra").length);
+  assert.ok(B.waageTilt(paul) > 0, "Waage neigt sich zu Dagegen");
+  assert.equal(B.waageTilt([]), 0);
+  // Was die Schlusserklärung behauptet, muss stimmen
+  for (const who of ["Ayla", "Ben"]) assert.equal(q.rounds.find((r) => r.who === who).plans.filter((p) => p.ok).length, 2);
+});
+
+test("E9 Hass oder Kritik?: beide Arten je Beitrag, Bausteine haben genau eine gute Wahl", () => {
+  const q = B.e9.quests.find((x) => x.type === "wache");
+  for (const r of q.rounds) {
+    assert.equal(r.comments.filter((c) => c.hate).length, 2);
+    assert.ok(r.comments.filter((c) => !c.hate).length >= 2);
+    for (const c of r.comments) assert.ok(c.note);
+    for (const s of r.slots) {
+      assert.equal(s.options.filter((o) => o.ok).length, 1, `${r.post.who}: ${s.label}`);
+      for (const o of s.options) assert.ok(o.ok || o.why);
+    }
+  }
+});
+
 test("E9/E10: jedes Bild gibt es wirklich und hat einen Alternativtext", () => {
   const fs = require("node:fs");
-  for (const q of [...B.e9.quests, ...B.e10.quests]) for (const it of q.items || q.rounds || []) {
+  for (const q of [...B.e9.quests, ...B.e10.quests]) for (const x of q.items || q.rounds || []) {
+    const it = x.post || x;
     if (!it.img) continue;
     assert.ok(fs.existsSync(path.join(__dirname, "..", it.img)), `${it.img} fehlt`);
     assert.ok(it.alt, `${it.img} ohne alt`);
@@ -256,7 +308,7 @@ test("E5: jede Chat-Szene hat genau eine passende Antwort, alle mit Rückmeldung
 });
 
 test("Westinsel: alle Orte E1–E5 sind spielbar und nutzen nur bekannte Quest-Typen", () => {
-  const known = ["assign", "spot", "build", "pick", "route", "codes", "robot", "predict", "search", "format", "chat", "tresor", "lupe", "fehler", "trail", "rewrite"];
+  const known = ["assign", "spot", "build", "pick", "route", "codes", "robot", "predict", "search", "format", "chat", "tresor", "lupe", "fehler", "trail", "rewrite", "waage", "wache"];
   for (const id of ["e1", "e2", "e3", "e4", "e5"]) {
     assert.equal(B.places.find((p) => p.id === id).status, "play");
     assert.ok(B[id].teaser && B[id].merksatz);

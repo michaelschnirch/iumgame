@@ -15,7 +15,8 @@ Für Tests mit lokalem Webserver: `python3 -m http.server` in diesem Ordner, dan
 - `erklaerungen.html`, `js/explain.js` – alle Erklärungen auf einer Seite, mit Vorlesen und Spickzettel zum Drucken
 - `tools/record-help.mjs` – nimmt Lenas Stimme für eine Quest auf (braucht `FAL_KEY` als Umgebungsvariable, nie ins Repo)
 - `assets/west/` – Comic-Bilder der Westinsel (fal.ai FLUX dev)
-- `js/net.js` – Quest-Typ `route` für E9: Datenpaket über Router schicken, kaputte Router umgehen
+- `js/net.js` – Quest-Typ `route` für E9: Datenpaket über Router schicken, kaputte Router umgehen; mit `packets` reist eine Nachricht in mehreren Paketen auf getrennten Wegen
+- `js/social.js` – Quest-Typen für E9: `waage` (Gründe abwägen, dann einen Plan wählen) und `wache` (Hassrede erkennen, Gegenrede bauen, melden)
 - `js/app.js` – Ablauf: Anmeldung, Inselkarte, Ort, Quests, Spielstand
 - `css/bitania.css` – Gestaltung im IuM-Branding
 - `assets/lena/` – Lena-Posen (verkleinert aus `material/branding/Lena/`)
@@ -26,7 +27,7 @@ Die IServ-Anmeldung kommt mit dem Spielserver (Auftrag 04).
 
 ## Erklärungen ändern
 
-Texte stehen in `content/help.js` unter der Quest-Nummer, zum Beispiel `"e1-q3"`. Zu allen 38 Quests gibt es Aufnahmen von
+Texte stehen in `content/help.js` unter der Quest-Nummer, zum Beispiel `"e1-q3"`. Zu allen 40 Quests gibt es Aufnahmen von
 Lenas Stimme in `assets/audio/`. Jede Aufnahme gehört genau zu einem Text: Wird der Text geändert, liest automatisch
 die deutsche Stimme des Geräts vor, bis die Szene neu aufgenommen ist:
 

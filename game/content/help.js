@@ -36,6 +36,7 @@ window.BITANIA.helpLinks = {
   kibilder: { kind: "Video", t: "So erkennst du KI-Bilder (4 Min.)", by: "planet schule", url: "https://www.planet-schule.de/schwerpunkt/leben-in-der-digitalen-welt/erklaers-mir-mensch-oder-maschine-so-erkennst-du-ki-bilder-film-100.html" },
   technik: { kind: "Lernmodul", t: "So funktioniert das Internet – die Technik", by: "Internet-ABC", url: "https://www.internet-abc.de/lernmodul-internet-technik-browser/" },
   bildrecht: { kind: "Video", t: "Wer hat das Recht, deine Bilder zu verbreiten? (3 Min.)", by: "planet schule", url: "https://www.planet-schule.de/schwerpunkt/recht-und-gesetz/erklaers-mir-wer-hat-das-recht-deine-bilder-zu-verbreiten-film-100.html" },
+  hass: { kind: "Video", t: "Hass im Netz: So reagierst du richtig (4 Min.)", by: "planet schule", url: "https://www.planet-schule.de/schwerpunkt/leben-in-der-digitalen-welt/erklaers-mir-hass-im-netz-so-reagierst-du-richtig-auf-hate-speech-film-100.html" },
   mobbing: { kind: "Lernmodul", t: "Cybermobbing – kein Spaß!", by: "Internet-ABC", url: "https://www.internet-abc.de/lernmodul-cybermobbing/" },
   juuuport: { kind: "Hilfe", t: "Jugendliche beraten dich, kostenlos und vertraulich", by: "JUUUPORT", url: "https://www.juuuport.de/hilfe/beratung" },
   urheber: { kind: "Lernmodul", t: "Text und Bild – kopieren und weitergeben", by: "Internet-ABC", url: "https://www.internet-abc.de/lernmodul-text-bild-urheberrecht/" }
@@ -443,6 +444,29 @@ window.BITANIA.help = {
     words: [["Cybermobbing", "Jemanden über längere Zeit im Netz beleidigen, bedrohen oder bloßstellen."], ["Beweis", "Etwas, das zeigt, was wirklich passiert ist. Nur Erwachsenen zeigen, nicht weiterschicken."]],
     check: { q: "Zwei Freunde streiten sich einmal im Chat und vertragen sich am nächsten Tag. Ist das Cybermobbing?", o: ["Ja, jeder Streit im Netz", "Nein, das ist ein Streit"], a: 1, why: "Mobbing passiert immer wieder, und eine Person ist unterlegen. Bist du unsicher, sprich trotzdem mit jemandem darüber." },
     more: ["mobbing", "juuuport"]
+  },
+
+  "e9-q5": {
+    title: "Abwägen, bevor du mitmachst",
+    scenes: [
+      { t: "Soziale Medien sind Apps, in denen Leute etwas zeigen, schreiben und bewerten. Das kann verbinden und Spaß machen. Es kann aber auch Stress machen.", fig: [["📱", "soziale Medien"], "→", ["😀", "verbinden", "ok"], ["😫", "stressen", "no"]] },
+      { t: "Im Netz siehst du meist nur die schönsten Momente. Das Chaos daneben zeigt fast niemand. Vergleich dich also nicht mit perfekten Bildern!", fig: [["🤳✨", "im Netz"], "≠", ["🧦🗑️", "in echt"]] },
+      { t: "Stell dir eine Waage vor. Nicht die Zahl der Gründe zählt, sondern ihr Gewicht. Ein einziger schwerer Grund kann viele leichte schlagen.", fig: [["🪶🪶🪶", "drei leichte Gründe"], "⚖️", ["🪨", "ein schwerer Grund"]] }
+    ],
+    words: [["Soziale Medien", "Apps und Seiten, auf denen man Bilder, Videos und Texte teilt und bewertet."], ["Challenge", "Eine Aufgabe zum Nachmachen aus dem Netz. Manche sind lustig, manche gefährlich."], ["Gruppendruck", "Wenn man nur mitmacht, weil alle anderen es tun."]],
+    check: { q: "Emma will ein Online-Spiel laden. Dafür: Es ist bunt, und die Musik ist toll. Dagegen: Es verlangt Adresse und Telefonnummer. Was wiegt schwerer?", o: ["Die zwei Gründe dafür", "Der eine Grund dagegen"], a: 1, why: "Persönliche Daten wiegen schwerer als bunte Farben. Es kommt auf das Gewicht an, nicht auf die Anzahl." },
+    more: ["influencer", "klassenchat"]
+  },
+  "e9-q6": {
+    title: "Hassrede erkennen",
+    scenes: [
+      { calm: true, t: "Du musst nicht alles gut finden. Sagst du etwas über eine Sache, ist das Kritik oder eine Meinung. Zum Beispiel: Die Suppe ist mir zu salzig.", fig: [["🍲", "über eine Sache"], "→", ["💬", "Kritik ist erlaubt", "ok"]] },
+      { calm: true, t: "Hassrede ist anders. Sie trifft Menschen, weil sie zu einer Gruppe gehören. Etwa wegen Herkunft, Religion, Geschlecht oder einer Behinderung.", fig: [["👥", "gegen eine Gruppe"], "→", ["⚠️", "Hassrede", "no"]] },
+      { calm: true, t: "Eine ruhige Antwort hilft den Menschen, die getroffen werden. Das nennt man Gegenrede. Hast du Angst oder wird jemand bedroht? Dann hol sofort Hilfe.", fig: [["🗣️", "Gegenrede", "ok"], "oder", ["🧑‍🏫", "Hilfe holen", "ok"]] }
+    ],
+    words: [["Hassrede", "Worte, die Menschen schlechtmachen, weil sie zu einer Gruppe gehören. Auf Englisch: Hate Speech."], ["Gegenrede", "Eine ruhige Antwort, die zeigt: Hass ist nicht in Ordnung."], ["Melden", "Der App Bescheid geben, damit sie einen Beitrag prüft und löscht."]],
+    check: { q: "Jemand schreibt: „Dein Kuchen ist mir zu süß.“ Was ist das?", o: ["Hassrede", "Kritik an einer Sache"], a: 1, why: "Es geht um den Kuchen, nicht um einen Menschen oder eine Gruppe. Das darf man sagen." },
+    more: ["hass", "juuuport"]
   },
 
   // ---------- E10 Festbühne ----------

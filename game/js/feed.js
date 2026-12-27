@@ -40,23 +40,25 @@
     }
 
     // ---------- Einordnen ----------
+    // also: { feld: ["zweite Antwort"] } lässt eine weitere gut begründete Antwort zu
     function assign() {
       const it = q.items[ii], picked = {};
+      const fits = (key, o) => o === it[key] || ((it.also || {})[key] || []).includes(o);
       const pic = it.img || (q.pics ? `assets/items/${q.id}-${ii + 1}.webp` : "");
       const show = () => {
-        const done = q.fields.every((f) => picked[f.key] === it[f.key]);
+        const done = q.fields.every((f) => fits(f.key, picked[f.key]));
         frame(`<article class="post"><header><span class="avatar" aria-hidden="true">${esc(it.from.trim()[0] === "@" ? it.from.trim()[1] : it.from.trim()[0])}</span><b>${esc(it.from)}</b></header>${pic ? `<img class="snap" src="${esc(pic)}" alt="${esc(it.alt || "")}">` : ""}${it.demo ? `<div class="minidoc" aria-label="Beispiel">${it.demo}</div>` : ""}<p>${esc(it.text)}</p></article>`,
           q.fields.map((f) => `<div class="field-q"><h2 class="small">${esc(f.label)}</h2>
             <div class="row">${f.options.map((o) => {
-              const state = picked[f.key] === o ? (o === it[f.key] ? "ok" : "no") : "";
-              return `<button type="button" class="chip ${state}" data-f="${f.key}" data-o="${esc(o)}" ${picked[f.key] === it[f.key] ? "disabled" : ""} aria-pressed="${picked[f.key] === o}">${esc(o)}</button>`;
+              const state = picked[f.key] === o ? (fits(f.key, o) ? "ok" : "no") : "";
+              return `<button type="button" class="chip ${state}" data-f="${f.key}" data-o="${esc(o)}" ${fits(f.key, picked[f.key]) ? "disabled" : ""} aria-pressed="${picked[f.key] === o}">${esc(o)}</button>`;
             }).join("")}</div></div>`).join(""));
         if (done) return say(esc(it.explain), "daumen", ii === total - 1 ? "Fertig" : "Weiter");
-        const wrongField = q.fields.find((f) => picked[f.key] && picked[f.key] !== it[f.key]);
+        const wrongField = q.fields.find((f) => picked[f.key] && !fits(f.key, picked[f.key]));
         if (wrongField) say(esc(q.hint || "Schau noch einmal genau hin. Wer schreibt hier, und was steht dabei?"), "denkt");
         app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
           picked[b.dataset.f] = b.dataset.o;
-          if (b.dataset.o !== it[b.dataset.f]) { mistakes++; B.oops(); }
+          if (!fits(b.dataset.f, b.dataset.o)) { mistakes++; B.oops(); }
           show();
         }));
       };

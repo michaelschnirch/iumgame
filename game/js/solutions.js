@@ -17,6 +17,9 @@
     }
     const path = [];
     for (let id = lv.to; id; id = prev[id]) path.unshift(id);
+    return named(lv, path);
+  }
+  function named(lv, path) {
     const name = (id) => (lv.nodes.find((n) => n.id === id) || {}).label || "Router " + id;
     return path.map(name).join(" → ");
   }
@@ -27,11 +30,11 @@
   const FMT = { b: "fett", i: "kursiv", u: "unterstrichen", h: "Überschrift", li: "Aufzählung", c: "zentriert" };
 
   const solve = {
-    assign: (q) => table(["Karte"].concat(q.fields.map((f) => f.label)), q.items.map((it) => [`<b>${esc(it.from)}</b><br>${esc(it.text)}`].concat(q.fields.map((f) => `<b>${esc(it[f.key])}</b>`)))),
+    assign: (q) => table(["Karte"].concat(q.fields.map((f) => f.label)), q.items.map((it) => [`<b>${esc(it.from)}</b><br>${esc(it.text)}`].concat(q.fields.map((f) => `<b>${esc([it[f.key]].concat((it.also || {})[f.key] || []).join(" oder "))}</b>`)))),
     spot: (q) => q.rounds.map((r) => `<p><b>${esc(r.question)}</b></p>${li(r.sentences.filter((s) => s.wrong).map((s) => `Falsch: „${esc(s.t)}“ · richtig: ${esc(s.fix)}`))}`).join(""),
     build: (q) => li(q.rounds.map((r) => esc(r.pieces.join(", ")))),
     pick: (q) => li(q.rounds.map((r) => `${esc(r.goal)} → <b>Plakat ${"AB"[r.good]}</b> („${esc(r.posters[r.good].title)}“)`)),
-    route: (q) => li(q.levels.map((lv, i) => `Paket ${i + 1}: ${esc(route(lv))}${lv.ask ? ` · Frage: <b>${esc(lv.ask.answer)}</b>` : ""}`)),
+    route: (q) => li(q.levels.map((lv, i) => `Auftrag ${i + 1}: ${lv.packets ? "zum Beispiel " + B.net.splitPaths(lv, lv.packets).map((p, k) => `<b>Paket ${k + 1}</b> ${esc(named(lv, p))}`).join("; ") + "; danach das Foto in der Reihenfolge 1, 2, 3 zusammensetzen" : esc(route(lv))}${lv.ask ? ` · Frage: <b>${esc(lv.ask.answer)}</b>` : ""}`)),
     codes: (q) => li(q.items.map((it) => it.kind === "match" ? `${esc(it.title)}: ${it.rows.map((r) => `${esc(r.text)} → <b>${esc(r.answer)}</b>`).join("; ")}` : `${it.kind === "encode" ? "Codieren" : "Lesen"} (${esc(it.code)}): <b>${esc(it.word)}</b>`)),
     robot: (q) => `<div class="robsol">${q.levels.map((lv, i) => `<figure><figcaption>Level ${i + 1} · ${lv.best} Blöcke</figcaption>${(lv.maps || [lv.map]).map((mp) => R.boardSvg(R.parseMap(mp), lv.dir)).join("")}<div class="prog ro">${lv.solution ? R.programText(lv.solution) : "–"}</div></figure>`).join("")}</div>`,
     predict: (q) => li(q.items.map((it, i) => `Aufgabe ${i + 1}: Robo landet auf <b>${esc(predicted(it) === "wieder am Start" ? "dem Startfeld" : "Feld " + predicted(it))}</b>`)),
@@ -54,7 +57,9 @@
     lupe: (q) => q.rounds.map((r) => `<p><b>${esc(r.url)}</b> → Urteil: <b>${esc(r.verdict)}</b></p>${li(r.parts.filter((p) => p.clue).map((p) => `${p.clue.good ? "✓" : "⚠"} ${esc(p.t)}: ${esc(p.clue.note)}`))}`).join(""),
     fehler: (q) => q.rounds.map((r, k) => `<p><b>Blatt ${k + 1}</b></p>${li(r.parts.filter((p) => p.bad).map((p) => esc(p.note)))}`).join(""),
     trail: (q) => li(q.stations.map((s) => `${esc(s.title)}: <b>${esc(s.options.find((o) => !o.leak).t)}</b>`)),
-    rewrite: (q) => li(q.rounds.map((r) => `${esc(r.orig)} → <b>${esc(r.slots.map((s) => { const g = s.options.filter((o) => o.v > 0 && !o.vague).map((o) => o.t); return g.length > 1 ? `(${g.join(" oder ")})` : g[0]; }).join(" "))}</b>`))
+    rewrite: (q) => li(q.rounds.map((r) => `${esc(r.orig)} → <b>${esc(r.slots.map((s) => { const g = s.options.filter((o) => o.v > 0 && !o.vague).map((o) => o.t); return g.length > 1 ? `(${g.join(" oder ")})` : g[0]; }).join(" "))}</b>`)),
+    waage: (q) => q.rounds.map((r) => `<p><b>${esc(r.who)}:</b> ${esc(r.wish)}</p>${table(["Dafür", "Dagegen"], [["pro", "contra"].map((s) => li(r.cards.filter((c) => c.side === s).map((c) => esc(c.t) + (c.w > 1 ? ` <b>(wiegt ${c.w}-fach)</b>` : ""))))])}<p>Gute Pläne: <b>${r.plans.filter((p) => p.ok).map((p) => esc(p.t)).join("</b> oder <b>")}</b></p>`).join(""),
+    wache: (q) => q.rounds.map((r) => `<p><b>Beitrag von ${esc(r.post.who)}</b></p>${li(r.comments.map((c) => `${c.hate ? "⚠ <b>Hassrede:</b>" : "✓ erlaubt:"} „${esc(c.t)}“ ${esc(c.note)}`))}<p>${esc(r.ask)} <b>${r.slots.map((s) => esc(s.options.find((o) => o.ok).t)).join(" · ")}</b></p>`).join("")
   };
 
   const app = document.getElementById("app");
