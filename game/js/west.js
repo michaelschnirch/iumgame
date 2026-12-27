@@ -80,7 +80,7 @@
         $("#check").addEventListener("click", () => {
           const extra = [...sel].filter((id) => !hits.includes(id)), miss = hits.filter((id) => !sel.has(id));
           if (!extra.length && !miss.length) { solved = true; return show(); }
-          mistakes++;
+          mistakes++; B.oops();
           show(extra.length
             ? `Auf Seite ${extra[0]} fehlt mindestens ein Suchwort. Die Suchmaschine zeigt nur Seiten, auf denen alle Wörter stehen.`
             : `Es fehlt noch ${miss.length === 1 ? "eine Seite" : miss.length + " Seiten"}. Schau bei jedem Suchwort im Index nach.`);
@@ -136,7 +136,7 @@
         $("#check").addEventListener("click", () => {
           const d = B.formatDiff(r.lines, cur);
           if (!d.length) { solved = true; selL = -1; return show(); }
-          mistakes++;
+          mistakes++; B.oops();
           show(`Zeile ${d[0] + 1} sieht noch nicht so aus wie im Auftrag. ${r.hint ? esc(r.hint) : ""}`, "denkt");
         });
       };
@@ -163,7 +163,7 @@
         app.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => {
           const i = +b.dataset.o, o = r.options[i];
           tried.add(i);
-          if (!o.ok) { mistakes++; return show(esc(o.explain), "denkt"); }
+          if (!o.ok) { mistakes++; B.oops(); return show(esc(o.explain), "denkt"); }
           solved = true;
           if (o.send !== false) history.push({ from: "Lena", t: o.msg || o.t });
           (r.after || []).forEach((m) => history.push(m));

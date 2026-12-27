@@ -76,8 +76,8 @@
         $("#check").addEventListener("click", () => {
           if (!got.length) return show("Das Passwort ist noch leer.", "denkt");
           const known = got.find((b) => b.known);
-          if (known) { mistakes++; return show(`Glitchi kennt „${esc(known.t)}“. So etwas probiert der Roboter als Erstes. Nimm es wieder heraus.`, "stopp"); }
-          if (B.tresorSeconds(got) < r.goal * B.YEAR) { mistakes++; return show(`Der Roboter knackt das in ${esc(B.humanTime(B.tresorSeconds(got)))}. ${esc(r.hint)}`, "denkt"); }
+          if (known) { mistakes++; B.oops(); return show(`Glitchi kennt „${esc(known.t)}“. So etwas probiert der Roboter als Erstes. Nimm es wieder heraus.`, "stopp"); }
+          if (B.tresorSeconds(got) < r.goal * B.YEAR) { mistakes++; B.oops(); return show(`Der Roboter knackt das in ${esc(B.humanTime(B.tresorSeconds(got)))}. ${esc(r.hint)}`, "denkt"); }
           solved = true; show();
         });
       };
@@ -108,7 +108,7 @@
           const k = +b.dataset.v;
           verdictTried.add(k);
           if (q.verdicts[k] === r.verdict) { judged = true; return show(); }
-          mistakes++; show("Schau noch einmal auf deinen Detektivbogen. Was überwiegt, ✓ oder ⚠?", "denkt");
+          mistakes++; B.oops(); show("Schau noch einmal auf deinen Detektivbogen. Was überwiegt, ✓ oder ⚠?", "denkt");
         }));
       };
       show();
@@ -130,7 +130,7 @@
           const act = () => {
             const i = +el.dataset.i;
             if (fixed.has(i)) return;
-            if (!r.parts[i].bad) { mistakes++; return show("Das sieht in Ordnung aus. Such weiter!", "denkt"); }
+            if (!r.parts[i].bad) { mistakes++; B.oops(); return show("Das sieht in Ordnung aus. Such weiter!", "denkt"); }
             fixed.add(i); show(`Repariert: ${esc(r.parts[i].note)}`, "tipp");
           };
           el.addEventListener("click", act);
@@ -159,7 +159,7 @@
         app.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => {
           const k = +b.dataset.o, o = s.options[k];
           chosen.push(k);
-          if (!auto && o.leak) mistakes++;
+          if (!auto && o.leak) { mistakes++; B.oops(); }
           si++;
           step(auto ? `👣 Neue Spur: ${esc(o.leak.fact)}` : esc(o.explain), o.leak ? "stopp" : "daumen");
         }));
@@ -200,8 +200,8 @@
         $("#send").addEventListener("click", () => {
           if (Object.keys(picked).length < r.slots.length) return show("Es fehlt noch ein Baustein.", "denkt");
           const vague = r.slots.find((s, i) => s.options[picked[i]].vague);
-          if (vague) { mistakes++; return show(esc(vague.options[picked[r.slots.indexOf(vague)]].why || "Freundlich ist gut, aber jetzt fehlt, worum es eigentlich geht."), "denkt"); }
-          if (B.rewriteScore(r, picked) < r.goal) { mistakes++; return show(`${esc(r.who)} fühlt sich noch angegriffen. Welcher Baustein klingt am fiesesten?`, "denkt"); }
+          if (vague) { mistakes++; B.oops(); return show(esc(vague.options[picked[r.slots.indexOf(vague)]].why || "Freundlich ist gut, aber jetzt fehlt, worum es eigentlich geht."), "denkt"); }
+          if (B.rewriteScore(r, picked) < r.goal) { mistakes++; B.oops(); return show(`${esc(r.who)} fühlt sich noch angegriffen. Welcher Baustein klingt am fiesesten?`, "denkt"); }
           solved = true; show();
         });
       };

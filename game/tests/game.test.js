@@ -351,3 +351,64 @@ test("Karten- und Kopfbilder: jede Datei gibt es wirklich, keine Einordnen-Quest
     }
   }
 });
+
+// ---------- „Lena erklärt“ ----------
+require(path.join(__dirname, "..", "content/help.js"));
+require(path.join(__dirname, "..", "content/help-audio.js"));
+require(path.join(__dirname, "..", "js/help.js"));
+const fs = require("node:fs");
+const allQuests = B.places.flatMap((p) => B[p.id].quests);
+
+test("Hilfe: jede Quest hat genau eine vollständige Erklärung", () => {
+  assert.deepEqual(Object.keys(B.help).sort(), allQuests.map((q) => q.id).sort());
+  for (const [id, h] of Object.entries(B.help)) {
+    assert.ok(h.title && h.words.length >= 1, id);
+    assert.equal(h.scenes.length, 3, id);
+    for (const s of h.scenes) {
+      assert.ok(s.t.length >= 50 && s.t.length <= 260, `${id}: Szene zu kurz oder zu lang (${s.t.length})`);
+      assert.ok(s.fig.length, id);
+    }
+    assert.ok(h.check.o.length >= 2 && h.check.o[h.check.a] && h.check.why, id);
+    assert.equal(new Set(h.check.o).size, h.check.o.length, id);
+  }
+});
+
+test("Hilfe: Sätze sind kurz (höchstens 20 Wörter)", () => {
+  for (const [id, h] of Object.entries(B.help)) for (const s of h.scenes)
+    for (const sentence of s.t.split(/[.!?:]\s/)) assert.ok(sentence.split(/\s+/).length <= 20, `${id}: ${sentence}`);
+});
+
+test("Hilfe: Bilder lassen sich zeichnen, Links sind bekannt und verschlüsselt", () => {
+  for (const [id, h] of Object.entries(B.help)) {
+    for (const f of h.scenes.map((s) => s.fig).concat(h.check.fig ? [h.check.fig] : [])) assert.doesNotMatch(B.helpFig(f), /undefined|NaN/, id);
+    for (const k of h.more) assert.match((B.helpLinks[k] || {}).url || "", /^https:\/\//, `${id}: ${k}`);
+  }
+  for (const k of Object.keys(B.helpLinks)) assert.ok(Object.values(B.help).some((h) => h.more.includes(k)), `Link ${k} wird nicht benutzt`);
+});
+
+test("Hilfe: Robo stößt in den Beispielen nirgends an, und die Probierfragen stimmen", () => {
+  const each = (o, fn) => o.fig.forEach((f) => f.robo && fn(f.robo));
+  for (const h of Object.values(B.help)) h.scenes.concat(h.check.fig ? [h.check] : []).forEach((s) => each(s, (r) => {
+    assert.ok(!R.simulate(R.parseMap(r.map), r.dir, r.program).some((st) => st.crash), h.title);
+  }));
+  const last = (dir, prog) => { const st = R.simulate(R.parseMap(["...", ".S.", "..."]), dir, prog); return st[st.length - 1].d; };
+  assert.equal(last("S", [["rechts"]]), "W");
+  assert.equal(last("N", [["wiederhole", 2, [["rechts"]]]]), "S");
+});
+
+test("Hilfe: verrät keine Karte der Quest wörtlich", () => {
+  for (const q of allQuests.filter((x) => x.type === "assign")) {
+    const h = B.help[q.id], text = JSON.stringify([h.scenes.map((s) => s.t), h.check]);
+    for (const it of q.items) assert.ok(!text.includes(it.text) || it.text.length < 12, `${q.id}: ${it.text}`);
+  }
+});
+
+test("Hilfe: Aufnahmen passen zu Texten und Dateien", () => {
+  const keys = new Set(Object.values(B.help).flatMap((h) => h.scenes.map((s) => B.textKey(s.t))));
+  const dir = path.join(__dirname, "../assets/audio");
+  for (const [k, f] of Object.entries(B.helpAudio)) {
+    assert.ok(keys.has(k), `Aufnahme ohne Text: ${f} (game/tools/record-help.mjs neu ausführen)`);
+    assert.ok(fs.statSync(path.join(dir, f)).size > 5000, f);
+  }
+  assert.deepEqual(fs.readdirSync(dir).sort(), Object.values(B.helpAudio).sort());
+});

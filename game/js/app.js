@@ -89,17 +89,10 @@
   const placeDone = (p) => p.quests.every((q) => q.optional || qs(q.id).done);
 
   // ---------- Vorlesen ----------
-  function speak(text) {
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "de-DE"; u.rate = 0.95;
-      speechSynthesis.speak(u);
-    } catch (e) { /* Vorlesen nicht verfügbar */ }
-  }
+  // Sprechen und Anhalten: js/help.js (B.speech)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-say]");
-    if (b) speak(b.closest("[data-text]").dataset.text);
+    if (b) B.speech.toggle(b.closest("[data-text]").dataset.text, b);
   });
   const sayBtn = `<button class="say" type="button" data-say>Vorlesen</button>`;
   const bubble = (text, pose) => `<div class="talk">${lena(pose)}<div class="bubble" data-text="${esc(text)}"><p>${esc(text)}</p>${sayBtn}</div></div>`;
@@ -109,6 +102,8 @@
   window.addEventListener("hashchange", route);
   function route() {
     window.scrollTo(0, 0);
+    B.speech.stop();
+    B.helpUi.leave();
     const h = location.hash.slice(1);
     if (!state.player) return login();
     if (!h || h === "karte") return map();
@@ -276,6 +271,7 @@
   function quest(P, id) {
     const q = P.quests.find((x) => x.id === id);
     if (!q) return place(P);
+    B.helpUi.enter(q);
     if (q.type === "robot") return robotQuest(P, q);
     if (q.type === "predict") return predictQuest(P, q);
     if (q.type === "codes") return B.codesQuest(P, q, { app, $, top, bindTop, lena, esc, stars, finishQuest, go, reduce });
@@ -423,7 +419,7 @@
         svgs.forEach((svg) => svg.classList.remove("bump"));
         const where = ms.length > 1 ? (k) => ` (Feld ${"AB"[k]})` : () => "";
         const ck = lasts.findIndex((l) => l.crash);
-        if (ck >= 0) { fails++; say(fails >= 2 ? `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. ` + L.hint : `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. Schau, in welche Richtung er blickt.`, "stopp"); return; }
+        if (ck >= 0) { fails++; B.oops(); say(fails >= 2 ? `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. ` + L.hint : `Bumm! Robo ist gegen eine Kiste gefahren${where(ck)}. Schau, in welche Richtung er blickt.`, "stopp"); return; }
         const miss = lasts.findIndex((l, k) => l.x !== ms[k].goal.x || l.y !== ms[k].goal.y);
         if (miss < 0) {
           const n = R.countBlocks(program);
@@ -437,7 +433,7 @@
           $("#next").addEventListener("click", () => { if (isLast) go(P.id); else { li++; program = []; target = ""; fails = 0; render(); } });
           return;
         }
-        fails++;
+        fails++; B.oops();
         say(fails >= 2 ? `Robo ist stehen geblieben, aber nicht an der Flagge${where(miss)}. ` + L.hint : `Robo ist stehen geblieben, aber nicht an der Flagge${where(miss)}. Fehlen noch Befehle?`, "denkt");
       };
       setTimeout(tick, 150);

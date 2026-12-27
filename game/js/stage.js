@@ -55,7 +55,7 @@
         app.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
           const p = b.dataset.p;
           if (p === r.pieces[got.length]) { got.push(p); return show(); }
-          mistakes++; show(p);
+          mistakes++; B.oops(); show(p);
         }));
       };
       show();
@@ -78,7 +78,7 @@
           app.querySelectorAll(".poster").forEach((x) => { x.disabled = true; });
           return say(esc(r.explain), "daumen", true);
         }
-        mistakes++; b.classList.add("no"); b.disabled = true;
+        mistakes++; B.oops(); b.classList.add("no"); b.disabled = true;
         say("Passt das wirklich zur Absicht? Überleg, was die Leute fühlen und tun sollen.", "denkt");
       }));
     }

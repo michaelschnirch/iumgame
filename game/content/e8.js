@@ -31,7 +31,7 @@ window.BITANIA.e8 = {
         { from: "Mia aus der 6a", text: "Unser Kuchenbasar war super! Danke an alle, die gebacken haben. 🍰", who: "Privatperson", why: "Etwas Schönes teilen",
           explain: "Mia erzählt einfach, was sie erlebt hat. Sie will nichts verkaufen." },
         { from: "Stadtverwaltung · offizielles Konto", text: "Am Samstag bleibt das Hallenbad wegen einer Reparatur geschlossen.", who: "Amt", why: "Informieren",
-          explain: "Ein Amt informiert über wichtige Dinge in der Stadt. Offizielle Konten erkennst du oft an einem Haken und an der Internetadresse." },
+          explain: "Ein Amt informiert über wichtige Dinge in der Stadt. Ob ein Konto echt ist, prüfst du auf der Internetseite der Stadt. Ein Haken am Namen reicht nicht: Den kann man auf manchen Plattformen kaufen." },
         { from: "ProZockt · Gaming-Kanal", text: "Werbung: Dieses Spiel ist das BESTE Spiel aller Zeiten! Der Hersteller hat es mir geschenkt. Wenn ihr das Spiel über meinen Link kauft, bekomme ich Geld.", who: "Influencer", why: "Geld verdienen",
           explain: "ProZockt verdient an Käufen über seinen Link. Deshalb hat er einen Grund, das Spiel zu loben. Am Hinweis „Werbung“ erkennst du, dass der Beitrag nicht unabhängig ist." }
       ]

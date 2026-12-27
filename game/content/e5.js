@@ -33,7 +33,7 @@ window.BITANIA.e5 = {
         { from: "Oma", text: "Kommst du am Sonntag zum Kuchenessen? 🍰", do: "Antworten",
           explain: "Oma freut sich bestimmt über eine Antwort." },
         { from: "Unbekannt: Gewinn-Service", text: "Glückwunsch! Du hast ein Handy gewonnen! Klick schnell auf diesen Link.", do: "Nicht antworten, Erwachsenen zeigen",
-          explain: "Solche Links führen oft zu Abofallen oder Viren. Nicht klicken, nicht antworten, löschen." },
+          explain: "Solche Links führen oft zu Abofallen oder Viren. Nicht klicken und nicht antworten. Zeig die Nachricht einem Erwachsenen, danach könnt ihr sie löschen." },
         { from: "Ayla aus der 5b", text: "Lena hat geschrieben, dass sie traurig ist. Ayla antwortet: 😂", do: "Nachfragen",
           explain: "Vielleicht hat Ayla aus Versehen das falsche Emoji erwischt. Frag nach: „Wie meinst du das?“" },
         { from: "Unbekannt: Max2014", text: "Lass uns morgen treffen, nur wir zwei. Ich kenn einen coolen Ort.", do: "Nicht antworten, Erwachsenen zeigen",

@@ -78,7 +78,7 @@
         app.querySelectorAll("[data-n]").forEach((g) => {
           const pick = () => {
             const id = g.dataset.n;
-            if (broken.has(id)) { mistakes++; return render(["Dieser Router ist kaputt. Glitchi hat ihn lahmgelegt. Such einen anderen Weg!", "stopp"]); }
+            if (broken.has(id)) { mistakes++; B.oops(); return render(["Dieser Router ist kaputt. Glitchi hat ihn lahmgelegt. Such einen anderen Weg!", "stopp"]); }
             path.push(id); render();
           };
           g.addEventListener("click", pick);
@@ -114,7 +114,7 @@
         if (!lv.ask) return say(head + esc(lv.explain), "daumen", true);
         say(head + esc(lv.ask.q) + `<span class="row">${lv.ask.options.map((o) => `<button type="button" class="chip" data-a="${esc(o)}">${esc(o)}</button>`).join("")}</span>`, "denkt");
         app.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
-          if (b.dataset.a !== lv.ask.answer) { mistakes++; b.classList.add("no"); b.disabled = true; return; }
+          if (b.dataset.a !== lv.ask.answer) { mistakes++; B.oops(); b.classList.add("no"); b.disabled = true; return; }
           say(esc(lv.ask.explain), "daumen", true);
         }));
       }

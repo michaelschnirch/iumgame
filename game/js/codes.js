@@ -113,7 +113,7 @@
         app.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => {
           if (b.dataset.k === word[pos]) { got.push(word[pos]); show(); }
           else {
-            mistakes++;
+            mistakes++; B.oops();
             b.classList.add("wrong");
             say(it.code === "morse" ? "Nicht ganz. Zähle Punkte und Striche genau und vergleiche mit der Tabelle." : it.code === "braille" ? "Nicht ganz. Achte darauf, welche der sechs Plätze einen Punkt haben." : "Nicht ganz. Vergleiche, wo die breiten Striche liegen.", "denkt");
           }
@@ -160,7 +160,7 @@
           const sent = letters.filter(Boolean);
           const target = word.split("").map((c) => MORSE[c]);
           if (sent.join(" ") === target.join(" ")) return say("Mia hat es verstanden! Sie blinkt zurück: OK.", "daumen", true);
-          mistakes++;
+          mistakes++; B.oops();
           const wrongAt = target.findIndex((t, i) => sent[i] !== t);
           say(wrongAt >= 0 ? `Buchstabe ${wrongAt + 1} stimmt noch nicht. Schau in der Tabelle bei ${word[wrongAt]} nach.` : "Da ist ein Buchstabe zu viel.", "denkt");
         });
@@ -190,7 +190,7 @@
         $("#check").addEventListener("click", () => {
           const wrong = cells.findIndex((c, i) => c !== BRAILLE[word[i]]);
           if (wrong < 0) return say("Perfekt! So kann jemand mit den Fingern LENA lesen.", "daumen", true);
-          mistakes++;
+          mistakes++; B.oops();
           app.querySelector(`[data-c="${wrong}"]`).classList.add("wrong");
           say(`Beim ${wrong + 1}. Zeichen (${word[wrong]}) stimmt etwas nicht. Vergleiche mit der Tabelle.`, "denkt");
         });
@@ -209,7 +209,7 @@
         app.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => {
           const i = +b.dataset.r;
           picked[i] = b.dataset.o;
-          if (picked[i] !== it.rows[i].answer) mistakes++;
+          if (picked[i] !== it.rows[i].answer) { mistakes++; B.oops(); }
           show();
         }));
       };
@@ -219,5 +219,5 @@
     render();
   };
 
-  B.codes = { MORSE, BRAILLE, C39, code39Svg, brailleCell };
+  B.codes = { MORSE, BRAILLE, C39, code39Svg, brailleCell, charBars };
 })();
