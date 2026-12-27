@@ -111,6 +111,7 @@ section{padding:18px max(3vw,14px) 32px;max-width:1200px;margin:0 auto}
 @keyframes bump{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .msg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0;min-height:56px;font-weight:600}
 .lena.mini{height:64px}
+.route .msg,.social .msg{scroll-margin-bottom:96px}
 .editor{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--line)}
 .pal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .blk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:0;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}
@@ -461,3 +462,45 @@ table.sol th,table.sol td{border-bottom:1px solid var(--line);padding:5px 8px;te
   .expl .unit{break-before:page;margin:0}.expl .unit:first-of-type{break-before:auto}
   body{background:#fff;font-size:12pt}
 }
+
+/* E9: Foto in drei Paketen */
+.net .pnt{font-size:14px;font-weight:800;fill:#fff;stroke:none}
+.net .pno{stroke:#fff;stroke-width:2}
+.pslots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;max-width:420px;aspect-ratio:4/3;margin:0 auto;background:var(--line);border-radius:12px;overflow:hidden}
+.pslot{display:grid;place-items:center;background-color:var(--bg);font-size:36px;font-weight:800;color:var(--soft)}
+.parr{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.ppart{padding:0;border:4px solid;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;font:inherit;width:104px}
+.ppart i{display:block;aspect-ratio:4/9;max-height:190px;width:100%}
+.ppart b{display:block;padding:6px 4px;font-size:15px}
+.ppart:focus-visible,.wcard:focus-visible,.pan:focus-visible,.wc:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+/* E9: Medien-Waage */
+.beamrow{position:relative;height:44px}
+.beam{position:absolute;left:12%;right:12%;top:18px;height:10px;border-radius:5px;background:var(--blue);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.beam::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--yel);border:3px solid var(--blue);box-sizing:border-box}
+.post9{position:absolute;left:50%;top:22px;width:8px;height:26px;margin-left:-4px;background:var(--blue);z-index:-1}
+.waage{position:relative;isolation:isolate;margin-bottom:26px}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.pan{display:flex;flex-direction:column;gap:6px;min-height:110px;padding:10px;border:3px solid var(--blue);border-radius:10px 10px 32px 32px;background:#fff;font:inherit;text-align:left;cursor:pointer;transform:translateY(var(--dy));transition:transform .6s}
+.pan>b{text-align:center;color:var(--blue)}
+.pan.ready{border-style:dashed;border-color:var(--org);background:#fff7ec}
+.wt{padding:5px 9px;border-radius:8px;background:#e3f4ea;font-size:14px;line-height:1.25}
+.pan.contra .wt{background:#fbe9e6}
+.wt.w2{font-weight:700;padding-block:9px}
+.wt.w3{font-weight:800;padding-block:14px;font-size:16px}
+.wcards{display:grid;gap:8px}
+.wcard{padding:10px 14px;min-height:48px;border:2px solid var(--line);border-left:8px solid var(--yel);border-radius:12px;background:#fff;font:inherit;font-weight:600;text-align:left;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wcard.on{border-color:var(--org);background:#fff7ec}
+.wcard.drag{position:relative;z-index:5;cursor:grabbing;box-shadow:0 8px 20px #0003}
+/* E9: Hass oder Kritik? */
+.wcs{display:grid;gap:8px;margin-bottom:12px}
+.wc{display:block;width:100%;box-sizing:border-box;padding:9px 13px;border:2px solid var(--line);border-radius:4px 14px 14px 14px;background:#fff;color:var(--ink);font:inherit;text-align:left}
+button.wc:not(:disabled){cursor:pointer}
+.wc>b{color:var(--blue);margin-right:6px}
+.wc small{display:block;margin-top:3px;font-weight:700;color:var(--ink)}
+.wc.bad{border-color:#d8402b;background:#fbe9e6}
+.wc.fine{border-color:#2e8b57;background:#e3f4ea}
+.wc.gone{border-style:dashed;background:var(--bg);font-weight:700}
+.wc.me{border-color:var(--teal);background:#dff3d6}
+.wc.new{animation:wcin .4s both;animation-delay:calc(var(--i)*.35s + .3s)}
+@keyframes wcin{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.beam,.pan{transition:none}.wc.new{animation:none}}

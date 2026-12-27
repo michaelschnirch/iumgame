@@ -279,6 +279,7 @@
     if (q.type === "build" || q.type === "pick") return B.stageQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "search" || q.type === "format" || q.type === "chat") return B.westQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (["tresor", "lupe", "fehler", "trail", "rewrite"].includes(q.type)) return B.west2Quest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
+    if (q.type === "waage" || q.type === "wache") return B.socialQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go });
     if (q.type === "route") return B.routeQuest(P, q, { app, $, top, bindTop, lena, esc, finishQuest, go, reduce });
   }
 
